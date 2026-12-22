@@ -1,0 +1,473 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Создание сайтов для бизнеса в Санкт-Петербурге — Дмитрий | Лендинги, портфолио, сайты услуг</title>
+<meta name="description" content="Создаю сайты для заведений, малого бизнеса, блогеров и стримеров: лендинги, сайты-портфолио, сайты услуг и товаров. Работаю в Санкт-Петербурге и удалённо по всей России.">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Создание сайтов для бизнеса и авторских проектов — Дмитрий">
+<meta property="og:description" content="Лендинги, портфолио, сайты услуг и товаров. Санкт-Петербург и удалённо по России.">
+<meta property="og:locale" content="ru_RU">
+<style>
+:root{
+  --ink:#12161f; --ink-soft:#5b6472; --line:#e3e6ec; --bg:#ffffff;
+  --accent:#2f4fd8; --accent-dark:#2440b8; --tint:#f5f6fa;
+  --radius:14px; --max:1080px;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{
+  font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;
+  color:var(--ink); background:var(--bg); line-height:1.6;
+  -webkit-font-smoothing:antialiased; overflow-x:hidden;
+}
+img{max-width:100%;display:block}
+a{color:inherit;text-decoration:none}
+.wrap{max-width:var(--max);margin:0 auto;padding:0 20px}
+
+/* ---------- header ---------- */
+header{
+  position:sticky;top:0;z-index:50;background:rgba(255,255,255,.88);
+  backdrop-filter:saturate(180%) blur(10px);border-bottom:1px solid var(--line);
+}
+.nav{display:flex;align-items:center;justify-content:space-between;height:62px}
+.logo{font-weight:700;font-size:17px;letter-spacing:-.2px}
+.logo span{color:var(--accent)}
+.nav-links{display:flex;gap:26px;font-size:14.5px;color:var(--ink-soft)}
+.nav-links a:hover{color:var(--accent)}
+.nav-cta{
+  background:var(--accent);color:#fff;padding:9px 18px;border-radius:9px;
+  font-size:14px;font-weight:600;transition:background .18s;
+}
+.nav-cta:hover{background:var(--accent-dark)}
+@media(max-width:820px){.nav-links{display:none}}
+
+/* ---------- buttons ---------- */
+.btn{
+  display:inline-flex;align-items:center;justify-content:center;gap:8px;
+  padding:14px 26px;border-radius:11px;font-size:15.5px;font-weight:600;
+  transition:transform .15s, background .18s, box-shadow .18s;cursor:pointer;
+  border:1.5px solid transparent;
+}
+.btn-primary{background:var(--accent);color:#fff;box-shadow:0 6px 20px rgba(47,79,216,.22)}
+.btn-primary:hover{background:var(--accent-dark);transform:translateY(-1px);box-shadow:0 8px 24px rgba(47,79,216,.28)}
+.btn-ghost{background:transparent;color:var(--ink);border-color:var(--line)}
+.btn-ghost:hover{border-color:var(--ink);transform:translateY(-1px)}
+
+/* ---------- hero ---------- */
+.hero{padding:88px 0 76px;position:relative}
+.hero:before{
+  content:"";position:absolute;inset:0;z-index:-1;
+  background:radial-gradient(900px 380px at 78% -8%,#eef1ff 0%,transparent 62%);
+}
+.eyebrow{
+  display:inline-block;font-size:13px;font-weight:600;color:var(--accent);
+  background:#eef1ff;padding:6px 13px;border-radius:20px;margin-bottom:22px;
+}
+h1{
+  font-size:clamp(31px,5vw,52px);line-height:1.12;letter-spacing:-1.4px;
+  font-weight:750;max-width:16ch;margin-bottom:20px;
+}
+h1 em{font-style:normal;color:var(--accent)}
+.hero p{font-size:clamp(16px,2vw,18.5px);color:var(--ink-soft);max-width:56ch;margin-bottom:34px}
+.hero-actions{display:flex;gap:12px;flex-wrap:wrap}
+.hero-meta{
+  display:flex;gap:26px;flex-wrap:wrap;margin-top:46px;padding-top:26px;
+  border-top:1px solid var(--line);font-size:14px;color:var(--ink-soft);
+}
+.hero-meta b{color:var(--ink);font-weight:650}
+
+/* ---------- sections ---------- */
+section{padding:74px 0}
+section.tint{background:var(--tint)}
+.sec-head{max-width:64ch;margin-bottom:42px}
+.sec-label{font-size:13px;font-weight:700;letter-spacing:.9px;text-transform:uppercase;color:var(--accent);margin-bottom:12px}
+h2{font-size:clamp(25px,3.4vw,36px);line-height:1.2;letter-spacing:-.8px;font-weight:730;margin-bottom:14px}
+.sec-head p{color:var(--ink-soft);font-size:16.5px}
+
+/* ---------- services ---------- */
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(272px,1fr));gap:16px}
+.card{
+  background:#fff;border:1px solid var(--line);border-radius:var(--radius);
+  padding:26px 24px;transition:border-color .18s, box-shadow .18s, transform .18s;
+}
+.card:hover{border-color:#c9cfdb;box-shadow:0 10px 30px rgba(18,22,31,.06);transform:translateY(-2px)}
+.card-icon{
+  width:38px;height:38px;border-radius:10px;background:#eef1ff;color:var(--accent);
+  display:flex;align-items:center;justify-content:center;font-size:17px;font-weight:700;margin-bottom:16px;
+}
+.card h3{font-size:17.5px;font-weight:680;margin-bottom:8px;letter-spacing:-.2px}
+.card p{font-size:14.8px;color:var(--ink-soft)}
+
+/* ---------- help ---------- */
+.help-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:14px;margin-top:8px}
+.help-item{display:flex;gap:13px;align-items:flex-start;padding:18px 0}
+.help-item .dot{
+  flex:0 0 22px;height:22px;border-radius:50%;background:var(--accent);color:#fff;
+  font-size:12px;display:flex;align-items:center;justify-content:center;margin-top:2px;font-weight:700;
+}
+.help-item p{font-size:15.2px}
+.help-item b{display:block;margin-bottom:2px;font-weight:660}
+.help-item span{color:var(--ink-soft);font-size:14.6px}
+
+/* ---------- steps ---------- */
+.steps{counter-reset:s;display:grid;gap:0}
+.step{
+  counter-increment:s;display:flex;gap:20px;padding:22px 0;border-bottom:1px solid var(--line);
+  align-items:flex-start;
+}
+.step:last-child{border-bottom:none}
+.step-num{
+  flex:0 0 40px;height:40px;border-radius:50%;border:1.5px solid var(--line);
+  display:flex;align-items:center;justify-content:center;font-weight:700;font-size:15px;color:var(--accent);
+}
+.step-num:before{content:counter(s)}
+.step h3{font-size:17px;font-weight:660;margin-bottom:3px}
+.step p{color:var(--ink-soft);font-size:14.8px}
+
+/* ---------- portfolio ---------- */
+.works{display:grid;grid-template-columns:repeat(auto-fit,minmax(272px,1fr));gap:18px}
+.work{border:1px solid var(--line);border-radius:var(--radius);overflow:hidden;background:#fff;transition:transform .18s, box-shadow .18s}
+.work:hover{transform:translateY(-2px);box-shadow:0 12px 32px rgba(18,22,31,.07)}
+.work-thumb{
+  aspect-ratio:16/10;display:flex;align-items:center;justify-content:center;
+  font-size:13px;font-weight:600;color:#8b93a4;letter-spacing:.3px;
+  border-bottom:1px solid var(--line);position:relative;overflow:hidden;
+}
+.work-thumb.c1{background:linear-gradient(135deg,#f7f3ec,#efe6d8)}
+.work-thumb.c2{background:linear-gradient(135deg,#eef2f7,#dde6f0)}
+.work-thumb.c3{background:linear-gradient(135deg,#eef5ef,#dceade)}
+.work-thumb .badge{
+  position:absolute;top:12px;left:12px;background:rgba(255,255,255,.94);
+  color:var(--ink-soft);font-size:11px;font-weight:700;padding:4px 10px;border-radius:20px;
+  text-transform:uppercase;letter-spacing:.6px;
+}
+.work-body{padding:18px 20px 20px}
+.work-body h3{font-size:16.5px;font-weight:660;margin-bottom:5px}
+.work-body p{font-size:14.4px;color:var(--ink-soft)}
+.portfolio-note{
+  margin-top:24px;padding:16px 20px;background:#fff;border:1px dashed #cfd5e0;
+  border-radius:11px;font-size:14.4px;color:var(--ink-soft);
+}
+.portfolio-note b{color:var(--ink)}
+
+/* ---------- price ---------- */
+.price-box{
+  background:#fff;border:1px solid var(--line);border-radius:18px;padding:44px 36px;
+  text-align:center;max-width:720px;margin:0 auto;
+}
+.price-box p{color:var(--ink-soft);font-size:16.5px;margin:0 auto 28px;max-width:46ch}
+
+/* ---------- about ---------- */
+.about{display:grid;grid-template-columns:1.15fr .85fr;gap:52px;align-items:center}
+@media(max-width:820px){.about{grid-template-columns:1fr;gap:32px}}
+.about p{color:var(--ink-soft);font-size:16px;margin-bottom:16px}
+.about p:last-child{margin-bottom:0}
+.about strong{color:var(--ink);font-weight:660}
+.about-card{background:#fff;border:1px solid var(--line);border-radius:var(--radius);padding:26px}
+.about-card h3{font-size:14px;text-transform:uppercase;letter-spacing:.8px;color:var(--ink-soft);margin-bottom:16px;font-weight:700}
+.about-card li{list-style:none;font-size:14.8px;padding:10px 0;border-bottom:1px solid var(--line);display:flex;justify-content:space-between;gap:14px}
+.about-card li:last-child{border-bottom:none}
+.about-card li span{color:var(--ink-soft)}
+.about-card li b{font-weight:640;text-align:right}
+
+/* ---------- faq ---------- */
+.faq{max-width:800px}
+.faq details{border-bottom:1px solid var(--line);padding:20px 0}
+.faq summary{
+  font-size:16.5px;font-weight:640;cursor:pointer;list-style:none;
+  display:flex;justify-content:space-between;gap:16px;align-items:center;
+}
+.faq summary::-webkit-details-marker{display:none}
+.faq summary:after{content:"+";font-size:22px;color:var(--accent);font-weight:400;flex:0 0 auto;transition:transform .2s}
+.faq details[open] summary:after{transform:rotate(45deg)}
+.faq details p{margin-top:12px;color:var(--ink-soft);font-size:15.2px;max-width:66ch}
+
+/* ---------- final ---------- */
+.final{background:var(--ink);color:#fff;border-radius:22px;padding:60px 40px;text-align:center;margin:0 20px 74px}
+@media(min-width:1120px){.final{max-width:var(--max);margin-left:auto;margin-right:auto}}
+.final h2{color:#fff;margin-bottom:14px}
+.final p{color:#b9c0cc;font-size:16.5px;max-width:50ch;margin:0 auto 32px}
+.final .btn-primary{background:#fff;color:var(--ink);box-shadow:none}
+.final .btn-primary:hover{background:#f0f2f6}
+.final-contacts{display:flex;gap:28px;justify-content:center;flex-wrap:wrap;margin-top:34px;font-size:15px;color:#b9c0cc}
+.final-contacts a:hover{color:#fff}
+
+/* ---------- footer ---------- */
+footer{border-top:1px solid var(--line);padding:26px 0 40px;font-size:13.5px;color:var(--ink-soft)}
+.foot{display:flex;justify-content:space-between;gap:18px;flex-wrap:wrap}
+
+@media(max-width:600px){
+  section{padding:56px 0}
+  .hero{padding:56px 0 52px}
+  .final{padding:44px 24px;border-radius:18px;margin-bottom:56px}
+  .btn{width:100%}
+  .hero-actions{flex-direction:column}
+  .hero-meta{gap:16px;font-size:13.5px}
+}
+</style>
+</head>
+<body>
+
+<header>
+  <div class="wrap nav">
+    <a href="#top" class="logo">Дмитрий<span>.</span></a>
+    <nav class="nav-links">
+      <a href="#services">Услуги</a>
+      <a href="#works">Работы</a>
+      <a href="#process">Как работаем</a>
+      <a href="#about">Обо мне</a>
+      <a href="#faq">Вопросы</a>
+    </nav>
+    <a href="https://t.me/s_gresh" class="nav-cta" target="_blank" rel="noopener">Обсудить проект</a>
+  </div>
+</header>
+
+<main id="top">
+
+  <!-- 1. HERO -->
+  <section class="hero">
+    <div class="wrap">
+      <span class="eyebrow">Санкт-Петербург · удалённо по России</span>
+      <h1>Сайты для бизнеса и <em>авторских проектов</em></h1>
+      <p>Создаю сайты для заведений, малого бизнеса, блогеров и стримеров. Понятная структура, аккуратный дизайн и связь с вами без лишних посредников.</p>
+      <div class="hero-actions">
+        <a href="https://t.me/s_gresh" class="btn btn-primary" target="_blank" rel="noopener">Обсудить проект</a>
+        <a href="#services" class="btn btn-ghost">Посмотреть услуги</a>
+      </div>
+      <div class="hero-meta">
+        <div><b>Онлайн и очно</b> в Санкт-Петербурге</div>
+        <div><b>Для малого бизнеса</b> и авторских проектов</div>
+        <div><b>Личная работа</b> над каждым сайтом</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 2. SERVICES -->
+  <section class="tint" id="services">
+    <div class="wrap">
+      <div class="sec-head">
+        <div class="sec-label">Услуги</div>
+        <h2>Какие сайты можно заказать</h2>
+        <p>Пять форматов — от одной страницы до небольшого каталога. Если не уверены, что подойдёт именно вам, напишите: подскажу без обязательств.</p>
+      </div>
+      <div class="grid">
+        <article class="card">
+          <div class="card-icon">01</div>
+          <h3>Лендинги</h3>
+          <p>Одна страница, которая последовательно рассказывает о вашем предложении: что вы делаете, для кого и как с вами связаться. Подходит для запуска услуги или акции.</p>
+        </article>
+        <article class="card">
+          <div class="card-icon">02</div>
+          <h3>Сайты-портфолио</h3>
+          <p>Аккуратная страница с вашими работами, фотографиями и коротким рассказом о себе. Удобно, когда нужно показать проекты, а не пересылать их в мессенджере по одному.</p>
+        </article>
+        <article class="card">
+          <div class="card-icon">03</div>
+          <h3>Сайты для услуг</h3>
+          <p>Если вы мастер, специалист или небольшая команда: описание услуг, примеры, ответы на частые вопросы и заметная кнопка связи.</p>
+        </article>
+        <article class="card">
+          <div class="card-icon">04</div>
+          <h3>Сайты для товаров</h3>
+          <p>Витрина с карточками товаров и ценами: покупатель может посмотреть ассортимент и написать вам, чтобы заказать. Без сложной системы оплаты — всё просто.</p>
+        </article>
+        <article class="card">
+          <div class="card-icon">05</div>
+          <h3>Страницы для заведений, блогеров и стримеров</h3>
+          <p>Одна страница с меню, расписанием, ссылками на соцсети, донаты и записи эфиров. Всё важное в одном месте, чтобы не искать по профилям.</p>
+        </article>
+        <article class="card">
+          <div class="card-icon">06</div>
+          <h3>Не нашли свой вариант?</h3>
+          <p>Напишите, что за проект и какая задача. Предложу подходящий формат или честно скажу, если для вашего случая лучше другое решение.</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- 3. HOW I CAN HELP -->
+  <section id="help">
+    <div class="wrap">
+      <div class="sec-head">
+        <div class="sec-label">Зачем нужен сайт</div>
+        <h2>Чем сайт помогает проекту</h2>
+        <p>Сайт — не гарантия роста продаж. Это инструмент, который решает несколько конкретных задач.</p>
+      </div>
+      <div class="help-grid">
+        <div class="help-item">
+          <div class="dot">✓</div>
+          <div><b>Представить проект в интернете</b><span>Одно место, куда можно отправить человека вместо длинного сообщения в мессенджере.</span></div>
+        </div>
+        <div class="help-item">
+          <div class="dot">✓</div>
+          <div><b>Понятно рассказать о предложении</b><span>Структура помогает объяснить, что вы делаете, кому и на каких условиях.</span></div>
+        </div>
+        <div class="help-item">
+          <div class="dot">✓</div>
+          <div><b>Показать работы</b><span>Фотографии и примеры видны сразу, а не теряются в ленте публикаций.</span></div>
+        </div>
+        <div class="help-item">
+          <div class="dot">✓</div>
+          <div><b>Упростить связь с клиентами</b><span>Кнопки звонка, почты и Telegram — человеку не нужно искать ваши контакты.</span></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 4. PROCESS -->
+  <section class="tint" id="process">
+    <div class="wrap">
+      <div class="sec-head">
+        <div class="sec-label">Этапы работы</div>
+        <h2>Как проходит работа</h2>
+        <p>Пять шагов без сложных терминов. Вы всегда понимаете, на каком этапе проект и что будет дальше.</p>
+      </div>
+      <div class="steps">
+        <div class="step">
+          <div class="step-num"></div>
+          <div><h3>Обсуждаем задачу и цели сайта</h3><p>Вы рассказываете, что за проект и что должен делать сайт. Я задаю вопросы и предлагаю формат.</p></div>
+        </div>
+        <div class="step">
+          <div class="step-num"></div>
+          <div><h3>Определяем структуру и стиль</h3><p>Решаем, какие блоки нужны и в каком порядке, подбираем настроение и оформление под ваш проект.</p></div>
+        </div>
+        <div class="step">
+          <div class="step-num"></div>
+          <div><h3>Создаём сайт и согласовываем детали</h3><p>Собираю страницу, показываю вам, вносим правки по текстам, блокам и оформлению.</p></div>
+        </div>
+        <div class="step">
+          <div class="step-num"></div>
+          <div><h3>Проверяем на телефоне и компьютере</h3><p>Смотрю, как сайт выглядит на разных экранах: ничего не разъезжается, кнопки удобно нажимать.</p></div>
+        </div>
+        <div class="step">
+          <div class="step-num"></div>
+          <div><h3>Передаём готовый результат</h3><p>Вы получаете работающий сайт и объяснение, как им пользоваться дальше.</p></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 5. WORKS -->
+  <section id="works">
+    <div class="wrap">
+      <div class="sec-head">
+        <div class="sec-label">Примеры работ</div>
+        <h2>Портфолио</h2>
+        <p>Здесь будут мои проекты. Сейчас раздел в наполнении — ниже места под будущие работы и учебные концепты, которые я делаю, чтобы оттачивать подход.</p>
+      </div>
+      <div class="works">
+        <article class="work">
+          <div class="work-thumb c1"><span class="badge">Концепт</span>Учебный проект · лендинг</div>
+          <div class="work-body">
+            <h3>Лендинг для кофейни</h3>
+            <p>Одностраничник с меню, атмосферой и кнопкой связи. Учебная работа: бренд вымышленный.</p>
+          </div>
+        </article>
+        <article class="work">
+          <div class="work-thumb c2"><span class="badge">Концепт</span>Учебный проект · портфолио</div>
+          <div class="work-body">
+            <h3>Портфолио мастера</h3>
+            <p>Страница с галереей работ и описанием услуг. Учебная работа для отработки структуры.</p>
+          </div>
+        </article>
+        <article class="work">
+          <div class="work-thumb c3"><span class="badge">Концепт</span>Учебный проект · витрина</div>
+          <div class="work-body">
+            <h3>Витрина товаров</h3>
+            <p>Карточки с ценами и кнопкой заказа. Учебная работа: товары и цены вымышлены.</p>
+          </div>
+        </article>
+      </div>
+      <div class="portfolio-note">
+        <b>Честно о разделе:</b> я начинаю и не выдаю учебные концепты за клиентские проекты. Когда появятся реальные работы — они займут эти места, а концепты останутся отдельно с пометкой.
+      </div>
+    </div>
+  </section>
+
+  <!-- 6. PRICE -->
+  <section class="tint" id="price">
+    <div class="wrap">
+      <div class="price-box">
+        <div class="sec-label">Стоимость</div>
+        <h2>Цена зависит от задачи</h2>
+        <p>Стоимость зависит от задачи и объёма работ — напишите мне, и мы обсудим проект.</p>
+        <a href="https://t.me/s_gresh" class="btn btn-primary" target="_blank" rel="noopener">Написать в Telegram</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- 7. ABOUT -->
+  <section id="about">
+    <div class="wrap about">
+      <div>
+        <div class="sec-label">Обо мне</div>
+        <h2>Дмитрий — создаю сайты для малого бизнеса и авторских проектов</h2>
+        <p>Я начинающий специалист по созданию сайтов. Работаю с заведениями, небольшим бизнесом, блогерами и стримерами: делаю лендинги, портфолио, сайты услуг и витрины товаров.</p>
+        <p>Мне важно разобраться в задаче, а не просто собрать красивую страницу. Поэтому перед работой я задаю вопросы: что за проект, кто ваши клиенты, что должно быть на сайте в первую очередь.</p>
+        <p><strong>Что вы получаете:</strong> понятную коммуникацию без технических терминов, внимание к деталям и сайт, который подходит именно вашему делу. Я продолжаю учиться и развиваюсь в этом направлении — и подхожу к каждому проекту так, как хотел бы, чтобы подходили ко мне.</p>
+      </div>
+      <aside class="about-card">
+        <h3>Коротко</h3>
+        <ul>
+          <li><span>Город</span><b>Санкт-Петербург</b></li>
+          <li><span>Формат</span><b>Онлайн и очно</b></li>
+          <li><span>С кем работаю</span><b>Малый бизнес, авторские проекты</b></li>
+          <li><span>Связь</span><b>Telegram, звонок, почта</b></li>
+        </ul>
+      </aside>
+    </div>
+  </section>
+
+  <!-- 8. FAQ -->
+  <section class="tint" id="faq">
+    <div class="wrap">
+      <div class="sec-head">
+        <div class="sec-label">Частые вопросы</div>
+        <h2>Вопросы и ответы</h2>
+      </div>
+      <div class="faq">
+        <details open>
+          <summary>Для кого вы создаёте сайты?</summary>
+          <p>Для заведений, малого бизнеса, блогеров, стримеров и специалистов, которые работают на себя. Если ваш проект не попадает ни в одну из этих категорий — напишите, обсудим.</p>
+        </details>
+        <details>
+          <summary>Какие сайты можно заказать?</summary>
+          <p>Лендинги, сайты-портфолио, сайты для услуг, витрины товаров и страницы для заведений, блогеров и стримеров. Точный формат подберём под вашу задачу.</p>
+        </details>
+        <details>
+          <summary>Можно ли работать удалённо?</summary>
+          <p>Да. Я работаю онлайн по всей России, а в Санкт-Петербурге возможна и личная встреча, если так удобнее.</p>
+        </details>
+        <details>
+          <summary>Как узнать стоимость?</summary>
+          <p>Напишите в Telegram или позвоните, расскажите в двух словах о проекте. Я задам несколько вопросов и назову стоимость — это бесплатно и без обязательств.</p>
+        </details>
+      </div>
+    </div>
+  </section>
+
+  <!-- 9. FINAL -->
+  <section class="final">
+    <h2>Обсудим идею вашего сайта</h2>
+    <p>Расскажите, что за проект и что должен делать сайт. Подскажу, какой формат подойдёт, и назову стоимость — без обязательств.</p>
+    <a href="https://t.me/s_gresh" class="btn btn-primary" target="_blank" rel="noopener">Написать в Telegram</a>
+    <div class="final-contacts">
+      <a href="tel:+79992366473">+7 999 236-64-73</a>
+      <a href="mailto:kalibernovd@gmail.com">kalibernovd@gmail.com</a>
+      <a href="https://t.me/s_gresh" target="_blank" rel="noopener">@s_gresh</a>
+    </div>
+  </section>
+
+</main>
+
+<footer>
+  <div class="wrap foot">
+    <div>© 2026 Дмитрий. Создание сайтов для бизнеса и авторских проектов.</div>
+    <div>Санкт-Петербург · работаю удалённо по России</div>
+  </div>
+</footer>
+
+</body>
+</html>
