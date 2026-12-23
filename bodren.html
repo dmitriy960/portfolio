@@ -38,6 +38,7 @@
   --r:16px;
 }
 *{box-sizing:border-box;margin:0;padding:0}
+.sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
 html{scroll-behavior:smooth}
 body{
   font-family:'Inter',-apple-system,BlinkMacSystemFont,sans-serif;
@@ -299,6 +300,8 @@ h2{font-size:clamp(30px,4.4vw,46px);line-height:1.08;letter-spacing:-1.2px;color
 }
 .field input::placeholder,.field textarea::placeholder{color:rgba(247,240,228,.3)}
 .field input:focus,.field select:focus,.field textarea:focus{border-color:var(--caramel);background:rgba(0,0,0,.42)}
+.field.invalid input,.field.invalid select,.field.invalid textarea{border-color:#e0907f;background:rgba(224,144,127,.08)}
+.ord-err{margin-top:12px;font-size:13.5px;color:#f0a292;line-height:1.5}
 .field select option{background:#241610;color:#f7f0e4}
 .field textarea{resize:vertical;min-height:64px}
 .ord-full{grid-column:1/-1}
@@ -375,6 +378,7 @@ h2{font-size:clamp(30px,4.4vw,46px);line-height:1.08;letter-spacing:-1.2px;color
   </section>
 
   <div class="adv">
+    <h2 class="sr-only">Почему BODREN</h2>
     <div class="wrap adv-in">
       <div class="adv-item">
         <div class="adv-ico">
@@ -629,6 +633,7 @@ h2{font-size:clamp(30px,4.4vw,46px);line-height:1.08;letter-spacing:-1.2px;color
             <span class="ord-hint">Откроется Telegram с готовым сообщением — останется нажать «Отправить»</span>
           </div>
           <div class="ord-ok" id="ordOk" hidden></div>
+          <div class="ord-err" id="ordErr" hidden></div>
         </form>
       </div>
       <div class="demo-note">
@@ -683,6 +688,26 @@ ordForm.addEventListener('submit', e => {
   const drink = ordDrink.value;
   const time  = document.getElementById('ordTime').value.trim();
   const note  = document.getElementById('ordNote').value.trim();
+  const ordErr = document.getElementById('ordErr');
+
+  // проверка полей — без неё в Telegram уходили пустые заявки
+  const problems = [];
+  function mark(id, bad){
+    const f = document.getElementById(id).closest('.field');
+    if(f) f.classList.toggle('invalid', bad);
+  }
+  if(name.length < 2){ problems.push('напишите имя'); mark('ordName', true); } else mark('ordName', false);
+  const digits = phone.replace(/\D/g, '');
+  if(digits.length < 10){ problems.push('проверьте номер телефона'); mark('ordPhone', true); } else mark('ordPhone', false);
+
+  if(problems.length){
+    ordErr.textContent = 'Пожалуйста, ' + problems.join(' и ');
+    ordErr.hidden = false;
+    ordOk.hidden = true;
+    document.getElementById(name.length < 2 ? 'ordName' : 'ordPhone').focus();
+    return;
+  }
+  ordErr.hidden = true;
 
   const msg = 'Заказ в BODREN\n\n'
     + 'Напиток: ' + drink + '\n'
@@ -701,6 +726,13 @@ ordForm.addEventListener('submit', e => {
   } else {
     ordOk.textContent = 'Telegram открыт — нажмите «Отправить» в чате. Если не открылся, напишите нам: t.me/' + TG_USER;
   }
+});
+
+// снимаем пометку ошибки при вводе
+ordForm.addEventListener('input', e => {
+  const f = e.target.closest('.field');
+  if(f) f.classList.remove('invalid');
+  document.getElementById('ordErr').hidden = true;
 });
 </script>
 
