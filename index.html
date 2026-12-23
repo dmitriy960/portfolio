@@ -202,6 +202,36 @@ h2{font-size:clamp(25px,3.4vw,36px);line-height:1.2;letter-spacing:-.8px;font-we
 .final-contacts{display:flex;gap:28px;justify-content:center;flex-wrap:wrap;margin-top:34px;font-size:15px;color:#c2c9c3}
 .final-contacts a:hover{color:#fff}
 
+/* ---------- заявка ---------- */
+.lead-form{
+  max-width:620px;margin:0 auto;text-align:left;
+  background:rgba(253,252,248,.05);border:1px solid rgba(253,252,248,.14);
+  border-radius:18px;padding:30px;
+}
+@media(max-width:600px){.lead-form{padding:20px 16px}}
+.lf-grid{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+@media(max-width:560px){.lf-grid{grid-template-columns:1fr}}
+.lf-field{display:flex;flex-direction:column;gap:6px}
+.lf-field.full{grid-column:1/-1}
+.lf-field label{font-size:11.5px;letter-spacing:1.3px;text-transform:uppercase;color:#9aa8a0;font-weight:600}
+.lf-field input,.lf-field select,.lf-field textarea{
+  background:rgba(0,0,0,.22);border:1px solid rgba(253,252,248,.18);border-radius:10px;
+  padding:12px 14px;color:#fff;font-family:inherit;font-size:15px;outline:none;
+  transition:border-color .2s,background .2s;width:100%;
+}
+.lf-field input::placeholder,.lf-field textarea::placeholder{color:rgba(253,252,248,.34)}
+.lf-field input:focus,.lf-field select:focus,.lf-field textarea:focus{border-color:#9dbb9d;background:rgba(0,0,0,.34)}
+.lf-field select{appearance:none;background-image:url("data:image/svg+xml;charset=UTF-8,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8'%3E%3Cpath d='M1 1l5 5 5-5' stroke='%239aa8a0' stroke-width='1.6' fill='none' stroke-linecap='round'/%3E%3C/svg%3E");background-repeat:no-repeat;background-position:right 14px center;padding-right:36px}
+.lf-field select option{background:#2b332e;color:#fff}
+.lf-field textarea{resize:vertical;min-height:60px}
+.lf-actions{display:flex;align-items:center;gap:14px;margin-top:18px;flex-wrap:wrap}
+.lf-actions .btn-primary{background:#fdfcf8;color:#26302a;box-shadow:none;border:none;cursor:pointer;padding:14px 28px}
+.lf-actions .btn-primary:hover{background:#f3eee3}
+.lf-hint{font-size:12.5px;color:#8d9b93;max-width:30ch;line-height:1.45}
+@media(max-width:560px){.lf-actions .btn-primary{width:100%}}
+.lf-ok{margin-top:14px;padding:12px 15px;border-radius:10px;font-size:14px;background:rgba(157,187,157,.14);border:1px solid rgba(157,187,157,.32);color:#cfe0cf}
+.lf-err{margin-top:14px;font-size:13.5px;color:#e8b4a8}
+
 /* ---------- footer ---------- */
 footer{border-top:1px solid var(--line);padding:26px 0 40px;font-size:13.5px;color:var(--ink-soft)}
 .foot{display:flex;justify-content:space-between;gap:18px;flex-wrap:wrap}
@@ -465,10 +495,51 @@ footer{border-top:1px solid var(--line);padding:26px 0 40px;font-size:13.5px;col
   </section>
 
   <!-- 9. FINAL -->
-  <section class="final">
+  <section class="final" id="contact">
     <h2>Обсудим идею вашего сайта</h2>
-    <p>Расскажите, что за проект и что должен делать сайт. Подскажу, какой формат подойдёт, и назову стоимость — без обязательств.</p>
-    <a href="https://t.me/s_gresh" class="btn btn-primary" target="_blank" rel="noopener">Написать в Telegram</a>
+    <p>Ответьте на четыре вопроса — откроется Telegram с готовым сообщением. Подскажу формат и назову стоимость, без обязательств.</p>
+
+    <form class="lead-form" id="leadForm" novalidate>
+      <div class="lf-grid">
+        <div class="lf-field">
+          <label for="lfName">Как вас зовут</label>
+          <input id="lfName" name="name" required placeholder="Анна" autocomplete="name">
+        </div>
+        <div class="lf-field">
+          <label for="lfWhat">Что нужно сделать</label>
+          <select id="lfWhat" name="what">
+            <option>Лендинг — одна страница</option>
+            <option>Сайт-визитка — 2–4 страницы</option>
+            <option>Сайт услуг с заявками</option>
+            <option>Пока не знаю, нужен совет</option>
+          </select>
+        </div>
+        <div class="lf-field full">
+          <label for="lfRef">Есть сайт, который нравится?</label>
+          <input id="lfRef" name="ref" placeholder="Вставьте ссылку, если есть — необязательно">
+        </div>
+        <div class="lf-field">
+          <label for="lfBudget">Бюджет</label>
+          <select id="lfBudget" name="budget">
+            <option>до 15 000 ₽</option>
+            <option selected>15–30 000 ₽</option>
+            <option>30–60 000 ₽</option>
+            <option>не знаю, предложите</option>
+          </select>
+        </div>
+        <div class="lf-field">
+          <label for="lfAbout">Пара слов о проекте</label>
+          <input id="lfAbout" name="about" placeholder="Кофейня на Петроградке">
+        </div>
+      </div>
+      <div class="lf-actions">
+        <button type="submit" class="btn btn-primary">Написать в Telegram</button>
+        <span class="lf-hint">Откроется чат с готовым сообщением — останется нажать «Отправить»</span>
+      </div>
+      <div class="lf-ok" id="lfOk" hidden></div>
+      <div class="lf-err" id="lfErr" hidden></div>
+    </form>
+
     <div class="final-contacts">
       <a href="tel:+79992366473">+7 999 236-64-73</a>
       <a href="mailto:kalibernovd@gmail.com">kalibernovd@gmail.com</a>
@@ -484,6 +555,46 @@ footer{border-top:1px solid var(--line);padding:26px 0 40px;font-size:13.5px;col
     <div>Санкт-Петербург · работаю удалённо по России</div>
   </div>
 </footer>
+
+<script>
+// Заявка с сайта → готовое сообщение в Telegram. Без сервера, без базы, бесплатно.
+// Замените ник, если поменяется Telegram.
+const TG_USER = 's_gresh';
+
+const leadForm = document.getElementById('leadForm');
+const lfOk = document.getElementById('lfOk');
+const lfErr = document.getElementById('lfErr');
+
+leadForm.addEventListener('submit', e => {
+  e.preventDefault();
+  lfOk.hidden = true;
+  lfErr.hidden = true;
+
+  const name   = document.getElementById('lfName').value.trim();
+  const what   = document.getElementById('lfWhat').value;
+  const ref    = document.getElementById('lfRef').value.trim();
+  const budget = document.getElementById('lfBudget').value;
+  const about  = document.getElementById('lfAbout').value.trim();
+
+  if (!name) {
+    lfErr.textContent = 'Напишите, как вас зовут — чтобы знать, к кому обращаться';
+    lfErr.hidden = false;
+    document.getElementById('lfName').focus();
+    return;
+  }
+
+  const msg = 'Заявка с сайта\n\n'
+    + 'Имя: ' + name + '\n'
+    + 'Что нужно: ' + what + '\n'
+    + (about ? 'О проекте: ' + about + '\n' : '')
+    + (ref ? 'Нравится вот это: ' + ref + '\n' : '')
+    + 'Бюджет: ' + budget;
+
+  window.open('https://t.me/' + TG_USER + '?text=' + encodeURIComponent(msg), '_blank');
+  lfOk.hidden = false;
+  lfOk.textContent = 'Telegram открыт — нажмите «Отправить» в чате. Если не открылся: t.me/' + TG_USER;
+});
+</script>
 
 </body>
 </html>
