@@ -378,6 +378,33 @@ section.tint{background:linear-gradient(180deg,var(--cream-2) 0%,var(--cream) 10
 .lt-list div span:last-child{color:#fdfaf6;font-weight:500;text-align:right}
 .lt-note{font-size:11.5px;color:rgba(253,250,246,.42);line-height:1.7;margin-bottom:22px}
 
+/* ---------- FAQ ---------- */
+.faq{max-width:820px;margin:0 auto}
+.faq details{border-bottom:1px solid var(--line)}
+.faq details:first-child{border-top:1px solid var(--line)}
+.faq summary{
+  padding:24px 40px 24px 0;font-size:17px;font-family:'Cormorant Garamond',serif;
+  font-weight:600;cursor:pointer;list-style:none;position:relative;letter-spacing:-.2px;
+  transition:color .2s;
+}
+.faq summary::-webkit-details-marker{display:none}
+.faq summary:hover{color:var(--terra)}
+.faq summary:after{
+  content:"+";position:absolute;right:4px;top:50%;transform:translateY(-50%);
+  font-size:22px;font-weight:400;color:var(--terra);font-family:'Inter',sans-serif;
+  transition:transform .25s;
+}
+.faq details[open] summary:after{transform:translateY(-50%) rotate(45deg)}
+.faq-a{padding:0 40px 24px 0;font-size:14px;color:var(--muted);line-height:1.8;font-weight:400;margin-top:-6px}
+.faq-a b{color:var(--ink);font-weight:600}
+
+/* пометка о заменяемых данных */
+.replace-note{
+  margin-top:44px;padding:20px 24px;background:rgba(176,96,60,.05);
+  border-left:2px solid var(--terra-l);font-size:12.5px;color:var(--muted);line-height:1.75;
+}
+.replace-note b{color:var(--ink);font-weight:600;display:block;margin-bottom:5px;font-size:13px}
+
 /* ---------- footer ---------- */
 footer{background:var(--green-d);color:#e8dfd2;padding:80px 0 0;margin-top:0}
 .foot-grid{display:grid;grid-template-columns:1.6fr 1fr 1fr 1.2fr;gap:48px;padding-bottom:56px}
@@ -421,6 +448,7 @@ footer{background:var(--green-d);color:#e8dfd2;padding:80px 0 0;margin-top:0}
       <a href="#story">О мастерской</a>
       <a href="#delivery">Доставка</a>
       <a href="#reviews">Отзывы</a>
+      <a href="#faq">Вопросы</a>
       <a href="#contact">Заявка</a>
     </nav>
     <div class="hdr-actions">
@@ -443,6 +471,7 @@ footer{background:var(--green-d);color:#e8dfd2;padding:80px 0 0;margin-top:0}
   <a href="#story">О мастерской</a>
   <a href="#delivery">Доставка</a>
   <a href="#reviews">Отзывы</a>
+  <a href="#faq">Вопросы</a>
   <a href="#contact">Заявка</a>
 </div>
 
@@ -599,13 +628,60 @@ footer{background:var(--green-d);color:#e8dfd2;padding:80px 0 0;margin-top:0}
       <div class="deliv-card">
         <div class="n">2</div>
         <h3>Доставка по городу</h3>
-        <p><b>400 ₽</b> в пределах КАД. За МКАД и в область — от 700 ₽, рассчитываем по адресу. Самовывоз с мастерской — бесплатно.</p>
+        <p><b>400 ₽</b> в пределах КАД. За КАД и в область — от 700 ₽, рассчитываем по адресу. Самовывоз с мастерской — бесплатно.</p>
       </div>
       <div class="deliv-card">
         <div class="n">3</div>
         <h3>Фото и подтверждение</h3>
         <p>Перед отправкой пришлём <b>фото готового букета</b> в Telegram. Если что-то не так — соберём заново, пока не отправили.</p>
       </div>
+    </div>
+  </div>
+</section>
+
+<!-- ========== FAQ ========== -->
+<section id="faq">
+  <div class="wrap">
+    <div class="sec-head" style="justify-content:center;text-align:center">
+      <div style="margin:0 auto">
+        <div class="sec-label">Вопросы</div>
+        <h2>Частые вопросы</h2>
+      </div>
+    </div>
+    <div class="faq">
+      <details>
+        <summary>Как быстро привезёте букет?</summary>
+        <div class="faq-a">При заказе <b>до 15:00</b> — в тот же день по Санкт-Петербургу. Позже 15:00 — на следующий день, точное время согласуем в Telegram или по телефону.</div>
+      </details>
+      <details>
+        <summary>Сколько стоит доставка?</summary>
+        <div class="faq-a"><b>400 ₽</b> в пределах КАД, за КАД и в область — от 700 ₽. От <b>7 000 ₽</b> доставка по городу бесплатная. Самовывоз с мастерской — всегда бесплатно.</div>
+      </details>
+      <details>
+        <summary>Можно ли посмотреть букет до отправки?</summary>
+        <div class="faq-a">Да, и мы делаем это всегда. Перед отправкой фотографируем готовый букет и присылаем фото в Telegram. Если что-то не так — пересоберём, пока курьер не выехал.</div>
+      </details>
+      <details>
+        <summary>Сколько простоят цветы?</summary>
+        <div class="faq-a">Срезанные цветы — обычно <b>5–7 дней</b> при ежедневной смене воды. Сухоцветы стоят <b>месяцами</b> и не требуют воды. К каждому букету прилагаем короткую памятку по уходу.</div>
+      </details>
+      <details>
+        <summary>Можно заказать букет по своему бюджету?</summary>
+        <div class="faq-a">Да. Скажите сумму и повод — соберём в рамках. В каталоге есть букеты <b>от 3 400 ₽</b>, но можем собрать и дешевле из сезонных цветов.</div>
+      </details>
+      <details>
+        <summary>Есть ли доставка в другие города?</summary>
+        <div class="faq-a">Пока работаем только по Санкт-Петербургу и области. В другие города доставку не отправляем — цветы не переживут дорогу.</div>
+      </details>
+      <details>
+        <summary>Что делать, если букет пришёл повреждённым?</summary>
+        <div class="faq-a">Напишите нам в течение <b>двух часов</b> и приложите фото. Заменим букет или вернём деньги — без споров.</div>
+      </details>
+    </div>
+
+    <div class="replace-note">
+      <b>О демонстрационных данных</b>
+      Название мастерской, семь букетов с ценами, отзывы, условия доставки и адрес — вымышленные и служат примером. В реальном проекте на их место встают настоящие: ассортимент, цены, фотографии, сроки и контакты. Фотографии в этом концепте сгенерированы.
     </div>
   </div>
 </section>
