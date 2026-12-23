@@ -615,8 +615,8 @@ h2{font-size:clamp(30px,4.4vw,46px);line-height:1.08;letter-spacing:-1.2px;color
             </div>
           </div>
           <div class="ord-actions">
-            <button type="submit" class="btn btn-caramel">Отправить заявку</button>
-            <span class="ord-hint">Откроется ваша почта с готовым письмом — останется нажать «Отправить»</span>
+            <button type="submit" class="btn btn-caramel">Отправить в Telegram</button>
+            <span class="ord-hint">Откроется Telegram с готовым сообщением — останется нажать «Отправить»</span>
           </div>
           <div class="ord-ok" id="ordOk" hidden></div>
         </form>
@@ -662,7 +662,10 @@ document.querySelectorAll('.order-btn').forEach(btn => {
   });
 });
 
-// отправка: собирает письмо — это настоящее действие, работает без сервера
+// отправка: собирает готовое сообщение в Telegram — без сервера, без базы, бесплатно
+// ВАЖНО: замените ник на свой — здесь заявки идут на @s_gresh
+const TG_USER = 's_gresh';
+
 ordForm.addEventListener('submit', e => {
   e.preventDefault();
   const name  = document.getElementById('ordName').value.trim();
@@ -671,20 +674,16 @@ ordForm.addEventListener('submit', e => {
   const time  = document.getElementById('ordTime').value.trim();
   const note  = document.getElementById('ordNote').value.trim();
 
-  const body = 'Заказ в BODREN\n\n'
+  const msg = 'Заказ в BODREN\n\n'
     + 'Напиток: ' + drink + '\n'
     + 'Имя: ' + name + '\n'
     + 'Телефон: ' + phone + '\n'
     + 'Когда: ' + (time || 'как можно скорее')
     + (note ? '\nПожелания: ' + note : '');
 
-  const mailto = 'mailto:hello@bodren.ru'
-    + '?subject=' + encodeURIComponent('Заказ: ' + drink)
-    + '&body=' + encodeURIComponent(body);
-
-  window.location.href = mailto;
+  window.open('https://t.me/' + TG_USER + '?text=' + encodeURIComponent(msg), '_blank');
   ordOk.hidden = false;
-  ordOk.textContent = 'Письмо готово — проверьте почту и нажмите «Отправить». Напиток: ' + drink + '.';
+  ordOk.textContent = 'Telegram открыт — нажмите «Отправить» в чате. Если не открылся, напишите нам: t.me/' + TG_USER;
 });
 </script>
 
