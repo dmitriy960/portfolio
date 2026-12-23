@@ -10,11 +10,11 @@
 <meta property="og:locale" content="ru_RU">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://dmitriy960.github.io/portfolio/shop.html">
-<meta property="og:image" content="https://dmitriy960.github.io/portfolio/img/hero-flowers.jpg">
-<meta property="og:image:width" content="1800">
-<meta property="og:image:height" content="1200">
+<meta property="og:image" content="https://dmitriy960.github.io/portfolio/img/og-flowers.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:image" content="https://dmitriy960.github.io/portfolio/img/hero-flowers.jpg">
+<meta name="twitter:image" content="https://dmitriy960.github.io/portfolio/img/og-flowers.jpg">
 <meta name="robots" content="index, follow">
 <link rel="canonical" href="https://dmitriy960.github.io/portfolio/shop.html">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%23b5643c'/%3E%3Ctext x='16' y='23' font-family='Georgia,serif' font-size='17' font-weight='bold' fill='%23faf5ed' text-anchor='middle'%3EЛ%3C/text%3E%3C/svg%3E">
@@ -436,14 +436,13 @@ footer{background:var(--green-d);color:#e8dfd2;padding:80px 0 0;margin-top:0}
 .demo-note a{color:var(--ink);font-weight:600;border-bottom:1px solid var(--line);padding-bottom:2px}
 </style>
 </head>
-<body>
+<body id="top">
 
 <!-- ========== HEADER ========== -->
 <header class="hdr">
   <div class="wrap hdr-in">
-    <a href="#" class="logo">ЛОЗА<span>цветочная мастерская</span></a>
+    <a href="#top" class="logo">ЛОЗА<span>цветочная мастерская</span></a>
     <nav class="nav">
-      <a href="#catalog">Букеты</a>
       <a href="#catalog">Каталог</a>
       <a href="#story">О мастерской</a>
       <a href="#delivery">Доставка</a>
@@ -461,7 +460,7 @@ footer{background:var(--green-d);color:#e8dfd2;padding:80px 0 0;margin-top:0}
   </div>
   <div class="search-bar" id="searchBar">
     <div class="wrap">
-      <input type="search" id="searchInput" placeholder="Найти букет: пионы, розы, сухоцветы…" autocomplete="off">
+      <input type="search" id="searchInput" placeholder="Найти букет: пионы, розы, сухоцветы…" autocomplete="off" aria-label="Поиск букета по названию">
       <div class="search-hint" id="searchHint"></div>
     </div>
   </div>
@@ -762,10 +761,11 @@ footer{background:var(--green-d);color:#e8dfd2;padding:80px 0 0;margin-top:0}
       <div>
         <h4>Каталог</h4>
         <ul>
-          <li><a href="#catalog">Все букеты</a></li>
-          <li><a href="#catalog">Пионы</a></li>
-          <li><a href="#catalog">Розы</a></li>
-          <li><a href="#catalog">Сухоцветы</a></li>
+          <li><a href="#catalog" data-cat-jump="all">Все букеты</a></li>
+          <li><a href="#catalog" data-cat-jump="Пионы">Пионы</a></li>
+          <li><a href="#catalog" data-cat-jump="Розы">Розы</a></li>
+          <li><a href="#catalog" data-cat-jump="Полевые">Полевые</a></li>
+          <li><a href="#catalog" data-cat-jump="Сухоцветы">Сухоцветы</a></li>
         </ul>
       </div>
       <div>
@@ -821,7 +821,7 @@ footer{background:var(--green-d);color:#e8dfd2;padding:80px 0 0;margin-top:0}
     <p id="modalText">Это демонстрационный проект — заказ не отправляется. Вот что было бы в заказе:</p>
     <div class="modal-list" id="modalList"></div>
     <button class="modal-btn" id="modalBtn">Написать в Telegram</button>
-    <a href="#" class="modal-close-link" id="modalBack">Вернуться к букетам</a>
+    <a href="#top" class="modal-close-link" id="modalBack">Вернуться к букетам</a>
   </div>
 </div>
 
@@ -850,6 +850,21 @@ footer{background:var(--green-d);color:#e8dfd2;padding:80px 0 0;margin-top:0}
   ];
 
   var cart = {};
+  var CART_KEY = "loza_cart_v1";
+  try{
+    var saved = localStorage.getItem(CART_KEY);
+    if(saved){
+      var parsed = JSON.parse(saved);
+      // берём только существующие товары и целые количества
+      for(var pk in parsed){
+        var qty = parseInt(parsed[pk], 10);
+        if(qty > 0 && products.some(function(p){ return p.id == pk; })) cart[pk] = qty;
+      }
+    }
+  }catch(e){}
+  function saveCart(){
+    try{ localStorage.setItem(CART_KEY, JSON.stringify(cart)); }catch(e){}
+  }
   var activeFilter = "all";
   var searchQuery = "";
 
@@ -979,6 +994,7 @@ footer{background:var(--green-d);color:#e8dfd2;padding:80px 0 0;margin-top:0}
 
   function addToCart(id){
     cart[id] = (cart[id] || 0) + 1;
+    saveCart();
     updateBadge();
     renderCart();
   }
@@ -1040,11 +1056,13 @@ footer{background:var(--green-d);color:#e8dfd2;padding:80px 0 0;margin-top:0}
     if(t.hasAttribute("data-minus")){
       var id = t.getAttribute("data-minus");
       if(cart[id] > 1){ cart[id]--; } else { delete cart[id]; }
+      saveCart();
       updateBadge(); renderCart();
       return;
     }
     if(t.hasAttribute("data-del")){
       delete cart[t.getAttribute("data-del")];
+      saveCart();
       updateBadge(); renderCart();
       toast("Удалено из корзины");
       return;
