@@ -1,0 +1,919 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>SHARP — барбершоп в Санкт-Петербурге | Стрижка, борода, бритьё</title>
+<meta name="description" content="SHARP — барбершоп в Санкт-Петербурге. Мужские стрижки, оформление бороды, классическое бритьё опасной бритвой. Запись онлайн, работаем ежедневно.">
+<meta property="og:title" content="SHARP — барбершоп в Санкт-Петербурге">
+<meta property="og:description" content="Мужские стрижки, оформление бороды, классическое бритьё. Запись онлайн.">
+<meta property="og:locale" content="ru_RU">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://dmitriy960.github.io/portfolio/barber.html">
+<meta property="og:image" content="https://dmitriy960.github.io/portfolio/img/barber-hero.jpg">
+<meta property="og:image:width" content="1400">
+<meta property="og:image:height" content="1867">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://dmitriy960.github.io/portfolio/img/barber-hero.jpg">
+<meta name="robots" content="index, follow">
+<link rel="canonical" href="https://dmitriy960.github.io/portfolio/barber.html">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%231a1714'/%3E%3Ctext x='16' y='23' font-family='Georgia,serif' font-size='18' font-weight='bold' fill='%23c9924f' text-anchor='middle'%3ES%3C/text%3E%3C/svg%3E">
+<meta name="theme-color" content="#141210">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#141210;
+  --bg-2:#1c1916;
+  --bg-3:#242019;
+  --line:rgba(232,220,204,.11);
+  --line-2:rgba(232,220,204,.2);
+  --cream:#f2ece2;
+  --muted:#9a9085;
+  --gold:#c9924f;
+  --gold-l:#e0b077;
+  --r:2px;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{
+  font-family:'Inter',-apple-system,BlinkMacSystemFont,sans-serif;
+  background:var(--bg);color:var(--cream);line-height:1.65;
+  -webkit-font-smoothing:antialiased;overflow-x:hidden;
+}
+h1,h2,h3,.display{font-family:'Bebas Neue',Impact,sans-serif;font-weight:400;letter-spacing:1px;line-height:1}
+img{max-width:100%;display:block}
+a{color:inherit;text-decoration:none}
+button{font-family:inherit;cursor:pointer;border:none;background:none;color:inherit}
+.wrap{max-width:1220px;margin:0 auto;padding:0 26px}
+@media(max-width:600px){.wrap{padding:0 18px}}
+
+/* ---------- header ---------- */
+.hdr{
+  position:sticky;top:0;z-index:80;
+  background:rgba(20,18,16,.86);backdrop-filter:blur(16px) saturate(140%);
+  border-bottom:1px solid var(--line);
+}
+.hdr-in{display:flex;align-items:center;justify-content:space-between;height:76px;gap:24px}
+.logo{font-family:'Bebas Neue',Impact,sans-serif;font-size:26px;letter-spacing:4px;color:var(--cream)}
+.logo span{
+  display:block;font-family:'Inter',sans-serif;font-size:7.5px;letter-spacing:3.4px;
+  color:var(--gold);font-weight:500;margin-top:-2px;text-transform:uppercase;
+}
+.nav{display:flex;gap:30px;font-size:12.5px;font-weight:400;letter-spacing:.6px}
+.nav a{color:var(--cream);opacity:.6;transition:opacity .2s;padding:4px 0}
+.nav a:hover{opacity:1}
+.hdr-cta{
+  padding:12px 24px;background:var(--gold);color:#1a1714;border-radius:var(--r);
+  font-size:11px;font-weight:600;letter-spacing:1.4px;text-transform:uppercase;
+  transition:background .2s;white-space:nowrap;
+}
+.hdr-cta:hover{background:var(--gold-l)}
+.burger{display:none;width:40px;height:40px;align-items:center;justify-content:center;font-size:19px;color:var(--cream)}
+@media(max-width:960px){
+  .nav{display:none}
+  .burger{display:flex}
+  .hdr-in{height:64px}
+  .logo{font-size:22px}
+  .hdr-cta{padding:10px 16px;font-size:10px}
+}
+.mob-nav{display:none;border-bottom:1px solid var(--line);background:var(--bg-2)}
+.mob-nav.open{display:block}
+.mob-nav a{display:block;padding:15px 26px;font-size:14px;border-bottom:1px solid var(--line);letter-spacing:.4px}
+.mob-nav a:last-child{border:none}
+
+/* ---------- hero ---------- */
+.hero{padding:60px 0 0;position:relative;overflow:hidden}
+.hero-grid{display:grid;grid-template-columns:1fr 1fr;gap:60px;align-items:center}
+.eyebrow{
+  display:inline-flex;align-items:center;gap:9px;font-size:10.5px;letter-spacing:2.6px;
+  text-transform:uppercase;color:var(--gold);margin-bottom:22px;font-weight:500;
+}
+.eyebrow:before{content:"";width:24px;height:1px;background:var(--gold);opacity:.6}
+.hero h1{font-size:clamp(52px,8vw,104px);line-height:.88;letter-spacing:1px;margin-bottom:24px}
+.hero h1 em{font-style:normal;color:var(--gold)}
+.hero p{font-size:15px;color:var(--muted);max-width:40ch;margin-bottom:32px;line-height:1.8;font-weight:300}
+.hero-actions{display:flex;gap:14px;flex-wrap:wrap;align-items:center}
+.btn{
+  display:inline-flex;align-items:center;gap:9px;padding:16px 32px;border-radius:var(--r);
+  font-size:11px;font-weight:600;letter-spacing:1.5px;text-transform:uppercase;
+  transition:.2s;white-space:nowrap;
+}
+.btn-primary{background:var(--gold);color:#1a1714}
+.btn-primary:hover{background:var(--gold-l)}
+.btn-ghost{border:1px solid var(--line-2);color:var(--cream)}
+.btn-ghost:hover{border-color:var(--gold);color:var(--gold)}
+.hero-img{position:relative;overflow:hidden}
+.hero-img img{width:100%;height:auto;display:block}
+.hero-stats{
+  position:absolute;bottom:0;right:0;background:rgba(20,18,16,.92);backdrop-filter:blur(10px);
+  display:flex;gap:0;border-top:1px solid var(--line);border-left:1px solid var(--line);
+}
+.hs{padding:16px 20px;text-align:center;border-right:1px solid var(--line)}
+.hs:last-child{border-right:none}
+.hs b{display:block;font-family:'Bebas Neue',sans-serif;font-size:26px;color:var(--gold);line-height:1;letter-spacing:1px}
+.hs span{font-size:9px;letter-spacing:1.2px;text-transform:uppercase;color:var(--muted);display:block;margin-top:5px}
+@media(max-width:960px){
+  .hero{padding:36px 0 0}
+  .hero-grid{grid-template-columns:1fr;gap:34px}
+  .hero-img{order:-1}
+  .hero p{max-width:none}
+  .btn{width:100%;justify-content:center}
+  .hero-actions{flex-direction:column;align-items:stretch}
+  .hero-stats{position:static;width:100%;justify-content:space-around;border-left:none}
+  .hs{padding:12px 8px;flex:1}
+  .hs b{font-size:20px}
+  .hs span{font-size:8px}
+}
+
+/* ---------- sections ---------- */
+section{padding:88px 0}
+section.tint{background:var(--bg-2)}
+.sec-head{margin-bottom:44px}
+.sec-head.center{text-align:center}
+.sec-label{
+  font-size:10px;font-weight:600;letter-spacing:2.8px;text-transform:uppercase;
+  color:var(--gold);margin-bottom:14px;
+}
+.sec-head h2{font-size:clamp(34px,4.6vw,58px);line-height:.98;letter-spacing:1px}
+.sec-head p{font-size:14.5px;color:var(--muted);max-width:52ch;margin-top:16px;line-height:1.8;font-weight:300}
+.sec-head.center p{margin-left:auto;margin-right:auto}
+
+/* ---------- advantages ---------- */
+.adv{display:grid;grid-template-columns:repeat(4,1fr);gap:1px;background:var(--line);border:1px solid var(--line)}
+.adv-item{background:var(--bg);padding:34px 28px;transition:background .25s}
+.adv-item:hover{background:var(--bg-3)}
+.adv-ico{
+  width:40px;height:40px;border:1px solid var(--line-2);border-radius:50%;
+  display:flex;align-items:center;justify-content:center;font-size:16px;
+  color:var(--gold);margin-bottom:20px;
+}
+.adv-item h3{font-family:'Inter',sans-serif;font-size:14px;font-weight:600;letter-spacing:.3px;margin-bottom:8px;line-height:1.3}
+.adv-item p{font-size:12.5px;color:var(--muted);line-height:1.65;font-weight:300}
+@media(max-width:900px){.adv{grid-template-columns:1fr 1fr}}
+@media(max-width:520px){.adv{grid-template-columns:1fr}}
+
+/* ---------- services ---------- */
+.services{display:grid;grid-template-columns:1fr 1fr;gap:1px;background:var(--line);border:1px solid var(--line)}
+.svc{background:var(--bg-2);padding:32px 30px;display:flex;flex-direction:column;transition:background .25s}
+.svc:hover{background:var(--bg-3)}
+.svc-top{display:flex;align-items:baseline;justify-content:space-between;gap:16px;margin-bottom:8px}
+.svc h3{font-family:'Bebas Neue',sans-serif;font-size:26px;letter-spacing:1.2px;line-height:1}
+.svc-price{
+  font-family:'Bebas Neue',sans-serif;font-size:24px;color:var(--gold);
+  letter-spacing:1px;white-space:nowrap;
+}
+.svc-desc{font-size:12.8px;color:var(--muted);line-height:1.7;margin-bottom:16px;flex:1;font-weight:300}
+.svc-meta{display:flex;align-items:center;justify-content:space-between;gap:14px;padding-top:14px;border-top:1px solid var(--line)}
+.svc-time{font-size:10.5px;letter-spacing:1.4px;text-transform:uppercase;color:var(--muted)}
+.svc-book{
+  font-size:10.5px;letter-spacing:1.4px;text-transform:uppercase;font-weight:600;
+  color:var(--gold);border-bottom:1px solid rgba(201,146,79,.4);padding-bottom:2px;
+  transition:.2s;background:none;
+}
+.svc-book:hover{color:var(--gold-l);border-color:var(--gold-l)}
+@media(max-width:900px){.services{grid-template-columns:1fr}}
+
+/* ---------- works ---------- */
+.works{display:grid;grid-template-columns:repeat(4,1fr);gap:12px}
+.work{position:relative;overflow:hidden;background:var(--bg-3)}
+.work img{width:100%;height:auto;display:block;transition:transform .7s cubic-bezier(.2,.6,.3,1)}
+.work:hover img{transform:scale(1.05)}
+.work-cap{
+  position:absolute;bottom:0;left:0;right:0;padding:20px 16px 16px;
+  background:linear-gradient(to top,rgba(16,14,12,.9),transparent);
+}
+.work-cap b{display:block;font-family:'Bebas Neue',sans-serif;font-size:19px;letter-spacing:1px;line-height:1;margin-bottom:3px}
+.work-cap span{font-size:10.5px;color:var(--muted);letter-spacing:.4px}
+@media(max-width:900px){.works{grid-template-columns:1fr 1fr;gap:8px}}
+
+/* ---------- stats bar ---------- */
+.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:1px;background:var(--line);border:1px solid var(--line);margin-top:52px}
+.stat{background:var(--bg);padding:32px 20px;text-align:center}
+.stat b{display:block;font-family:'Bebas Neue',sans-serif;font-size:44px;color:var(--gold);line-height:1;letter-spacing:1px}
+.stat span{font-size:10.5px;letter-spacing:1.6px;text-transform:uppercase;color:var(--muted);display:block;margin-top:8px;line-height:1.4}
+@media(max-width:700px){.stat b{font-size:32px}.stat{padding:22px 10px}.stat span{font-size:9px}}
+
+/* ---------- about ---------- */
+.about{display:grid;grid-template-columns:1fr 1fr;gap:64px;align-items:center}
+.about-img{position:relative;overflow:hidden}
+.about-img img{width:100%;height:auto;display:block}
+.about h2{font-size:clamp(32px,4.4vw,54px);line-height:.98;letter-spacing:1px;margin-bottom:22px}
+.about p{font-size:14.5px;color:var(--muted);margin-bottom:16px;line-height:1.85;font-weight:300}
+.about-list{list-style:none;margin-top:26px;display:grid;gap:14px}
+.about-list li{display:flex;gap:13px;align-items:flex-start;font-size:13.5px;color:var(--cream);font-weight:300}
+.about-list li:before{content:"—";color:var(--gold);flex:0 0 auto;font-weight:600}
+@media(max-width:900px){.about{grid-template-columns:1fr;gap:34px}}
+
+/* ---------- tools ---------- */
+.tools-grid{display:grid;grid-template-columns:1fr 1fr;gap:64px;align-items:center}
+.tools-grid h2{font-size:clamp(32px,4.4vw,54px);line-height:.98;letter-spacing:1px;margin-bottom:20px}
+.tools-grid p{font-size:14.5px;color:var(--muted);margin-bottom:16px;line-height:1.85;font-weight:300}
+.tools-img{overflow:hidden}
+.tools-img img{width:100%;height:auto;display:block}
+@media(max-width:900px){.tools-grid{grid-template-columns:1fr;gap:34px}}
+
+/* ---------- reviews ---------- */
+.reviews{display:grid;grid-template-columns:repeat(3,1fr);gap:1px;background:var(--line);border:1px solid var(--line)}
+.rev{background:var(--bg-2);padding:34px 30px;display:flex;flex-direction:column}
+.stars{color:var(--gold);font-size:12px;letter-spacing:3px;margin-bottom:16px}
+.rev p{font-size:13.5px;color:#c9c0b4;line-height:1.8;flex:1;margin-bottom:22px;font-weight:300}
+.rev-who{display:flex;align-items:center;gap:12px;padding-top:16px;border-top:1px solid var(--line)}
+.ava{
+  width:36px;height:36px;border-radius:50%;border:1px solid rgba(201,146,79,.4);color:var(--gold);
+  display:flex;align-items:center;justify-content:center;font-family:'Bebas Neue',sans-serif;
+  font-size:16px;letter-spacing:1px;flex:0 0 auto;
+}
+.rev-who b{display:block;font-size:12.5px;font-weight:600;line-height:1.3}
+.rev-who span{font-size:10.5px;color:var(--muted);letter-spacing:.3px}
+@media(max-width:900px){.reviews{grid-template-columns:1fr}}
+
+/* ---------- faq ---------- */
+.faq{max-width:840px;margin:0 auto}
+.faq details{border-bottom:1px solid var(--line)}
+.faq details:first-child{border-top:1px solid var(--line)}
+.faq summary{
+  padding:22px 40px 22px 0;font-size:15.5px;font-weight:500;cursor:pointer;list-style:none;
+  position:relative;letter-spacing:.2px;transition:color .2s;
+}
+.faq summary::-webkit-details-marker{display:none}
+.faq summary:hover{color:var(--gold)}
+.faq summary:after{
+  content:"+";position:absolute;right:4px;top:50%;transform:translateY(-50%);
+  font-size:20px;font-weight:300;color:var(--gold);transition:transform .25s;
+}
+.faq details[open] summary:after{transform:translateY(-50%) rotate(45deg)}
+.faq-a{padding:0 40px 22px 0;font-size:13.5px;color:var(--muted);line-height:1.85;margin-top:-4px;font-weight:300}
+.faq-a b{color:var(--cream);font-weight:500}
+
+/* ---------- booking ---------- */
+.booking{background:linear-gradient(155deg,#1c1916 0%,#242019 100%);border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+.book-grid{display:grid;grid-template-columns:.85fr 1.15fr;gap:64px;align-items:start}
+.book-info h2{font-size:clamp(34px,4.4vw,56px);line-height:.98;letter-spacing:1px;margin-bottom:20px}
+.book-info p{font-size:14px;color:var(--muted);line-height:1.85;margin-bottom:28px;font-weight:300;max-width:36ch}
+.book-contacts{display:grid;gap:12px;font-size:13.5px}
+.book-contacts a{display:flex;align-items:center;gap:11px;color:var(--cream);transition:color .2s;font-weight:300}
+.book-contacts a:hover{color:var(--gold)}
+.bc-item{display:flex;align-items:center;gap:11px;color:var(--muted);font-weight:300}
+.book-contacts .ci{color:var(--gold);font-size:14px;width:18px;flex:0 0 auto}
+.book-form{background:rgba(0,0,0,.24);border:1px solid var(--line);padding:36px 32px}
+@media(max-width:600px){.book-form{padding:24px 18px}}
+.bf-grid{display:grid;grid-template-columns:1fr 1fr;gap:18px}
+@media(max-width:560px){.bf-grid{grid-template-columns:1fr}}
+.field{display:flex;flex-direction:column;gap:7px}
+.field.full{grid-column:1/-1}
+.field label{font-size:9.5px;letter-spacing:1.8px;text-transform:uppercase;color:var(--muted);font-weight:600}
+.field input,.field select,.field textarea{
+  background:rgba(0,0,0,.3);border:1px solid var(--line-2);border-radius:var(--r);
+  padding:12px 14px;color:var(--cream);font-family:inherit;font-size:14px;outline:none;
+  transition:border-color .2s;width:100%;font-weight:300;
+}
+.field input::placeholder,.field textarea::placeholder{color:rgba(242,236,226,.26)}
+.field input:focus,.field select:focus,.field textarea:focus{border-color:var(--gold)}
+.field select{appearance:none;background-image:url("data:image/svg+xml;charset=UTF-8,%3Csvg xmlns='http://www.w3.org/2000/svg' width='11' height='7'%3E%3Cpath d='M1 1l4.5 4.5L10 1' stroke='%23c9924f' stroke-width='1.3' fill='none' stroke-linecap='round'/%3E%3C/svg%3E");background-repeat:no-repeat;background-position:right 14px center;padding-right:34px;cursor:pointer}
+.field select option{background:#1c1916;color:var(--cream)}
+.field textarea{resize:vertical;min-height:56px}
+.field.invalid input,.field.invalid select{border-color:#c9614f}
+.bf-actions{margin-top:24px}
+.bf-actions .btn{width:100%;justify-content:center;padding:17px}
+.bf-hint{font-size:10.5px;color:var(--muted);margin-top:12px;text-align:center;line-height:1.6;letter-spacing:.3px}
+.bf-err{margin-top:14px;font-size:12px;color:#e0907f;letter-spacing:.3px}
+
+/* окно подтверждения */
+.book-thanks{text-align:center;animation:btIn .4s ease}
+@keyframes btIn{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:none}}
+.bt-check{
+  width:56px;height:56px;border-radius:50%;border:1px solid rgba(201,146,79,.5);color:var(--gold);
+  font-size:24px;display:flex;align-items:center;justify-content:center;margin:0 auto 20px;
+}
+.book-thanks h3{font-family:'Bebas Neue',sans-serif;font-size:32px;letter-spacing:1.2px;margin-bottom:12px}
+.bt-sub{font-size:13px;color:var(--muted);line-height:1.8;margin-bottom:24px;font-weight:300}
+.bt-list{border-top:1px solid var(--line);border-bottom:1px solid var(--line);padding:14px 0;margin-bottom:22px;text-align:left}
+.bt-list div{display:flex;justify-content:space-between;gap:16px;padding:5px 0;font-size:12.5px;font-weight:300}
+.bt-list div span:first-child{color:var(--muted);flex:0 0 auto;letter-spacing:.3px}
+.bt-list div span:last-child{color:var(--cream);font-weight:500;text-align:right}
+.bt-note{font-size:11px;color:var(--muted);line-height:1.7;margin-bottom:20px}
+.bt-tg{
+  display:block;padding:15px;background:var(--gold);color:#1a1714;border-radius:var(--r);
+  font-size:10.5px;font-weight:600;letter-spacing:1.4px;text-transform:uppercase;
+  transition:background .2s;text-align:center;
+}
+.bt-tg:hover{background:var(--gold-l)}
+.bt-again{
+  display:block;width:100%;margin-top:14px;font-size:10px;letter-spacing:1.2px;
+  text-transform:uppercase;color:var(--muted);background:none;border:none;padding:6px;
+  border-bottom:1px solid var(--line);transition:color .2s;
+}
+.bt-again:hover{color:var(--cream)}
+
+/* ---------- footer ---------- */
+footer{background:#100e0c;padding:64px 0 0}
+.foot-grid{display:grid;grid-template-columns:1.6fr 1fr 1fr 1.2fr;gap:44px;padding-bottom:48px}
+.foot-logo{font-family:'Bebas Neue',sans-serif;font-size:24px;letter-spacing:4px;color:var(--cream);margin-bottom:14px}
+.foot-logo span{display:block;font-family:'Inter',sans-serif;font-size:7.5px;letter-spacing:3.2px;color:var(--gold);font-weight:500;margin-top:-1px}
+.foot-grid p{font-size:12.5px;color:var(--muted);line-height:1.8;max-width:32ch;font-weight:300}
+.foot-grid h4{
+  font-family:'Inter',sans-serif;font-size:9.5px;font-weight:600;letter-spacing:2.2px;
+  text-transform:uppercase;color:rgba(242,236,226,.45);margin-bottom:18px;
+}
+.foot-grid ul{list-style:none;display:grid;gap:10px}
+.foot-grid ul a{font-size:12.5px;color:var(--muted);transition:color .2s;font-weight:300}
+.foot-grid ul a:hover{color:var(--cream)}
+.foot-contact{display:grid;gap:10px;font-size:12.5px;color:var(--muted);font-weight:300}
+.foot-contact a{transition:color .2s}
+.foot-contact a:hover{color:var(--cream)}
+.foot-bottom{
+  border-top:1px solid var(--line);padding:22px 0;
+  display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;
+  font-size:10.5px;color:rgba(242,236,226,.32);letter-spacing:.6px;
+}
+@media(max-width:900px){.foot-grid{grid-template-columns:1fr 1fr;gap:32px;padding-bottom:36px}footer{padding:44px 0 0}}
+@media(max-width:560px){.foot-grid{grid-template-columns:1fr}}
+
+/* пометка о демо */
+.demo-note{
+  background:var(--bg-2);border-top:1px solid var(--line);padding:18px 0;
+  font-size:11.5px;color:var(--muted);text-align:center;line-height:1.7;
+}
+.demo-note a{color:var(--gold);border-bottom:1px solid rgba(201,146,79,.4);padding-bottom:1px}
+
+/* toast */
+.toast{
+  position:fixed;bottom:26px;left:50%;transform:translate(-50%,140%);
+  background:var(--gold);color:#1a1714;padding:13px 26px;border-radius:var(--r);
+  font-size:12px;font-weight:600;letter-spacing:.8px;z-index:130;
+  transition:transform .35s cubic-bezier(.34,1.4,.64,1);max-width:calc(100vw - 32px);text-align:center;
+}
+.toast.on{transform:translate(-50%,0)}
+</style>
+</head>
+<body>
+
+<!-- ========== HEADER ========== -->
+<header class="hdr">
+  <div class="wrap hdr-in">
+    <a href="barber.html" class="logo">SHARP<span>barbershop · spb</span></a>
+    <nav class="nav">
+      <a href="#about">О нас</a>
+      <a href="#services">Услуги</a>
+      <a href="#works">Работы</a>
+      <a href="#reviews">Отзывы</a>
+      <a href="#faq">Вопросы</a>
+    </nav>
+    <a href="#booking" class="hdr-cta">Записаться</a>
+    <button class="burger" id="burger" aria-label="Меню">☰</button>
+  </div>
+</header>
+<div class="mob-nav" id="mobNav">
+  <a href="#about">О нас</a>
+  <a href="#services">Услуги</a>
+  <a href="#works">Работы</a>
+  <a href="#reviews">Отзывы</a>
+  <a href="#faq">Вопросы</a>
+  <a href="#booking">Записаться</a>
+</div>
+
+<!-- ========== HERO ========== -->
+<section class="hero">
+  <div class="wrap hero-grid">
+    <div>
+      <div class="eyebrow">Санкт-Петербург</div>
+      <h1>Новый стандарт<br><em>мужской</em> стрижки</h1>
+      <p>Классические техники, современный подход, честная работа с формой. Без суеты и без «как обычно под машинку».</p>
+      <div class="hero-actions">
+        <a href="#booking" class="btn btn-primary">Записаться онлайн</a>
+        <a href="#services" class="btn btn-ghost">Услуги и цены →</a>
+      </div>
+    </div>
+    <div class="hero-img">
+      <img src="img/barber-hero.jpg" alt="Барбер оформляет бороду клиенту опасной бритвой" width="1400" height="1867">
+      <div class="hero-stats">
+        <div class="hs"><b>12+</b><span>лет опыта</span></div>
+        <div class="hs"><b>3×</b><span>мастера</span></div>
+        <div class="hs"><b>15+</b><span>услуг</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ========== ADVANTAGES ========== -->
+<section id="about">
+  <div class="wrap">
+    <div class="sec-head">
+      <div class="sec-label">Почему мы</div>
+      <h2>Там, где форма<br>встречает точность</h2>
+    </div>
+    <div class="adv">
+      <div class="adv-item">
+        <div class="adv-ico">✂</div>
+        <h3>Классика и современность</h3>
+        <p>Работаем и с проверенной классикой, и с актуальными формами — под ваш тип лица и стиль жизни.</p>
+      </div>
+      <div class="adv-item">
+        <div class="adv-ico">◈</div>
+        <h3>Опытные мастера</h3>
+        <p>Каждый мастер с опытом от пяти лет. Регулярно учимся и разбираем новые техники.</p>
+      </div>
+      <div class="adv-item">
+        <div class="adv-ico">◇</div>
+        <h3>Гигиена прежде всего</h3>
+        <p>Инструмент дезинфицируется после каждого клиента. Одноразовые расходники — всегда.</p>
+      </div>
+      <div class="adv-item">
+        <div class="adv-ico">★</div>
+        <h3>Качество без компромисса</h3>
+        <p>Используем профессиональную косметику для бритья и ухода. Не экономим на том, что на коже.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ========== SERVICES ========== -->
+<section class="tint" id="services">
+  <div class="wrap">
+    <div class="sec-head">
+      <div class="sec-label">Услуги и цены</div>
+      <h2>Что делаем</h2>
+      <p>Цены окончательные — без доплат за укладку и уход. Запись на конкретное время, без ожидания в очереди.</p>
+    </div>
+    <div class="services">
+      <article class="svc">
+        <div class="svc-top">
+          <h3>Мужская стрижка</h3>
+          <div class="svc-price">2 500 ₽</div>
+        </div>
+        <p class="svc-desc">Консультация, мытьё головы, стрижка машинкой и ножницами, укладка. Форма подбирается под тип лица и структуру волос.</p>
+        <div class="svc-meta">
+          <span class="svc-time">60 минут</span>
+          <button class="svc-book" data-book="Мужская стрижка">Записаться</button>
+        </div>
+      </article>
+
+      <article class="svc">
+        <div class="svc-top">
+          <h3>Стрижка + борода</h3>
+          <div class="svc-price">3 500 ₽</div>
+        </div>
+        <p class="svc-desc">Полный комплекс: стрижка головы и оформление бороды. Самый частый выбор — за один визит приводим в порядок всё.</p>
+        <div class="svc-meta">
+          <span class="svc-time">90 минут</span>
+          <button class="svc-book" data-book="Стрижка + борода">Записаться</button>
+        </div>
+      </article>
+
+      <article class="svc">
+        <div class="svc-top">
+          <h3>Оформление бороды</h3>
+          <div class="svc-price">1 500 ₽</div>
+        </div>
+        <p class="svc-desc">Форма, контуры, работа триммером и бритвой. В конце — масло или бальзам, чтобы кожа не раздражалась.</p>
+        <div class="svc-meta">
+          <span class="svc-time">40 минут</span>
+          <button class="svc-book" data-book="Оформление бороды">Записаться</button>
+        </div>
+      </article>
+
+      <article class="svc">
+        <div class="svc-top">
+          <h3>Классическое бритьё</h3>
+          <div class="svc-price">1 800 ₽</div>
+        </div>
+        <p class="svc-desc">Бритьё опасной бритвой в два прохода: горячее полотенце, пена, холодный компресс и уход после.</p>
+        <div class="svc-meta">
+          <span class="svc-time">45 минут</span>
+          <button class="svc-book" data-book="Классическое бритьё">Записаться</button>
+        </div>
+      </article>
+
+      <article class="svc">
+        <div class="svc-top">
+          <h3>Детская стрижка</h3>
+          <div class="svc-price">1 800 ₽</div>
+        </div>
+        <p class="svc-desc">Для детей до 12 лет. Спокойный темп, без спешки и уговоров — мастера умеют работать с детьми.</p>
+        <div class="svc-meta">
+          <span class="svc-time">45 минут</span>
+          <button class="svc-book" data-book="Детская стрижка">Записаться</button>
+        </div>
+      </article>
+
+      <article class="svc">
+        <div class="svc-top">
+          <h3>Камуфляж седины</h3>
+          <div class="svc-price">1 500 ₽</div>
+        </div>
+        <p class="svc-desc">Мягкое тонирование без эффекта «покрасился». Убирает седину на 60–80%, держится 3–4 недели.</p>
+        <div class="svc-meta">
+          <span class="svc-time">40 минут</span>
+          <button class="svc-book" data-book="Камуфляж седины">Записаться</button>
+        </div>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- ========== WORKS ========== -->
+<section id="works">
+  <div class="wrap">
+    <div class="sec-head">
+      <div class="sec-label">Работы</div>
+      <h2>Стрижки, которые говорят сами</h2>
+      <p>Несколько работ мастеров. Каждая форма подобрана под конкретного человека, а не «по шаблону».</p>
+    </div>
+    <div class="works">
+      <div class="work">
+        <img src="img/barber-1.jpg" alt="Мужская стрижка с чётким фейдом и ухоженной бородой" loading="lazy" width="900" height="900">
+        <div class="work-cap"><b>Классический фейд</b><span>Стрижка · борода</span></div>
+      </div>
+      <div class="work">
+        <img src="img/barber-2.jpg" alt="Текстурная стрижка с короткой бородой" loading="lazy" width="900" height="900">
+        <div class="work-cap"><b>Текстурный кроп</b><span>Стрижка</span></div>
+      </div>
+      <div class="work">
+        <img src="img/barber-3.jpg" alt="Классическая стрижка с пробором и гладко выбритым лицом" loading="lazy" width="900" height="900">
+        <div class="work-cap"><b>Классический пробор</b><span>Стрижка · бритьё</span></div>
+      </div>
+      <div class="work">
+        <img src="img/barber-4.jpg" alt="Короткая стрижка машинкой с полной бородой" loading="lazy" width="900" height="900">
+        <div class="work-cap"><b>Базз + борода</b><span>Стрижка · борода</span></div>
+      </div>
+    </div>
+
+    <div class="stats">
+      <div class="stat"><b>2 000+</b><span>клиентов</span></div>
+      <div class="stat"><b>12+</b><span>лет опыта</span></div>
+      <div class="stat"><b>15+</b><span>видов услуг</span></div>
+      <div class="stat"><b>98%</b><span>возвращаются</span></div>
+    </div>
+  </div>
+</section>
+
+<!-- ========== ABOUT ========== -->
+<section class="tint" id="story">
+  <div class="wrap about">
+    <div class="about-img">
+      <img src="img/barber-interior.jpg" alt="Интерьер барбершопа: кожаные кресла и тёплый свет" loading="lazy" width="2048" height="1365">
+    </div>
+    <div>
+      <div class="sec-label">О мастерской</div>
+      <h2>Не просто стрижка,<br>а привычка</h2>
+      <p>Мы открылись потому, что нам надоели места, где стригут быстро и молча. Здесь на стрижку уходит час — и это нормально: за час успеваешь разобраться, что человеку действительно идёт.</p>
+      <p>Три мастера, каждый со своим почерком. Никакой конвейерной работы: если ваш мастер занят, мы скажем честно и предложим время, а не «подстрижёт кто-нибудь».</p>
+      <ul class="about-list">
+        <li>Работаем по записи — без ожидания в очереди</li>
+        <li>Инструмент дезинфицируется после каждого клиента</li>
+        <li>Профессиональная косметика для бритья и ухода</li>
+        <li>Помним вашу форму и не начинаем разговор заново</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<!-- ========== TOOLS ========== -->
+<section id="tools">
+  <div class="wrap tools-grid">
+    <div>
+      <div class="sec-label">Инструмент</div>
+      <h2>Работаем тем,<br>чем не стыдно</h2>
+      <p>Опасные бритвы, ножницы и машинки профессионального класса. Отдельная статья расходов, на которой нельзя экономить: тупой инструмент — это не «почти то же самое», а другая стрижка.</p>
+      <p>После каждого клиента — дезинфекция, после каждого дня — заточка и чистка. Расходники одноразовые.</p>
+    </div>
+    <div class="tools-img">
+      <img src="img/barber-tools.jpg" alt="Профессиональные инструменты барбера: бритва, ножницы, машинка, кисть" loading="lazy" width="1600" height="1066">
+    </div>
+  </div>
+</section>
+
+<!-- ========== REVIEWS ========== -->
+<section id="reviews">
+  <div class="wrap">
+    <div class="sec-head">
+      <div class="sec-label">Отзывы</div>
+      <h2>Что говорят клиенты</h2>
+    </div>
+    <div class="reviews">
+      <div class="rev">
+        <div class="stars">★★★★★</div>
+        <p>Ходил по разным местам года три, пока не попал сюда. Впервые мастер спросил, как я укладываю волосы утром — и подстриг так, что укладка занимает две минуты. Это уровень.</p>
+        <div class="rev-who"><div class="ava">А</div><div><b>Алексей М.</b><span>стрижка + борода</span></div></div>
+      </div>
+      <div class="rev">
+        <div class="stars">★★★★★</div>
+        <p>Записался на классическое бритьё первый раз в жизни. Ожидал, что будет страшно — оказалось, наоборот расслабляет. Горячее полотенце, тишина, никакой спешки.</p>
+        <div class="rev-who"><div class="ava">Д</div><div><b>Дмитрий К.</b><span>классическое бритьё</span></div></div>
+      </div>
+      <div class="rev">
+        <div class="stars">★★★★★</div>
+        <p>Привёл сына на первую стрижку — переживал, что будет скандал. Мастер спокойно всё объяснил, дал потрогать машинку. Просидел как шёлковый, теперь сам просится.</p>
+        <div class="rev-who"><div class="ava">С</div><div><b>Сергей В.</b><span>детская стрижка</span></div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ========== FAQ ========== -->
+<section class="tint" id="faq">
+  <div class="wrap">
+    <div class="sec-head center">
+      <div class="sec-label">Вопросы</div>
+      <h2>Частые вопросы</h2>
+    </div>
+    <div class="faq">
+      <details>
+        <summary>Нужно ли записываться заранее?</summary>
+        <div class="faq-a">Да, работаем <b>только по записи</b> — так не бывает очереди и вы не ждёте. Записаться можно через форму на этой странице, в Telegram или по телефону. Обычно свободное время есть за 1–2 дня.</div>
+      </details>
+      <details>
+        <summary>Сколько длится стрижка?</summary>
+        <div class="faq-a">Мужская стрижка — <b>около 60 минут</b>, стрижка с бородой — 90 минут. Мы не растягиваем время искусственно, но и не гоним: час нужен, чтобы сделать форму аккуратно.</div>
+      </details>
+      <details>
+        <summary>Что если мне не понравится результат?</summary>
+        <div class="faq-a">Скажите сразу, на месте — доработаем бесплатно. Если поняли через день-два, приходите: поправим в течение <b>недели</b> без оплаты. Это нормальная практика, а не одолжение.</div>
+      </details>
+      <details>
+        <summary>Можно ли прийти без записи?</summary>
+        <div class="faq-a">Можно, но не гарантируем свободного мастера. Если все заняты — запишем на ближайшее время, а ждать в кресле не придётся.</div>
+      </details>
+      <details>
+        <summary>Как оплатить?</summary>
+        <div class="faq-a">Картой, наличными или переводом по СБП. Чек присылаем на почту или в Telegram, если нужен.</div>
+      </details>
+      <details>
+        <summary>Стрижёте ли детей?</summary>
+        <div class="faq-a">Да, детей <b>до 12 лет</b> — отдельная услуга. Мастера умеют работать с детьми: без спешки, с объяснениями и без «сиди смирно».</div>
+      </details>
+      <details>
+        <summary>Есть ли парковка?</summary>
+        <div class="faq-a">Да, во дворе есть бесплатные места для клиентов. Если не нашли — позвоните, подскажем, где встать.</div>
+      </details>
+    </div>
+  </div>
+</section>
+
+<!-- ========== BOOKING ========== -->
+<section class="booking" id="booking">
+  <div class="wrap book-grid">
+    <div class="book-info">
+      <div class="sec-label">Запись</div>
+      <h2>Готовы к новой<br>форме?</h2>
+      <p>Заполните форму — мы свяжемся и подтвердим время. Обычно отвечаем в течение часа в рабочее время.</p>
+      <div class="book-contacts">
+        <a href="tel:+79992366473"><span class="ci">☏</span> +7 999 236-64-73</a>
+        <a href="https://t.me/s_gresh" target="_blank" rel="noopener"><span class="ci">✈</span> Telegram</a>
+        <span class="bc-item"><span class="ci">◷</span> Ежедневно 10:00–22:00</span>
+        <span class="bc-item"><span class="ci">◉</span> Санкт-Петербург, Петроградская сторона</span>
+      </div>
+    </div>
+
+    <div class="book-form">
+      <form id="bookForm" novalidate>
+        <div class="bf-grid">
+          <div class="field">
+            <label for="bName">Как вас зовут</label>
+            <input id="bName" name="name" required placeholder="Алексей" autocomplete="name">
+          </div>
+          <div class="field">
+            <label for="bPhone">Телефон</label>
+            <input id="bPhone" name="phone" type="tel" required placeholder="+7 999 000-00-00" autocomplete="tel">
+          </div>
+          <div class="field">
+            <label for="bService">Услуга</label>
+            <select id="bService" name="service">
+              <option>Мужская стрижка — 2 500 ₽</option>
+              <option>Стрижка + борода — 3 500 ₽</option>
+              <option>Оформление бороды — 1 500 ₽</option>
+              <option>Классическое бритьё — 1 800 ₽</option>
+              <option>Детская стрижка — 1 800 ₽</option>
+              <option>Камуфляж седины — 1 500 ₽</option>
+            </select>
+          </div>
+          <div class="field">
+            <label for="bDate">Удобный день</label>
+            <input id="bDate" name="date" type="date">
+          </div>
+          <div class="field full">
+            <label for="bComment">Комментарий</label>
+            <textarea id="bComment" name="comment" placeholder="Например: удобно после 18:00, или «хочу к мастеру, который стриг в прошлый раз»"></textarea>
+          </div>
+        </div>
+        <div class="bf-actions">
+          <button type="submit" class="btn btn-primary">Отправить заявку</button>
+          <div class="bf-hint">Демонстрационная форма: заявка никуда не отправляется, поля проверяются по-настоящему</div>
+          <div class="bf-err" id="bfErr" hidden></div>
+        </div>
+      </form>
+
+      <div class="book-thanks" id="bookThanks" hidden>
+        <div class="bt-check">✓</div>
+        <h3>Заявка заполнена</h3>
+        <p class="bt-sub">В настоящем барбершопе она бы ушла администратору. Здесь это демонстрация — данные никуда не отправляются.</p>
+        <div class="bt-list">
+          <div><span>Имя</span><span id="tName"></span></div>
+          <div><span>Телефон</span><span id="tPhone"></span></div>
+          <div><span>Услуга</span><span id="tService"></span></div>
+          <div id="tDateRow"><span>День</span><span id="tDate"></span></div>
+          <div id="tCommentRow"><span>Комментарий</span><span id="tComment"></span></div>
+        </div>
+        <p class="bt-note">Это учебный концепт из портфолио. Хотите такой же сайт для своего дела?</p>
+        <a href="https://t.me/s_gresh" target="_blank" rel="noopener" class="bt-tg">Написать разработчику в Telegram</a>
+        <button class="bt-again" id="bookAgain">Заполнить ещё раз</button>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ========== FOOTER ========== -->
+<footer>
+  <div class="wrap">
+    <div class="foot-grid">
+      <div>
+        <div class="foot-logo">SHARP<span>barbershop · spb</span></div>
+        <p>Барбершоп в Санкт-Петербурге. Мужские стрижки, оформление бороды, классическое бритьё. Работаем по записи.</p>
+      </div>
+      <div>
+        <h4>Навигация</h4>
+        <ul>
+          <li><a href="#about">О нас</a></li>
+          <li><a href="#services">Услуги и цены</a></li>
+          <li><a href="#works">Работы</a></li>
+          <li><a href="#reviews">Отзывы</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>Информация</h4>
+        <ul>
+          <li><a href="#faq">Частые вопросы</a></li>
+          <li><a href="#booking">Записаться</a></li>
+          <li><a href="#services">Прайс</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>Контакты</h4>
+        <div class="foot-contact">
+          <a href="tel:+79992366473">+7 999 236-64-73</a>
+          <a href="https://t.me/s_gresh" target="_blank" rel="noopener">Telegram</a>
+          <span>Санкт-Петербург,<br>Петроградская сторона</span>
+          <span>Ежедневно 10:00–22:00</span>
+        </div>
+      </div>
+    </div>
+    <div class="foot-bottom">
+      <span>© 2026 SHARP. Барбершоп</span>
+      <span>Демонстрационный проект в портфолио</span>
+    </div>
+  </div>
+</footer>
+
+<div class="demo-note">
+  Это учебный концепт из портфолио: название, цены, отзывы и адрес вымышлены и служат примером. Форма проверяет поля, но заявки не отправляются. <a href="index.html">← Вернуться в портфолио</a>
+</div>
+
+<div class="toast" id="toast"></div>
+
+<script>
+(function(){
+  "use strict";
+
+  /* ---------- бургер ---------- */
+  var burger = document.getElementById('burger');
+  var mobNav = document.getElementById('mobNav');
+  burger.addEventListener('click', function(){ mobNav.classList.toggle('open'); });
+  mobNav.addEventListener('click', function(e){
+    if(e.target.tagName === 'A') mobNav.classList.remove('open');
+  });
+
+  /* ---------- toast ---------- */
+  var toastEl = document.getElementById('toast'), toastTimer = null;
+  function toast(msg){
+    toastEl.textContent = msg;
+    toastEl.classList.add('on');
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(function(){ toastEl.classList.remove('on'); }, 2400);
+  }
+
+  /* ---------- кнопки «Записаться» у услуг ---------- */
+  var bookForm = document.getElementById('bookForm');
+  var bookThanks = document.getElementById('bookThanks');
+  var bfErr = document.getElementById('bfErr');
+
+  document.querySelectorAll('[data-book]').forEach(function(btn){
+    btn.addEventListener('click', function(){
+      var svcName = btn.getAttribute('data-book');
+      var sel = document.getElementById('bService');
+      // сопоставляем услугу с опцией селекта
+      for(var i = 0; i < sel.options.length; i++){
+        if(sel.options[i].text.indexOf(svcName) === 0){
+          sel.selectedIndex = i;
+          break;
+        }
+      }
+      // показываем форму, если было окно «спасибо»
+      bookThanks.hidden = true;
+      bookForm.style.display = '';
+      document.getElementById('booking').scrollIntoView({behavior:'smooth'});
+      toast('Услуга выбрана: ' + svcName);
+      setTimeout(function(){ document.getElementById('bName').focus(); }, 600);
+    });
+  });
+
+  /* ---------- валидация и отправка формы ---------- */
+  function setInvalid(id, bad){
+    var field = document.getElementById(id).closest('.field');
+    if(field) field.classList.toggle('invalid', bad);
+  }
+
+  bookForm.addEventListener('submit', function(e){
+    e.preventDefault();
+    bfErr.hidden = true;
+
+    var name = document.getElementById('bName').value.trim();
+    var phone = document.getElementById('bPhone').value.trim();
+    var service = document.getElementById('bService').value;
+    var date = document.getElementById('bDate').value;
+    var comment = document.getElementById('bComment').value.trim();
+
+    var problems = [];
+
+    if(name.length < 2){
+      problems.push('напишите имя');
+      setInvalid('bName', true);
+    } else {
+      setInvalid('bName', false);
+    }
+
+    // телефон: минимум 10 цифр
+    var digits = phone.replace(/\D/g, '');
+    if(digits.length < 10){
+      problems.push('проверьте номер телефона');
+      setInvalid('bPhone', true);
+    } else {
+      setInvalid('bPhone', false);
+    }
+
+    if(problems.length){
+      bfErr.textContent = 'Пожалуйста, ' + problems.join(' и ');
+      bfErr.hidden = false;
+      if(name.length < 2) document.getElementById('bName').focus();
+      else document.getElementById('bPhone').focus();
+      return;
+    }
+
+    // демо: показываем сводку, ничего не отправляем
+    document.getElementById('tName').textContent = name;
+    document.getElementById('tPhone').textContent = phone;
+    document.getElementById('tService').textContent = service;
+    document.getElementById('tDateRow').style.display = date ? 'flex' : 'none';
+    document.getElementById('tDate').textContent = date ? formatDate(date) : '';
+    document.getElementById('tCommentRow').style.display = comment ? 'flex' : 'none';
+    document.getElementById('tComment').textContent = comment;
+
+    bookForm.style.display = 'none';
+    bookThanks.hidden = false;
+    bookThanks.scrollIntoView({behavior:'smooth', block:'center'});
+  });
+
+  function formatDate(iso){
+    var parts = iso.split('-');
+    if(parts.length !== 3) return iso;
+    return parts[2] + '.' + parts[1] + '.' + parts[0];
+  }
+
+  // снимаем ошибку при вводе
+  bookForm.addEventListener('input', function(e){
+    if(e.target.closest('.field')) e.target.closest('.field').classList.remove('invalid');
+    bfErr.hidden = true;
+  });
+
+  document.getElementById('bookAgain').addEventListener('click', function(){
+    bookThanks.hidden = true;
+    bookForm.style.display = '';
+    bookForm.reset();
+    document.getElementById('bName').focus();
+  });
+
+  /* ---------- дата: не раньше сегодня ---------- */
+  var dateInput = document.getElementById('bDate');
+  var today = new Date();
+  var iso = today.getFullYear() + '-' +
+            String(today.getMonth() + 1).padStart(2, '0') + '-' +
+            String(today.getDate()).padStart(2, '0');
+  dateInput.min = iso;
+
+  /* ---------- плавная прокрутка по якорям ---------- */
+  document.querySelectorAll('a[href^="#"]').forEach(function(a){
+    a.addEventListener('click', function(e){
+      var id = a.getAttribute('href');
+      if(id === '#') return;
+      var target = document.querySelector(id);
+      if(target){
+        e.preventDefault();
+        target.scrollIntoView({behavior:'smooth'});
+      }
+    });
+  });
+})();
+</script>
+</body>
+</html>
