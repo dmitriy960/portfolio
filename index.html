@@ -191,6 +191,54 @@ h2{font-size:clamp(25px,3.4vw,36px);line-height:1.2;letter-spacing:-.8px;font-we
 }
 .price-box p{color:var(--ink-soft);font-size:16.5px;margin:0 auto 28px;max-width:46ch}
 
+/* пакеты */
+.plans{display:grid;grid-template-columns:repeat(auto-fit,minmax(248px,1fr));gap:18px;margin-top:8px}
+.plan{
+  background:#fff;border:1px solid var(--line);border-radius:16px;padding:26px 24px;
+  display:flex;flex-direction:column;text-align:left;transition:border-color .2s,box-shadow .2s;
+}
+.plan:hover{border-color:#c9d3c9;box-shadow:0 10px 30px -18px rgba(38,48,42,.3)}
+.plan-hit{border-color:var(--accent);box-shadow:0 12px 34px -20px rgba(63,95,78,.5);position:relative}
+.plan-tag{
+  position:absolute;top:-11px;left:22px;background:var(--accent);color:#fdfcf8;
+  font-size:10.5px;font-weight:700;letter-spacing:.8px;text-transform:uppercase;
+  padding:4px 10px;border-radius:20px;
+}
+.plan h3{font-size:17.5px;font-weight:660;margin-bottom:4px}
+.plan-what{font-size:13.5px;color:var(--ink-soft);margin-bottom:16px;line-height:1.45}
+.plan-price{font-size:30px;font-weight:700;letter-spacing:-1.2px;color:var(--accent);line-height:1;margin-bottom:3px}
+.plan-price small{font-size:16px;font-weight:600}
+.plan-time{font-size:12.5px;color:var(--ink-soft);margin-bottom:18px}
+.plan ul{list-style:none;display:grid;gap:8px;font-size:13.8px;color:#4a544d;margin-bottom:20px;flex:1}
+.plan li{padding-left:20px;position:relative;line-height:1.45}
+.plan li:before{content:"✓";position:absolute;left:0;color:var(--accent);font-weight:700}
+.plan a{
+  display:block;text-align:center;padding:11px;border-radius:10px;font-size:14.5px;
+  font-weight:650;border:1px solid var(--accent);color:var(--accent);transition:.2s;
+}
+.plan a:hover{background:var(--accent);color:#fdfcf8}
+.plan-hit a{background:var(--accent);color:#fdfcf8}
+.plan-hit a:hover{background:var(--accent-dark)}
+
+/* первым клиентам */
+.first-deal{
+  margin-top:22px;background:#f3f6f1;border:1px solid #dde5da;border-radius:14px;
+  padding:22px 24px;display:flex;gap:18px;align-items:flex-start;
+}
+.first-deal-ico{
+  flex:0 0 40px;height:40px;border-radius:11px;background:var(--accent);color:#fdfcf8;
+  display:flex;align-items:center;justify-content:center;font-size:19px;
+}
+.first-deal b{display:block;font-size:15.5px;margin-bottom:4px}
+.first-deal p{font-size:14px;color:var(--ink-soft);margin:0;max-width:none;line-height:1.55}
+.price-note{font-size:13.5px;color:var(--ink-soft);margin-top:20px;text-align:center;line-height:1.6}
+
+/* оплата и правки */
+.deal-terms{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:16px;margin-top:26px}
+.term{background:#fff;border:1px solid var(--line);border-radius:13px;padding:20px 22px}
+.term h3{font-size:15px;font-weight:660;margin-bottom:6px;display:flex;align-items:center;gap:8px}
+.term p{font-size:13.8px;color:var(--ink-soft);line-height:1.55;margin:0}
+
 /* ---------- about ---------- */
 .about{display:grid;grid-template-columns:1.15fr .85fr;gap:52px;align-items:center}
 @media(max-width:820px){.about{grid-template-columns:1fr;gap:32px}}
@@ -277,6 +325,7 @@ footer{border-top:1px solid var(--line);padding:26px 0 40px;font-size:13.5px;col
     <a href="#top" class="logo">Дмитрий<span>.</span></a>
     <nav class="nav-links">
       <a href="#services">Услуги</a>
+      <a href="#price">Цены</a>
       <a href="#works">Работы</a>
       <a href="#process">Как работаем</a>
       <a href="#about">Обо мне</a>
@@ -389,7 +438,11 @@ footer{border-top:1px solid var(--line);padding:26px 0 40px;font-size:13.5px;col
       <div class="steps">
         <div class="step">
           <div class="step-num"></div>
-          <div><h3>Обсуждаем задачу и цели сайта</h3><p>Вы рассказываете, что за проект и что должен делать сайт. Я задаю вопросы и предлагаю формат.</p></div>
+          <div><h3>Обсуждаем задачу и цели сайта</h3><p>Вы рассказываете, что за проект и что должен делать сайт. Я задаю вопросы и предлагаю формат. Это бесплатно и ни к чему не обязывает.</p></div>
+        </div>
+        <div class="step">
+          <div class="step-num"></div>
+          <div><h3>Фиксируем цену, срок и предоплату</h3><p>Пишу короткое сообщение: что входит в работу, сколько стоит, когда будет готово. Предоплата — половина. Вторая половина — когда вы посмотрели готовый сайт и он вам нравится.</p></div>
         </div>
         <div class="step">
           <div class="step-num"></div>
@@ -397,15 +450,11 @@ footer{border-top:1px solid var(--line);padding:26px 0 40px;font-size:13.5px;col
         </div>
         <div class="step">
           <div class="step-num"></div>
-          <div><h3>Создаём сайт и согласовываем детали</h3><p>Собираю страницу, показываю вам, вносим правки по текстам, блокам и оформлению.</p></div>
+          <div><h3>Создаём сайт и согласовываем детали</h3><p>Собираю страницу, показываю вам. Две круга правок по текстам и блокам входят в цену. Если хочется переделать всё заново — обсудим отдельно, без сюрпризов.</p></div>
         </div>
         <div class="step">
           <div class="step-num"></div>
-          <div><h3>Проверяем на телефоне и компьютере</h3><p>Смотрю, как сайт выглядит на разных экранах: ничего не разъезжается, кнопки удобно нажимать.</p></div>
-        </div>
-        <div class="step">
-          <div class="step-num"></div>
-          <div><h3>Передаём готовый результат</h3><p>Вы получаете работающий сайт и объяснение, как им пользоваться дальше.</p></div>
+          <div><h3>Проверяем на телефоне и компьютере</h3><p>Смотрю, как сайт выглядит на разных экранах: ничего не разъезжается, кнопки удобно нажимать. Потом выкладываю на ваш адрес и передаю все доступы.</p></div>
         </div>
       </div>
     </div>
@@ -459,12 +508,81 @@ footer{border-top:1px solid var(--line);padding:26px 0 40px;font-size:13.5px;col
   <!-- 6. PRICE -->
   <section class="tint" id="price">
     <div class="wrap">
-      <div class="price-box">
+      <div class="sec-head" style="text-align:center;margin-left:auto;margin-right:auto">
         <div class="sec-label">Стоимость</div>
-        <h2>Цена зависит от задачи</h2>
-        <p>Стоимость зависит от задачи и объёма работ — напишите мне, и мы обсудим проект.</p>
-        <a href="https://t.me/s_gresh" class="btn btn-primary" target="_blank" rel="noopener">Написать в Telegram</a>
+        <h2>Сколько стоит сайт</h2>
+        <p>Три формата — почти всё, что нужно малому бизнесу. Цена окончательная: без доплат за «ещё одну правку» и «срочность».</p>
       </div>
+
+      <div class="plans">
+        <article class="plan plan-hit">
+          <span class="plan-tag">Чаще всего берут</span>
+          <h3>Лендинг</h3>
+          <p class="plan-what">Одна страница, которая ведёт к заявке</p>
+          <div class="plan-price">15 000 <small>₽</small></div>
+          <div class="plan-time">готово за 5–7 дней</div>
+          <ul>
+            <li>Структура и тексты под ваш бизнес</li>
+            <li>Адаптив: телефон, планшет, компьютер</li>
+            <li>Кнопки связи и заявка в Telegram</li>
+            <li>Два круга правок</li>
+          </ul>
+          <a href="#contact">Обсудить проект</a>
+        </article>
+
+        <article class="plan">
+          <h3>Сайт-визитка</h3>
+          <p class="plan-what">2–4 страницы: о вас, услуги, контакты</p>
+          <div class="plan-price">25 000 <small>₽</small></div>
+          <div class="plan-time">готово за 7–10 дней</div>
+          <ul>
+            <li>Несколько страниц с общей навигацией</li>
+            <li>Описание услуг или ассортимента</li>
+            <li>Форма заявки и карта проезда</li>
+            <li>Два круга правок</li>
+          </ul>
+          <a href="#contact">Обсудить проект</a>
+        </article>
+
+        <article class="plan">
+          <h3>Сайт с заявками</h3>
+          <p class="plan-what">Когда важна не красота, а чтобы писали</p>
+          <div class="plan-price">35 000 <small>₽</small></div>
+          <div class="plan-time">готово за 10–14 дней</div>
+          <ul>
+            <li>Всё из визитки, плюс логика продаж</li>
+            <li>Заявки приходят в Telegram</li>
+            <li>Блоки под доверие: отзывы, цены, вопросы</li>
+            <li>Подключение вашего домена</li>
+          </ul>
+          <a href="#contact">Обсудить проект</a>
+        </article>
+      </div>
+
+      <div class="first-deal">
+        <div class="first-deal-ico">★</div>
+        <div>
+          <b>Первым двум клиентам — половина цены</b>
+          <p>Я начинаю и собираю портфолио, поэтому первым двум проектам делаю скидку 50%. Взамен — честный отзыв и право показать работу в портфолио. Дальше цена обычная.</p>
+        </div>
+      </div>
+
+      <div class="deal-terms">
+        <div class="term">
+          <h3>💳 Оплата</h3>
+          <p>Предоплата 50%, остальное — когда посмотрели готовый сайт. Перевод на карту или по СБП.</p>
+        </div>
+        <div class="term">
+          <h3>✏️ Правки</h3>
+          <p>Два круга правок входят в цену. Это обычно 10–15 мелких изменений — тексты, фото, порядок блоков.</p>
+        </div>
+        <div class="term">
+          <h3>🌐 Домен и хостинг</h3>
+          <p>Помогу выбрать и подключить. Сам домен стоит примерно 200–400 ₽ в год, хостинг для лендинга — бесплатно.</p>
+        </div>
+      </div>
+
+      <p class="price-note">Нужно что-то другое — витрину товаров, страницу для стримера, обновление старого сайта? Напишите, посчитаю отдельно. <a href="#contact" style="color:var(--accent);font-weight:600">Оставить заявку</a></p>
     </div>
   </section>
 
@@ -474,9 +592,10 @@ footer{border-top:1px solid var(--line);padding:26px 0 40px;font-size:13.5px;col
       <div>
         <div class="sec-label">Обо мне</div>
         <h2>Дмитрий — создаю сайты для малого бизнеса и авторских проектов</h2>
-        <p>Я начинающий специалист по созданию сайтов. Работаю с заведениями, небольшим бизнесом, блогерами и стримерами: делаю лендинги, портфолио, сайты услуг и витрины товаров.</p>
+        <p>Делаю сайты для заведений, небольшого бизнеса, блогеров и стримеров: лендинги, портфолио, сайты услуг и витрины товаров.</p>
         <p>Мне важно разобраться в задаче, а не просто собрать красивую страницу. Поэтому перед работой я задаю вопросы: что за проект, кто ваши клиенты, что должно быть на сайте в первую очередь.</p>
-        <p><strong>Что вы получаете:</strong> понятную коммуникацию без технических терминов, внимание к деталям и сайт, который подходит именно вашему делу. Я продолжаю учиться и развиваюсь в этом направлении — и подхожу к каждому проекту так, как хотел бы, чтобы подходили ко мне.</p>
+        <p><strong>Что вы получаете:</strong> понятную коммуникацию без технических терминов, внимание к деталям и сайт, который подходит именно вашему делу.</p>
+        <p><strong>Честно о себе:</strong> я в начале пути — сайтов у меня пока немного, поэтому первым двум клиентам делаю скидку 50%. Взамен прошу отзыв и право показать работу. Так вы получаете сайт дешевле, а я — портфолио. Дальше цена обычная.</p>
       </div>
       <aside class="about-card">
         <h3>Коротко</h3>
@@ -512,7 +631,7 @@ footer{border-top:1px solid var(--line);padding:26px 0 40px;font-size:13.5px;col
         </details>
         <details>
           <summary>Как узнать стоимость?</summary>
-          <p>Напишите в Telegram или позвоните, расскажите в двух словах о проекте. Я задам несколько вопросов и назову стоимость — это бесплатно и без обязательств.</p>
+          <p>Все цены есть выше, в блоке «Сколько стоит сайт»: лендинг — 15 000 ₽, сайт-визитка — 25 000 ₽, сайт с заявками — 35 000 ₽. Первым двум клиентам — половина цены. Если ваша задача не попадает ни в один формат, напишите — посчитаю отдельно.</p>
         </details>
       </div>
     </div>
