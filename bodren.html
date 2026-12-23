@@ -272,6 +272,32 @@ h2{font-size:clamp(30px,4.4vw,46px);line-height:1.08;letter-spacing:-1.2px;color
   color:rgba(247,240,228,.42);
 }
 .footer-bar a:hover{color:var(--caramel-l)}
+.order-form{
+  background:rgba(247,240,228,.05);border:1px solid rgba(247,240,228,.14);
+  border-radius:18px;padding:30px;margin-bottom:26px;
+}
+.of-title{font-family:'Fraunces',serif;font-size:24px;color:var(--cream);margin-bottom:6px;letter-spacing:-.3px}
+.of-sub{font-size:14.5px;color:rgba(247,240,228,.55);margin-bottom:22px}
+.ord-grid{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+@media(max-width:640px){.ord-grid{grid-template-columns:1fr}.order-form{padding:22px}}
+.field{display:flex;flex-direction:column;gap:7px}
+.field label{font-size:11.5px;letter-spacing:1.4px;text-transform:uppercase;color:rgba(247,240,228,.48);font-weight:600}
+.field input,.field select,.field textarea{
+  background:rgba(0,0,0,.3);border:1px solid rgba(247,240,228,.18);border-radius:10px;
+  padding:13px 15px;color:var(--cream);font-family:inherit;font-size:15px;outline:none;
+  transition:border-color .2s, background .2s;width:100%;
+}
+.field input::placeholder,.field textarea::placeholder{color:rgba(247,240,228,.3)}
+.field input:focus,.field select:focus,.field textarea:focus{border-color:var(--caramel);background:rgba(0,0,0,.42)}
+.field select option{background:#241610;color:#f7f0e4}
+.field textarea{resize:vertical;min-height:64px}
+.ord-full{grid-column:1/-1}
+.ord-actions{display:flex;align-items:center;gap:16px;margin-top:22px;flex-wrap:wrap}
+.ord-hint{font-size:12.5px;color:rgba(247,240,228,.42);max-width:34ch;line-height:1.45}
+.ord-ok{
+  margin-top:16px;padding:13px 16px;border-radius:10px;font-size:14px;
+  background:rgba(201,146,79,.14);border:1px solid rgba(201,146,79,.3);color:var(--caramel-l);
+}
 .demo-note{
   background:rgba(201,146,79,.1);border:1px solid rgba(201,146,79,.24);
   border-radius:10px;padding:12px 16px;font-size:13px;color:rgba(247,240,228,.6);
@@ -555,6 +581,46 @@ h2{font-size:clamp(30px,4.4vw,46px);line-height:1.08;letter-spacing:-1.2px;color
           </div>
         </div>
       </div>
+      <div class="order-form" id="orderForm">
+        <h3 class="of-title">Оставить заявку</h3>
+        <p class="of-sub">Напишите, что и когда забрать, — ответим и подтвердим.</p>
+        <form id="ordForm">
+          <div class="ord-grid">
+            <div class="field">
+              <label for="ordName">Как вас зовут</label>
+              <input id="ordName" name="name" required placeholder="Имя" autocomplete="name">
+            </div>
+            <div class="field">
+              <label for="ordPhone">Телефон</label>
+              <input id="ordPhone" name="phone" type="tel" required placeholder="+7 900 000-00-00" autocomplete="tel">
+            </div>
+            <div class="field">
+              <label for="ordDrink">Напиток</label>
+              <select id="ordDrink" name="drink">
+                <option>Капучино</option>
+                <option>Латте</option>
+                <option>Американо</option>
+                <option>Раф</option>
+                <option>Холодный кофе</option>
+                <option>Подберу на месте</option>
+              </select>
+            </div>
+            <div class="field">
+              <label for="ordTime">Когда</label>
+              <input id="ordTime" name="time" placeholder="Через 15 минут">
+            </div>
+            <div class="field ord-full">
+              <label for="ordNote">Пожелания</label>
+              <textarea id="ordNote" name="note" rows="2" placeholder="Без сахара, на растительном молоке"></textarea>
+            </div>
+          </div>
+          <div class="ord-actions">
+            <button type="submit" class="btn btn-caramel">Отправить заявку</button>
+            <span class="ord-hint">Откроется ваша почта с готовым письмом — останется нажать «Отправить»</span>
+          </div>
+          <div class="ord-ok" id="ordOk" hidden></div>
+        </form>
+      </div>
       <div class="demo-note">
         Это учебный проект: бренд BODREN, адрес, отзывы и цены вымышлены и созданы для демонстрации дизайна. Не является коммерческим предложением.
       </div>
@@ -582,16 +648,43 @@ mobileNav.querySelectorAll('a').forEach(a => a.addEventListener('click', () => {
   burger.setAttribute('aria-expanded', 'false');
 }));
 
-// кнопки «Заказать» — ведут к контактам с выбранным напитком
+// кнопки «Заказать» — подставляют напиток в форму заявки
+const ordForm = document.getElementById('ordForm');
+const ordDrink = document.getElementById('ordDrink');
+const ordOk = document.getElementById('ordOk');
+
 document.querySelectorAll('.order-btn').forEach(btn => {
   btn.addEventListener('click', () => {
-    const drink = btn.dataset.drink;
-    document.getElementById('contacts').scrollIntoView({behavior:'smooth'});
-    const tel = document.querySelector('.cont-grid a[href^="tel:"]');
-    if (tel) {
-      tel.textContent = '+7 812 000-00-00 — заказ: ' + drink;
-    }
+    ordDrink.value = btn.dataset.drink;
+    ordOk.hidden = true;
+    document.getElementById('orderForm').scrollIntoView({behavior:'smooth', block:'center'});
+    setTimeout(() => document.getElementById('ordName').focus({preventScroll:true}), 600);
   });
+});
+
+// отправка: собирает письмо — это настоящее действие, работает без сервера
+ordForm.addEventListener('submit', e => {
+  e.preventDefault();
+  const name  = document.getElementById('ordName').value.trim();
+  const phone = document.getElementById('ordPhone').value.trim();
+  const drink = ordDrink.value;
+  const time  = document.getElementById('ordTime').value.trim();
+  const note  = document.getElementById('ordNote').value.trim();
+
+  const body = 'Заказ в BODREN\n\n'
+    + 'Напиток: ' + drink + '\n'
+    + 'Имя: ' + name + '\n'
+    + 'Телефон: ' + phone + '\n'
+    + 'Когда: ' + (time || 'как можно скорее')
+    + (note ? '\nПожелания: ' + note : '');
+
+  const mailto = 'mailto:hello@bodren.ru'
+    + '?subject=' + encodeURIComponent('Заказ: ' + drink)
+    + '&body=' + encodeURIComponent(body);
+
+  window.location.href = mailto;
+  ordOk.hidden = false;
+  ordOk.textContent = 'Письмо готово — проверьте почту и нажмите «Отправить». Напиток: ' + drink + '.';
 });
 </script>
 
