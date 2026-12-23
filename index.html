@@ -139,6 +139,13 @@ h2{font-size:clamp(25px,3.4vw,36px);line-height:1.2;letter-spacing:-.8px;font-we
 .work-thumb.c1{background:linear-gradient(135deg,#f7f2e7,#ece2d1)}
 .work-thumb.c2{background:linear-gradient(135deg,#f4f2ec,#e6e4d9)}
 .work-thumb.c3{background:linear-gradient(135deg,#f2f5ec,#e2e9dc)}
+.work-thumb img{width:100%;height:100%;object-fit:cover;object-position:center 30%}
+.work-link{
+  display:inline-flex;align-items:center;gap:6px;margin-top:12px;
+  font-size:14px;font-weight:640;color:var(--accent);transition:gap .2s;
+}
+.work-link:hover{gap:10px}
+.work-live{position:absolute;top:12px;right:12px;background:#3f5f4e;color:#fff;font-size:11px;font-weight:700;padding:4px 10px;border-radius:20px;letter-spacing:.6px;text-transform:uppercase}
 .work-thumb .badge{
   position:absolute;top:12px;left:12px;background:rgba(255,255,255,.94);
   color:var(--ink-soft);font-size:11px;font-weight:700;padding:4px 10px;border-radius:20px;
@@ -356,28 +363,36 @@ footer{border-top:1px solid var(--line);padding:26px 0 40px;font-size:13.5px;col
       <div class="sec-head">
         <div class="sec-label">Примеры работ</div>
         <h2>Портфолио</h2>
-        <p>Здесь будут мои проекты. Сейчас раздел в наполнении — ниже места под будущие работы и учебные концепты, которые я делаю, чтобы оттачивать подход.</p>
+        <p>Учебные концепты, собранные целиком — от структуры и текстов до адаптива. Каждый можно открыть и потрогать: бренды вымышленные, но сайты настоящие.</p>
       </div>
       <div class="works">
         <article class="work">
-          <div class="work-thumb c1"><span class="badge">Концепт</span>Учебный проект · лендинг</div>
+          <div class="work-thumb c1">
+            <span class="badge">Концепт</span><span class="work-live">Открыть</span>
+            <img src="https://fsn1.your-objectstorage.com/lapa-v2/prod/generated/01a2a296-4355-79e9-9e9d-e7a4b6ce06e4.png" alt="Превью лендинга BODREN" loading="lazy">
+          </div>
           <div class="work-body">
-            <h3>Лендинг для кофейни</h3>
-            <p>Одностраничник с меню, атмосферой и кнопкой связи. Учебная работа: бренд вымышленный.</p>
+            <h3>BODREN — кофе навынос</h3>
+            <p>Тёмный премиальный лендинг: карточки напитков с фото, блок преимуществ, промо-раздел и адаптив с бургер-меню.</p>
+            <a href="bodren.html" class="work-link">Смотреть сайт →</a>
           </div>
         </article>
         <article class="work">
-          <div class="work-thumb c2"><span class="badge">Концепт</span>Учебный проект · портфолио</div>
+          <div class="work-thumb c3">
+            <span class="badge">Концепт</span><span class="work-live">Открыть</span>
+            <span style="font-family:Georgia,serif;font-size:34px;color:#3f5f4e;letter-spacing:-1px">Пар.</span>
+          </div>
           <div class="work-body">
-            <h3>Портфолио мастера</h3>
-            <p>Страница с галереей работ и описанием услуг. Учебная работа для отработки структуры.</p>
+            <h3>Кофейня «Пар»</h3>
+            <p>Тёплый минималистичный лендинг: меню с ценами, часы работы на первом экране, атмосфера без лишних слов.</p>
+            <a href="par.html" class="work-link">Смотреть сайт →</a>
           </div>
         </article>
         <article class="work">
-          <div class="work-thumb c3"><span class="badge">Концепт</span>Учебный проект · витрина</div>
+          <div class="work-thumb c2"><span class="badge">Скоро</span>Учебный проект · витрина</div>
           <div class="work-body">
             <h3>Витрина товаров</h3>
-            <p>Карточки с ценами и кнопкой заказа. Учебная работа: товары и цены вымышлены.</p>
+            <p>Карточки с ценами и кнопкой заказа. Следующая работа — в процессе.</p>
           </div>
         </article>
       </div>
