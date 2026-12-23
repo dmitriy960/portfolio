@@ -103,6 +103,28 @@ h1 em{font-style:normal;color:var(--accent)}
 }
 .hero-meta b{color:var(--ink);font-weight:650}
 
+/* промо-плашка на первом экране */
+.hero-promo{
+  display:inline-flex;align-items:center;gap:13px;margin:26px 0 0;
+  background:linear-gradient(120deg,#26302a,#3f5f4e);color:#fdfcf8;
+  padding:14px 20px;border-radius:13px;transition:transform .2s,box-shadow .2s;
+  box-shadow:0 12px 30px -18px rgba(38,48,42,.7);max-width:100%;
+}
+.hero-promo:hover{transform:translateY(-2px);box-shadow:0 18px 38px -18px rgba(38,48,42,.8)}
+.hp-star{
+  flex:0 0 30px;height:30px;border-radius:9px;background:rgba(253,252,248,.14);
+  border:1px solid rgba(253,252,248,.22);display:flex;align-items:center;justify-content:center;
+  font-size:15px;color:#a8c4a8;
+}
+.hp-text{display:flex;flex-direction:column;gap:2px;font-size:12.5px;color:rgba(253,252,248,.68);line-height:1.35}
+.hp-text b{font-size:14.5px;color:#fdfcf8;font-weight:650}
+.hp-arrow{font-size:17px;color:#a8c4a8;margin-left:2px}
+@media(max-width:520px){
+  .hero-promo{gap:10px;padding:12px 15px;width:100%}
+  .hp-text{font-size:11.5px}
+  .hp-text b{font-size:13.5px}
+}
+
 /* ---------- sections ---------- */
 section{padding:74px 0}
 section.tint{background:var(--tint)}
@@ -221,16 +243,54 @@ h2{font-size:clamp(25px,3.4vw,36px);line-height:1.2;letter-spacing:-.8px;font-we
 .plan-hit a:hover{background:var(--accent-dark)}
 
 /* первым клиентам */
+/* первым клиентам — яркий блок */
 .first-deal{
-  margin-top:22px;background:#f3f6f1;border:1px solid #dde5da;border-radius:14px;
-  padding:22px 24px;display:flex;gap:18px;align-items:flex-start;
+  margin-top:26px;background:linear-gradient(125deg,#26302a 0%,#314c3e 60%,#3f5f4e 100%);
+  border-radius:16px;padding:28px 30px;display:flex;gap:22px;align-items:center;
+  color:#fdfcf8;position:relative;overflow:hidden;
+  box-shadow:0 18px 40px -22px rgba(38,48,42,.65);
+}
+.first-deal:before{
+  content:"";position:absolute;right:-60px;top:-70px;width:240px;height:240px;
+  border-radius:50%;border:1px solid rgba(253,252,248,.13);pointer-events:none;
+}
+.first-deal:after{
+  content:"";position:absolute;left:-40px;bottom:-100px;width:180px;height:180px;
+  border-radius:50%;background:rgba(253,252,248,.05);pointer-events:none;
 }
 .first-deal-ico{
-  flex:0 0 40px;height:40px;border-radius:11px;background:var(--accent);color:#fdfcf8;
-  display:flex;align-items:center;justify-content:center;font-size:19px;
+  flex:0 0 54px;height:54px;border-radius:14px;background:rgba(253,252,248,.13);
+  border:1px solid rgba(253,252,248,.24);color:#fdfcf8;
+  display:flex;align-items:center;justify-content:center;font-size:24px;position:relative;z-index:1;
 }
-.first-deal b{display:block;font-size:15.5px;margin-bottom:4px}
-.first-deal p{font-size:14px;color:var(--ink-soft);margin:0;max-width:none;line-height:1.55}
+.first-deal-body{position:relative;z-index:1;flex:1}
+.fd-label{
+  display:inline-block;font-size:10.5px;font-weight:700;letter-spacing:1.4px;
+  text-transform:uppercase;color:#a8c4a8;margin-bottom:7px;
+}
+.first-deal b{display:block;font-size:20px;font-weight:700;margin-bottom:7px;letter-spacing:-.3px;line-height:1.25}
+.first-deal p{font-size:14.5px;color:rgba(253,252,248,.76);margin:0;max-width:56ch;line-height:1.6}
+.fd-prices{display:flex;align-items:baseline;gap:11px;margin-top:13px;flex-wrap:wrap}
+.fd-old{font-size:17px;color:rgba(253,252,248,.42);text-decoration:line-through}
+.fd-new{font-size:27px;font-weight:700;color:#fdfcf8;letter-spacing:-.8px;line-height:1}
+.fd-save{
+  font-size:11.5px;font-weight:700;background:#a8c4a8;color:#1d2a22;
+  padding:4px 10px;border-radius:20px;letter-spacing:.3px;
+}
+.fd-spots{
+  flex:0 0 auto;text-align:center;position:relative;z-index:1;
+  border-left:1px solid rgba(253,252,248,.18);padding-left:22px;
+}
+.fd-spots b{display:block;font-size:32px;font-weight:700;line-height:1;color:#a8c4a8;margin-bottom:3px;letter-spacing:-1px}
+.fd-spots span{font-size:11px;letter-spacing:.8px;text-transform:uppercase;color:rgba(253,252,248,.55);line-height:1.35;display:block}
+@media(max-width:700px){
+  .first-deal{flex-direction:column;align-items:flex-start;gap:16px;padding:24px 20px}
+  .fd-spots{border-left:none;border-top:1px solid rgba(253,252,248,.18);padding-left:0;padding-top:14px;text-align:left;display:flex;align-items:center;gap:10px;width:100%}
+  .fd-spots b{font-size:24px;margin:0}
+  .fd-spots span{max-width:14ch}
+  .first-deal b{font-size:17.5px}
+  .fd-new{font-size:23px}
+}
 .price-note{font-size:13.5px;color:var(--ink-soft);margin-top:20px;text-align:center;line-height:1.6}
 
 /* оплата и правки */
@@ -343,6 +403,11 @@ footer{border-top:1px solid var(--line);padding:26px 0 40px;font-size:13.5px;col
       <span class="eyebrow">Санкт-Петербург · удалённо по России</span>
       <h1>Сайты для бизнеса и <em>авторских проектов</em></h1>
       <p>Создаю сайты для заведений, малого бизнеса, блогеров и стримеров. Понятная структура, аккуратный дизайн и связь с вами без лишних посредников.</p>
+      <a href="#price" class="hero-promo">
+        <span class="hp-star">★</span>
+        <span class="hp-text"><b>Первым двум клиентам — половина цены</b>Лендинг за 7 500 ₽ вместо 15 000 ₽</span>
+        <span class="hp-arrow">→</span>
+      </a>
       <div class="hero-actions">
         <a href="https://t.me/s_gresh" class="btn btn-primary" target="_blank" rel="noopener">Обсудить проект</a>
         <a href="#services" class="btn btn-ghost">Посмотреть услуги</a>
@@ -561,9 +626,19 @@ footer{border-top:1px solid var(--line);padding:26px 0 40px;font-size:13.5px;col
 
       <div class="first-deal">
         <div class="first-deal-ico">★</div>
-        <div>
+        <div class="first-deal-body">
+          <span class="fd-label">Специальное предложение</span>
           <b>Первым двум клиентам — половина цены</b>
-          <p>Я начинаю и собираю портфолио, поэтому первым двум проектам делаю скидку 50%. Взамен — честный отзыв и право показать работу в портфолио. Дальше цена обычная.</p>
+          <p>Я собираю портфолио, поэтому первым двум проектам делаю скидку 50%. Взамен — честный отзыв и право показать работу. Дальше цена обычная.</p>
+          <div class="fd-prices">
+            <span class="fd-old">15 000 ₽</span>
+            <span class="fd-new">7 500 ₽</span>
+            <span class="fd-save">выгода 7 500 ₽</span>
+          </div>
+        </div>
+        <div class="fd-spots">
+          <b>2</b>
+          <span>места со скидкой</span>
         </div>
       </div>
 
