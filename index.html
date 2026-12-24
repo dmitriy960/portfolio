@@ -826,6 +826,10 @@ if(navBurger && mobMenu){
 // Замените ник, если поменяется Telegram.
 const TG_USER = 's_gresh';
 
+// Ключ Web3Forms — вставь сюда, когда получишь на web3forms.com (кнопка «Get Access Key»).
+// Пока пусто: форма работает через Telegram, заявка не теряется.
+const ACCESS_KEY = 'a4a7f793-82e4-4528-b29d-4df8450500f6';
+
 const leadForm = document.getElementById('leadForm');
 const lfOk = document.getElementById('lfOk');
 const lfErr = document.getElementById('lfErr');
@@ -864,16 +868,49 @@ leadForm.addEventListener('submit', e => {
     + 'Бюджет: ' + budget;
 
   const tgUrl = 'https://t.me/' + TG_USER + '?text=' + encodeURIComponent(msg);
-  const win = window.open(tgUrl, '_blank');
 
-  lfOk.hidden = false;
-  if (!win || win.closed || typeof win.closed === 'undefined') {
-    // окно заблокировано браузером — даём ссылку, чтобы заявка не потерялась
-    lfOk.innerHTML = 'Браузер не открыл Telegram сам. <a href="' + tgUrl +
-      '" target="_blank" rel="noopener" style="color:#fdfcf8;text-decoration:underline;font-weight:600">Открыть чат с готовым сообщением →</a>';
-  } else {
-    lfOk.textContent = 'Telegram открыт — нажмите «Отправить» в чате. Если не открылся: t.me/' + TG_USER;
-  }
+  // 1) пробуем отправить письмо на почту. 2) не вышло — открываем Telegram с готовым текстом.
+  const submitBtn = leadForm.querySelector('button[type="submit"]');
+  const btnText = submitBtn ? submitBtn.textContent : '';
+  if (submitBtn) { submitBtn.disabled = true; submitBtn.textContent = 'Отправляю…'; }
+
+  const toTelegram = () => {
+    if (submitBtn) { submitBtn.disabled = false; submitBtn.textContent = btnText; }
+    const win = window.open(tgUrl, '_blank');
+    lfOk.hidden = false;
+    if (!win || win.closed || typeof win.closed === 'undefined') {
+      lfOk.innerHTML = 'Почта не ответила, а браузер не открыл Telegram сам. <a href="' + tgUrl +
+        '" target="_blank" rel="noopener" style="color:#fdfcf8;text-decoration:underline;font-weight:600">Открыть чат с готовым сообщением →</a>';
+    } else {
+      lfOk.textContent = 'Открыл Telegram — нажмите «Отправить» в чате. Или напишите мне: t.me/' + TG_USER;
+    }
+  };
+
+  if (!ACCESS_KEY) { toTelegram(); return; }
+
+  fetch('https://api.web3forms.com/submit', {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' },
+    body: JSON.stringify({
+      access_key: ACCESS_KEY,
+      subject: 'Заявка с сайта — ' + name,
+      from_name: 'Портфолио Дмитрия',
+      'Имя': name,
+      'Что нужно': what,
+      'О проекте': about || '—',
+      'Референс': ref || '—',
+      'Бюджет': budget
+    })
+  })
+    .then(r => r.json())
+    .then(d => {
+      if (!d || !d.success) throw new Error('fail');
+      if (submitBtn) { submitBtn.disabled = false; submitBtn.textContent = btnText; }
+      lfOk.hidden = false;
+      lfOk.textContent = 'Спасибо! Заявка ушла — отвечу в течение дня. Если срочно: t.me/' + TG_USER;
+      leadForm.reset();
+    })
+    .catch(toTelegram);
 });
 </script>
 
