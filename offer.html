@@ -1,0 +1,286 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Сайт для вашего дела — Дмитрий, Санкт-Петербург</title>
+<meta name="description" content="Лендинг за 5–7 дней. Показываю, что входит, сколько стоит и как проходит работа. Первым двум клиентам — половина цены.">
+<meta property="og:title" content="Сайт для вашего дела — за 5–7 дней">
+<meta property="og:description" content="Лендинг 15 000 ₽, визитка 25 000 ₽, сайт с заявками 35 000 ₽. Первым двум — половина цены.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://dmitriy960.github.io/portfolio/offer.html">
+<meta property="og:image" content="https://dmitriy960.github.io/portfolio/img/og.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="canonical" href="https://dmitriy960.github.io/portfolio/offer.html">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%233f5f4e'/%3E%3Ctext x='16' y='23' font-family='Georgia,serif' font-size='18' font-weight='bold' fill='%23fdfcf8' text-anchor='middle'%3EД%3C/text%3E%3C/svg%3E">
+<style>
+:root{
+  --ink:#26302a; --soft:#656e67; --line:#e7e4db; --bg:#fdfcf8;
+  --accent:#3f5f4e; --accent-dark:#314c3e; --tint:#f6f4ed; --beige:#f3eee3;
+  --radius:14px; --max:920px;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+body{
+  font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;
+  color:var(--ink);background:var(--bg);line-height:1.6;-webkit-font-smoothing:antialiased;
+}
+img{max-width:100%;display:block}
+a{color:inherit;text-decoration:none}
+.wrap{max-width:var(--max);margin:0 auto;padding:0 20px}
+section{padding:56px 0}
+h1{font-size:clamp(28px,5vw,42px);line-height:1.15;letter-spacing:-.6px;margin-bottom:16px}
+h2{font-size:clamp(21px,3.4vw,27px);line-height:1.25;letter-spacing:-.3px;margin-bottom:24px}
+h3{font-size:17px;margin-bottom:6px}
+p{color:var(--soft)}
+
+/* шапка */
+.top{padding:20px 0;border-bottom:1px solid var(--line)}
+.top .wrap{display:flex;align-items:center;justify-content:space-between;gap:12px}
+.brand{font-weight:700;font-size:16px}
+.brand span{color:var(--accent)}
+.tg{
+  background:var(--accent);color:#fff;padding:10px 18px;border-radius:9px;
+  font-size:14px;font-weight:600;white-space:nowrap;transition:.15s;
+}
+.tg:hover{background:var(--accent-dark);transform:translateY(-1px)}
+
+/* герой */
+.hero{padding:44px 0 8px}
+.lead{font-size:clamp(16px,2vw,18px);max-width:54ch;margin-bottom:26px}
+.badge{
+  display:inline-block;background:var(--beige);color:var(--accent);
+  font-size:13px;font-weight:600;padding:6px 13px;border-radius:20px;margin-bottom:18px;
+}
+.facts{display:flex;flex-wrap:wrap;gap:10px;margin-top:24px}
+.fact{
+  background:#fff;border:1px solid var(--line);border-radius:10px;
+  padding:9px 14px;font-size:13.5px;color:var(--ink);
+}
+.fact b{color:var(--accent)}
+
+/* что входит */
+.grid2{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:14px}
+.card{background:#fff;border:1px solid var(--line);border-radius:var(--radius);padding:20px}
+.card p{font-size:14.5px}
+.tick{color:var(--accent);font-weight:700;margin-right:7px}
+
+/* цены */
+.tint{background:var(--tint)}
+.plans{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:14px;align-items:start}
+.plan{
+  background:#fff;border:1px solid var(--line);border-radius:var(--radius);padding:24px 20px;
+  display:flex;flex-direction:column;height:100%;
+}
+.plan.hot{border:2px solid var(--accent);position:relative}
+.plan.hot::before{
+  content:"чаще всего берут";position:absolute;top:-11px;left:20px;
+  background:var(--accent);color:#fff;font-size:11px;font-weight:700;
+  letter-spacing:.5px;text-transform:uppercase;padding:3px 10px;border-radius:20px;
+}
+.plan h3{font-size:16px;color:var(--soft);font-weight:600;text-transform:uppercase;letter-spacing:.6px;margin-bottom:10px}
+.price{font-size:30px;font-weight:700;letter-spacing:-1px;margin-bottom:2px}
+.price small{font-size:15px;font-weight:500;color:var(--soft)}
+.term{font-size:13px;color:var(--soft);margin-bottom:16px}
+.plan ul{list-style:none;font-size:14px;color:var(--ink);margin-bottom:18px}
+.plan li{padding:5px 0;border-bottom:1px solid var(--line)}
+.plan li:last-child{border:0}
+.plan .note{margin-top:auto;font-size:13px;color:var(--soft);padding-top:14px}
+
+/* скидка */
+.discount{
+  background:linear-gradient(135deg,#314c3e,#3f5f4e);color:#fff;
+  border-radius:var(--radius);padding:28px 24px;margin-top:18px;
+}
+.discount .k{font-size:12px;letter-spacing:1.2px;text-transform:uppercase;opacity:.75;margin-bottom:8px}
+.discount .big{font-size:clamp(20px,3.5vw,26px);font-weight:700;line-height:1.3;margin-bottom:10px}
+.discount .big s{opacity:.6;font-weight:400}
+.discount p{color:rgba(255,255,255,.82);font-size:14.5px;max-width:52ch}
+.discount .pill{
+  display:inline-block;margin-top:14px;background:rgba(255,255,255,.15);
+  border:1px solid rgba(255,255,255,.3);padding:7px 14px;border-radius:20px;font-size:13px;font-weight:600;
+}
+
+/* работы */
+.works{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:14px}
+.work{border-radius:var(--radius);overflow:hidden;background:#fff;border:1px solid var(--line);transition:.2s}
+.work:hover{transform:translateY(-3px);border-color:var(--accent)}
+.work img{width:100%;height:auto;aspect-ratio:16/10;object-fit:cover}
+.work .cap{padding:13px 15px}
+.work .cap b{display:block;font-size:14.5px;margin-bottom:2px}
+.work .cap span{font-size:12.5px;color:var(--soft)}
+
+/* шаги */
+.steps{counter-reset:s;display:grid;gap:12px}
+.step{
+  display:flex;gap:14px;background:#fff;border:1px solid var(--line);
+  border-radius:12px;padding:16px 18px;
+}
+.step::before{
+  counter-increment:s;content:counter(s);
+  flex:0 0 28px;height:28px;border-radius:50%;background:var(--accent);color:#fff;
+  font-size:13px;font-weight:700;display:flex;align-items:center;justify-content:center;
+}
+.step div b{display:block;font-size:15px;margin-bottom:2px}
+.step div span{font-size:14px;color:var(--soft)}
+
+/* условия */
+.terms{background:#fff;border:1px solid var(--line);border-radius:var(--radius);padding:24px}
+.terms li{font-size:14.5px;padding:7px 0;border-bottom:1px solid var(--line);list-style:none;color:var(--ink)}
+.terms li:last-child{border:0}
+.terms li b{color:var(--accent)}
+
+/* финал */
+.final{background:var(--accent);color:#fff;text-align:center;padding:52px 20px}
+.final h2{color:#fff;margin-bottom:12px}
+.final p{color:rgba(255,255,255,.85);max-width:46ch;margin:0 auto 24px}
+.final a{
+  display:inline-block;background:#fff;color:var(--accent);font-weight:700;
+  padding:14px 30px;border-radius:10px;font-size:16px;
+}
+.final a:hover{transform:translateY(-2px)}
+.final .alt{display:block;margin-top:16px;font-size:14px;color:rgba(255,255,255,.8)}
+
+footer{padding:26px 0;text-align:center;font-size:13px;color:var(--soft);border-top:1px solid var(--line)}
+footer a{color:var(--accent)}
+
+@media(max-width:560px){
+  section{padding:42px 0}
+  .hero{padding:32px 0 4px}
+  .plan.hot{padding-top:30px}
+}
+</style>
+</head>
+<body>
+
+<div class="top"><div class="wrap">
+  <div class="brand">Дмитрий<span>.</span>сайты</div>
+  <a class="tg" href="https://t.me/s_gresh">Написать в Telegram</a>
+</div></div>
+
+<header class="hero"><div class="wrap">
+  <div class="badge">Санкт-Петербург · удалённо по России</div>
+  <h1>Сайт для вашего дела —<br>за 5–7 дней</h1>
+  <p class="lead">Делаю лендинги для заведений и малого бизнеса: барбершоп, кофейня, цветочный, мастер красоты, ремонт. Понятный сайт, который открывается на телефоне и приводит заявки в Telegram.</p>
+  <div class="facts">
+    <div class="fact"><b>5–7</b> дней на лендинг</div>
+    <div class="fact"><b>телефон</b> — в первую очередь</div>
+    <div class="fact"><b>2</b> круга правок включены</div>
+    <div class="fact">хостинг <b>бесплатно</b></div>
+  </div>
+</div></header>
+
+<section><div class="wrap">
+  <h2>Что вы получаете</h2>
+  <div class="grid2">
+    <div class="card"><h3>Готовый сайт</h3><p>Не шаблон с конструктора, а страница под ваше дело: свои цвета, свои фото, свои слова.</p></div>
+    <div class="card"><h3>Заявки в Telegram</h3><p>Форма на сайте присылает сообщение прямо вам. Без почты, которую никто не проверяет.</p></div>
+    <div class="card"><h3>Телефон и компьютер</h3><p>Проверяю на экранах от 360 до 1440 пикселей. Кнопки не мелкие, меню не разъезжается.</p></div>
+    <div class="card"><h3>Публикация</h3><p>Выкладываю на хостинг, даю ссылку. Хостинг бесплатный, платить за него не надо.</p></div>
+  </div>
+</div></section>
+
+<section class="tint"><div class="wrap">
+  <h2>Сколько стоит</h2>
+  <div class="plans">
+    <div class="plan hot">
+      <h3>Лендинг</h3>
+      <div class="price">15 000 <small>₽</small></div>
+      <div class="term">5–7 дней</div>
+      <ul>
+        <li>Одна страница, 6–9 блоков</li>
+        <li>Форма заявки в Telegram</li>
+        <li>Свои фото и цвета</li>
+        <li>Публикация и ссылка</li>
+      </ul>
+      <div class="note">Для барбершопа, кофейни, мастера — когда нужна одна понятная страница</div>
+    </div>
+    <div class="plan">
+      <h3>Визитка</h3>
+      <div class="price">25 000 <small>₽</small></div>
+      <div class="term">7–10 дней</div>
+      <ul>
+        <li>3–5 страниц</li>
+        <li>Меню и навигация</li>
+        <li>Галерея работ</li>
+        <li>Форма заявки</li>
+      </ul>
+      <div class="note">Когда услуг много и их надо развести по страницам</div>
+    </div>
+    <div class="plan">
+      <h3>С заявками</h3>
+      <div class="price">35 000 <small>₽</small></div>
+      <div class="term">10–14 дней</div>
+      <ul>
+        <li>Каталог или прайс</li>
+        <li>Несколько форм</li>
+        <li>Подключение домена</li>
+        <li>Настройка под поиск</li>
+      </ul>
+      <div class="note">Магазинам, салонам с прайсом, сервисам с записью</div>
+    </div>
+  </div>
+
+  <div class="discount">
+    <div class="k">Специальное предложение</div>
+    <div class="big">Первым двум клиентам — половина цены<br><s>15 000 ₽</s> → 7 500 ₽</div>
+    <p>Мне нужны реальные работы и отзывы. Поэтому первым двум делаю лендинг за половину: 7 500 ₽ вместо 15 000. Взамен — отзыв и право показать сайт в портфолио.</p>
+    <span class="pill">Осталось 2 места</span>
+  </div>
+</div></section>
+
+<section><div class="wrap">
+  <h2>Мои работы</h2>
+  <div class="works">
+    <a class="work" href="barber.html">
+      <img src="img/barber-card.jpg" alt="Барбершоп КЛИНОК" width="1200" height="750" loading="lazy">
+      <div class="cap"><b>Барбершоп «КЛИНОК»</b><span>Запись, услуги, цены</span></div>
+    </a>
+    <a class="work" href="shop.html">
+      <img src="img/hero-flowers.jpg" alt="Цветочная витрина ЛОЗА" width="1800" height="1200" loading="lazy">
+      <div class="cap"><b>Цветочная «ЛОЗА»</b><span>Витрина с корзиной</span></div>
+    </a>
+    <a class="work" href="bodren.html">
+      <img src="img/hero.jpg" alt="Кофейня BODREN" width="1200" height="800" loading="lazy">
+      <div class="cap"><b>Кофейня «BODREN»</b><span>Меню и бронь</span></div>
+    </a>
+  </div>
+</div></section>
+
+<section class="tint"><div class="wrap">
+  <h2>Как проходит работа</h2>
+  <div class="steps">
+    <div class="step"><div><b>Разговор 15 минут</b><span>Что за дело, кто клиенты, что должно быть на сайте. По телефону или в Telegram.</span></div></div>
+    <div class="step"><div><b>Фиксируем цену и срок</b><span>Пишу в сообщении: что входит, сколько стоит, когда будет готово. Предоплата 50%.</span></div></div>
+    <div class="step"><div><b>Показываю черновик</b><span>Через 3–4 дня присылаю ссылку. Вы смотрите с телефона, говорите, что поправить.</span></div></div>
+    <div class="step"><div><b>Правки и публикация</b><span>Два круга правок. Потом выкладываю и отдаю ссылку. Остаток оплаты — после.</span></div></div>
+  </div>
+</div></section>
+
+<section><div class="wrap">
+  <h2>Условия</h2>
+  <div class="terms"><ul>
+    <li><b>Предоплата 50%</b>, остальное — когда сайт готов и вы его посмотрели</li>
+    <li><b>2 круга правок</b> включены в цену. Дальше — по договорённости</li>
+    <li><b>Хостинг бесплатный</b>, платить за него не нужно</li>
+    <li><b>Домен</b> — 200–400 ₽ в год, оформляется на вас. Могу помочь с настройкой</li>
+    <li><b>Фото</b> — ваши или подберу. Если нет своих, помогу снять на телефон</li>
+    <li><b>Сроки</b> начинаются с момента, когда есть текст и фото</li>
+  </ul></div>
+</div></section>
+
+<div class="final">
+  <h2>Напишите, что за дело</h2>
+  <p>Расскажите в двух словах — отвечу, подойдёт ли лендинг, и назову точную цену</p>
+  <a href="https://t.me/s_gresh">Написать в Telegram</a>
+  <span class="alt">или позвонить: +7 999 236-64-73</span>
+</div>
+
+<footer><div class="wrap">
+  Дмитрий · создание сайтов · Санкт-Петербург<br>
+  <a href="https://t.me/s_gresh">@s_gresh</a> · <a href="mailto:kalibernovd@gmail.com">kalibernovd@gmail.com</a>
+</div></footer>
+
+</body>
+</html>
