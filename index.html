@@ -1026,5 +1026,149 @@ leadForm.addEventListener('submit', e => {
   ]
 }
 </script>
+<!-- анимации: появление блоков при скролле, живой фон, мягкие ховеры -->
+<style>
+@media (prefers-reduced-motion: no-preference){
+  /* появление при прокрутке */
+  .reveal{opacity:0;transform:translateY(24px);
+    transition:opacity .75s cubic-bezier(.22,.61,.36,1),transform .75s cubic-bezier(.22,.61,.36,1);
+    transition-delay:var(--d,0s);will-change:opacity,transform}
+  .reveal.in{opacity:1;transform:none}
+
+  /* первый экран — по очереди */
+  .hero .eyebrow,.hero h1,.hero p,.hero-promo,.hero-actions,.hero-meta{
+    opacity:0;transform:translateY(18px);animation:heroIn .9s cubic-bezier(.22,.61,.36,1) forwards}
+  .hero .eyebrow{animation-delay:.05s}
+  .hero h1{animation-delay:.14s}
+  .hero p{animation-delay:.24s}
+  .hero-promo{animation-delay:.33s}
+  .hero-actions{animation-delay:.42s}
+  .hero-meta{animation-delay:.52s}
+  @keyframes heroIn{to{opacity:1;transform:none}}
+
+  /* живой фон первого экрана */
+  .hero:before{background-size:170% 170%;animation:heroGlow 16s ease-in-out infinite alternate}
+  @keyframes heroGlow{
+    0%{background-position:0% 0%;opacity:.9}
+    100%{background-position:100% 30%;opacity:1}
+  }
+  .hero:after{
+    content:"";position:absolute;z-index:-1;right:-140px;top:-90px;width:520px;height:520px;
+    border-radius:50%;pointer-events:none;
+    background:radial-gradient(circle at 35% 35%,rgba(63,95,78,.13),rgba(63,95,78,0) 68%);
+    animation:floatBlob 18s ease-in-out infinite;
+  }
+  @keyframes floatBlob{
+    0%,100%{transform:translate3d(0,0,0) scale(1)}
+    50%{transform:translate3d(-40px,32px,0) scale(1.08)}
+  }
+
+  /* карточки и работы */
+  .card,.work,.price-box,.step{transition:transform .28s cubic-bezier(.22,.61,.36,1),box-shadow .28s,border-color .28s}
+  .card:hover{transform:translateY(-4px);box-shadow:0 16px 34px rgba(38,48,42,.08)}
+  .card:hover .card-icon{transform:translateY(-3px) rotate(-5deg);transition:transform .3s}
+  .card-icon{transition:transform .3s}
+  .work:hover{transform:translateY(-4px);box-shadow:0 18px 40px rgba(38,48,42,.09)}
+  .work-thumb img{transition:transform .6s cubic-bezier(.22,.61,.36,1)}
+  .work:hover .work-thumb img{transform:scale(1.06)}
+  .work-link{transition:gap .2s,color .2s}
+  .work:hover .work-link{gap:10px}
+
+  /* кнопки */
+  .btn{position:relative;overflow:hidden}
+  .btn-primary:after{
+    content:"";position:absolute;top:0;left:-70%;width:45%;height:100%;
+    background:linear-gradient(100deg,transparent,rgba(255,255,255,.38),transparent);
+    transform:skewX(-18deg);transition:left .65s ease}
+  .btn-primary:hover:after{left:130%}
+  .nav-cta{transition:background .18s,transform .18s}
+  .nav-cta:hover{transform:translateY(-1px)}
+
+  /* меню — подчёркивание */
+  .nav-links a{position:relative}
+  .nav-links a:after{
+    content:"";position:absolute;left:0;right:0;bottom:-5px;height:2px;border-radius:2px;
+    background:var(--accent);transform:scaleX(0);transform-origin:left;
+    transition:transform .3s cubic-bezier(.22,.61,.36,1)}
+  .nav-links a:hover:after{transform:scaleX(1)}
+
+  /* шапка при прокрутке */
+  header{transition:box-shadow .3s,background .3s}
+  header.scrolled{box-shadow:0 8px 26px rgba(38,48,42,.08)}
+
+  /* пульс на плашке скидки */
+  .hero-promo .hp-star{animation:starPulse 3.4s ease-in-out infinite}
+  @keyframes starPulse{
+    0%,100%{transform:scale(1);box-shadow:0 0 0 0 rgba(168,196,168,.35)}
+    50%{transform:scale(1.08);box-shadow:0 0 0 8px rgba(168,196,168,0)}
+  }
+}
+
+/* полоса прогресса прокрутки */
+#scrollbar{position:fixed;top:0;left:0;height:3px;width:0;z-index:99;
+  background:linear-gradient(90deg,#3f5f4e,#7fa38c);transition:width .08s linear;pointer-events:none}
+@media (prefers-reduced-motion: reduce){#scrollbar{display:none}}
+</style>
+<div id="scrollbar" aria-hidden="true"></div>
+<script>
+(function(){
+  var reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var bar = document.getElementById('scrollbar');
+
+  function progress(){
+    var h = document.documentElement;
+    var max = h.scrollHeight - h.clientHeight;
+    if (bar) bar.style.width = (max > 0 ? (h.scrollTop / max) * 100 : 0) + '%';
+    var head = document.querySelector('header');
+    if (head) head.classList.toggle('scrolled', h.scrollTop > 8);
+  }
+  window.addEventListener('scroll', progress, {passive:true});
+  progress();
+
+  if (reduce) return;
+
+  /* авто-разметка: что появляется при прокрутке */
+  var groups = [
+    ['.sec-head h2, .sec-head p, .sec-head .sec-label'],
+    ['.card'], ['.step'], ['.work'], ['.price-box'],
+    ['.faq details'], ['.final .wrap > *'], ['.works + *']
+  ];
+  var targets = [];
+  groups.forEach(function(g){
+    document.querySelectorAll(g[0]).forEach(function(el){
+      if (el.dataset.noReveal !== undefined) return;
+      targets.push(el);
+    });
+  });
+
+  /* задержка по порядку внутри родителя */
+  var byParent = new Map();
+  targets.forEach(function(el){
+    var p = el.parentElement;
+    if (!byParent.has(p)) byParent.set(p, 0);
+    var i = byParent.get(p);
+    byParent.set(p, i + 1);
+    el.style.setProperty('--d', Math.min(i * 0.07, 0.42) + 's');
+    el.classList.add('reveal');
+  });
+
+  if (!('IntersectionObserver' in window)) {
+    targets.forEach(function(el){ el.classList.add('in'); });
+    return;
+  }
+
+  var io = new IntersectionObserver(function(entries){
+    entries.forEach(function(e){
+      if (e.isIntersecting) {
+        e.target.classList.add('in');
+        io.unobserve(e.target);
+      }
+    });
+  }, {rootMargin:'0px 0px -8% 0px', threshold:0.08});
+
+  targets.forEach(function(el){ io.observe(el); });
+})();
+</script>
+
 </body>
 </html>
