@@ -1131,7 +1131,7 @@ leadForm.addEventListener('submit', e => {
   var groups = [
     ['.sec-head h2, .sec-head p, .sec-head .sec-label'],
     ['.card'], ['.step'], ['.work'], ['.price-box'],
-    ['.faq details'], ['.final .wrap > *'], ['.works + *']
+    ['.faq details'], ['.final .wrap > *']
   ];
   var targets = [];
   groups.forEach(function(g){
@@ -1167,8 +1167,15 @@ leadForm.addEventListener('submit', e => {
   }, {rootMargin:'0px 0px -8% 0px', threshold:0.08});
 
   targets.forEach(function(el){ io.observe(el); });
+
+  /* страховка: если наблюдатель почему-то не сработал — показать всё через 2.5 с */
+  setTimeout(function(){
+    targets.forEach(function(el){
+      var r = el.getBoundingClientRect();
+      if (r.top < window.innerHeight) el.classList.add('in');
+    });
+  }, 2500);
 })();
 </script>
-
 </body>
 </html>
