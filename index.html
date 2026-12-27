@@ -316,7 +316,10 @@ h2{font-size:clamp(25px,3.4vw,36px);line-height:1.2;letter-spacing:-.8px;font-we
 /* оплата и правки */
 .deal-terms{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:16px;margin-top:26px}
 .term{background:#fff;border:1px solid var(--line);border-radius:13px;padding:20px 22px}
-.term h3{font-size:15px;font-weight:660;margin-bottom:6px;display:flex;align-items:center;gap:8px}
+.term h3{font-size:15px;font-weight:660;margin-bottom:6px;display:flex;align-items:center;gap:9px}
+.term-ic{flex:0 0 30px;width:30px;height:30px;border-radius:9px;background:linear-gradient(150deg,#eef3ea,#e4ece0);color:var(--accent);display:flex;align-items:center;justify-content:center;box-shadow:inset 0 0 0 1px rgba(63,95,78,.09);transition:transform .3s cubic-bezier(.22,.61,.36,1),background .3s,color .3s}
+.term-ic svg{width:17px;height:17px;display:block}
+.term:hover .term-ic{transform:rotate(-6deg) scale(1.07);background:var(--accent);color:#f4f7f2}
 .term p{font-size:13.8px;color:var(--ink-soft);line-height:1.55;margin:0}
 
 /* ---------- about ---------- */
@@ -805,15 +808,15 @@ footer{border-top:1px solid var(--line);padding:26px 0 40px;font-size:13.5px;col
 
       <div class="deal-terms">
         <div class="term">
-          <h3>💳 Оплата</h3>
+          <h3><span class="term-ic" aria-hidden="true"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><rect x="2.5" y="5" width="15" height="10" rx="2"/><path d="M2.5 8.5h15"/><path d="M5.5 12.2h3"/></svg></span><span>Оплата</span></h3>
           <p>Предоплата 50%, остальное — когда посмотрели готовый сайт. Перевод на карту или по СБП.</p>
         </div>
         <div class="term">
-          <h3>✏️ Правки</h3>
+          <h3><span class="term-ic" aria-hidden="true"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M12.6 3.6l3.8 3.8"/><path d="M4 16l.7-3.6 8.6-8.6a1.4 1.4 0 012 0l.9.9a1.4 1.4 0 010 2L7.6 15.3 4 16z"/></svg></span><span>Правки</span></h3>
           <p>Два круга правок входят в цену. Это обычно 10–15 мелких изменений — тексты, фото, порядок блоков.</p>
         </div>
         <div class="term">
-          <h3>🌐 Домен и хостинг</h3>
+          <h3><span class="term-ic" aria-hidden="true"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="10" cy="10" r="7"/><path d="M3 10h14"/><path d="M10 3c1.9 2 2.9 4.4 2.9 7s-1 5-2.9 7c-1.9-2-2.9-4.4-2.9-7s1-5 2.9-7z"/></svg></span><span>Домен и хостинг</span></h3>
           <p>Помогу выбрать и подключить. Сам домен стоит примерно 200–400 ₽ в год, хостинг для лендинга — бесплатно.</p>
         </div>
       </div>
