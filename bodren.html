@@ -936,5 +936,103 @@ ordForm.addEventListener('input', e => {
 </script>
 <!-- ANIM-GEN end -->
 
+
+
+<!-- ANIM2 start -->
+<style>
+@media (prefers-reduced-motion: no-preference){
+  /* --- бегущая строка под первым экраном --- */
+  .gen-ticker{overflow:hidden;border-top:1px solid #1a0f0a;border-bottom:1px solid #1a0f0a;
+    background:#241610;padding:15px 0}
+  .gen-ticker-track{display:flex;align-items:center;gap:26px;width:max-content;
+    animation:genMarq 22s linear infinite}
+  .gen-ticker-track span{white-space:nowrap;font-size:14.5px;letter-spacing:1.8px;text-transform:uppercase;
+    font-weight:700;color:#f7f0e4;opacity:.9}
+  .gen-ticker-track i{font-style:normal;color:#c9924f;font-size:15px;line-height:1}
+  .gen-ticker:hover .gen-ticker-track{animation-play-state:paused}
+  @keyframes genMarq{from{transform:translate3d(0,0,0)}to{transform:translate3d(-50%,0,0)}}
+
+  /* --- фонарик за курсором --- */
+  .hero{--mx:50%;--my:40%}
+  .hero .gen-torch{position:absolute;inset:0;z-index:0;pointer-events:none;opacity:0;
+    transition:opacity .5s ease;
+    background:radial-gradient(360px circle at var(--mx) var(--my),rgba(201,146,79,.22),transparent 68%)}
+  .hero.torch-on .gen-torch{opacity:1}
+  .hero > .wrap,.hero > div:not(.gen-glow):not(.gen-torch){position:relative;z-index:1}
+
+  /* --- наклон карточек при наведении --- */
+  .adv-item,.deliv-card,.review,.service-card,.step,.stat{transition:transform .3s cubic-bezier(.22,.61,.36,1),box-shadow .3s}
+  .adv-item:hover,.deliv-card:hover,.review:hover,.service-card:hover{box-shadow:0 22px 48px rgba(0,0,0,.16)}
+
+  /* --- поочерёдное загорание строк услуг --- */
+  .services .service-card,.services .svc{transition:background .35s,border-color .35s,transform .35s}
+  .services .service-card:hover{transform:translateX(4px)}
+}
+
+/* цифры привлекают внимание: мягкий пульс после счёта */
+@media (prefers-reduced-motion: no-preference){
+  .gen-count.glow{animation:genNumGlow 1.6s ease-out 1}
+  @keyframes genNumGlow{
+    0%{text-shadow:0 0 0 rgba(255,255,255,0);transform:scale(1)}
+    35%{text-shadow:0 0 22px rgba(201,146,79,.22);transform:scale(1.14)}
+    100%{text-shadow:0 0 0 rgba(255,255,255,0);transform:scale(1)}
+  }
+}
+</style>
+<script>
+(function(){
+  var reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  if (reduce) return;
+
+  /* ---------- 1. бегущая строка ---------- */
+  var hero = document.querySelector('.hero');
+  if (hero && !document.querySelector('.gen-ticker')){
+    var words = ["Капучино","Латте","Раф","Американо","Холодный кофе","Свежая обжарка","Кофе навынос","Доставка в термостакане"];
+    var line = words.map(function(w){return '<span>'+w+'</span><i>•</i>';}).join('');
+    var t = document.createElement('div');
+    t.className = 'gen-ticker';
+    t.setAttribute('aria-hidden','true');
+    t.innerHTML = '<div class="gen-ticker-track">' + line + line + '</div>';
+    var anchor = hero.parentElement;
+    anchor.insertBefore(t, hero.nextSibling);
+  }
+
+  /* ---------- 2. фонарик за курсором ---------- */
+  if (hero && !hero.querySelector('.gen-torch')){
+    var torch = document.createElement('div');
+    torch.className = 'gen-torch';
+    torch.setAttribute('aria-hidden','true');
+    hero.insertBefore(torch, hero.firstChild);
+    hero.addEventListener('pointerenter', function(){ hero.classList.add('torch-on'); });
+    hero.addEventListener('pointerleave', function(){ hero.classList.remove('torch-on'); });
+    var raf = null;
+    hero.addEventListener('pointermove', function(e){
+      if (raf) return;
+      raf = requestAnimationFrame(function(){
+        raf = null;
+        var r = hero.getBoundingClientRect();
+        hero.style.setProperty('--mx', ((e.clientX - r.left) / r.width * 100).toFixed(1) + '%');
+        hero.style.setProperty('--my', ((e.clientY - r.top) / r.height * 100).toFixed(1) + '%');
+      });
+    });
+  }
+
+  /* ---------- 3. цифры: крупнее и с пульсом ---------- */
+  var nums = document.querySelectorAll('.hero-stats b, .about-stats b, .hs b, .stat b');
+  Array.prototype.forEach.call(nums, function(el){
+    el.classList.add('gen-count');
+    var io = new IntersectionObserver(function(en){
+      if (en[0].isIntersecting){
+        el.classList.add('glow');
+        setTimeout(function(){ el.classList.remove('glow'); }, 1800);
+        io.disconnect();
+      }
+    }, {threshold:0.4});
+    io.observe(el);
+  });
+})();
+</script>
+<!-- ANIM2 end -->
+
 </body>
 </html>
