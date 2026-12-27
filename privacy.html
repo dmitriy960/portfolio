@@ -1,0 +1,196 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Политика обработки персональных данных — Дмитрий, создание сайтов</title>
+<meta name="description" content="Как я собираю, храню и использую данные из формы заявки на сайте: какие данные, зачем, где хранятся, как попросить их удалить.">
+<meta name="robots" content="index, follow">
+<link rel="canonical" href="https://dmitriy960.github.io/portfolio/privacy.html">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Политика обработки персональных данных">
+<meta property="og:locale" content="ru_RU">
+<meta property="og:url" content="https://dmitriy960.github.io/portfolio/privacy.html">
+<meta name="theme-color" content="#3f5f4e">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%233f5f4e'/%3E%3Ctext x='16' y='23' font-family='Georgia,serif' font-size='18' font-weight='bold' fill='%23fdfcf8' text-anchor='middle'%3EД%3C/text%3E%3C/svg%3E">
+<style>
+:root{
+  --ink:#26302a; --ink-soft:#656e67; --line:#e7e4db; --bg:#fdfcf8;
+  --accent:#3f5f4e; --accent-dark:#314c3e; --tint:#f6f4ed;
+  --radius:14px; --max:820px;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{
+  font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;
+  color:var(--ink);background:var(--bg);line-height:1.65;-webkit-font-smoothing:antialiased;overflow-x:hidden;
+}
+a{color:var(--accent);text-decoration:none;border-bottom:1px solid rgba(63,95,78,.28)}
+a:hover{border-bottom-color:var(--accent)}
+.wrap{max-width:var(--max);margin:0 auto;padding:0 20px}
+
+header{
+  position:sticky;top:0;z-index:50;background:rgba(255,255,255,.9);
+  backdrop-filter:saturate(180%) blur(10px);border-bottom:1px solid var(--line);
+}
+.nav{display:flex;align-items:center;justify-content:space-between;height:62px;max-width:1080px;margin:0 auto;padding:0 20px}
+.logo{font-weight:700;font-size:17px;letter-spacing:-.2px;color:var(--ink);border:none}
+.logo span{color:var(--accent)}
+.nav-back{font-size:14px;color:var(--ink-soft);border:none}
+.nav-back:hover{color:var(--accent)}
+
+.hero-doc{padding:52px 0 26px;border-bottom:1px solid var(--line)}
+.eyebrow{font-size:11.5px;letter-spacing:1.6px;text-transform:uppercase;color:var(--accent);font-weight:700;margin-bottom:12px}
+h1{font-family:Georgia,"Times New Roman",serif;font-size:34px;line-height:1.18;letter-spacing:-.6px;font-weight:600;max-width:20ch}
+.updated{margin-top:14px;font-size:13.5px;color:var(--ink-soft)}
+@media(max-width:560px){h1{font-size:26px}.hero-doc{padding:34px 0 20px}}
+
+main{padding:34px 0 60px}
+h2{font-size:19px;font-weight:700;margin:34px 0 10px;letter-spacing:-.2px}
+h2:first-child{margin-top:0}
+p{margin:0 0 12px;color:#3a4440;font-size:16px}
+ul{margin:0 0 14px 20px}
+li{margin-bottom:7px;font-size:16px;color:#3a4440}
+b{font-weight:650}
+
+.card{background:#fff;border:1px solid var(--line);border-radius:var(--radius);padding:20px 22px;margin:18px 0}
+.card p:last-child,.card ul:last-child{margin-bottom:0}
+.card.warn{background:var(--tint);border-color:#e0dccf}
+
+table{width:100%;border-collapse:collapse;margin:8px 0 18px;font-size:15px}
+th,td{text-align:left;padding:10px 12px;border-bottom:1px solid var(--line);vertical-align:top}
+th{font-size:12px;letter-spacing:.8px;text-transform:uppercase;color:var(--ink-soft);font-weight:700}
+tbody tr:last-child td{border-bottom:none}
+@media(max-width:560px){table,thead,tbody,tr,th,td{display:block}th{display:none}td{border:none;padding:2px 0}tr{border-bottom:1px solid var(--line);padding:10px 0;display:block}}
+
+.contact-box{background:var(--accent);color:#f4f7f2;border-radius:var(--radius);padding:24px 26px;margin:26px 0 0}
+.contact-box h2{margin:0 0 8px;color:#f4f7f2;font-size:18px}
+.contact-box p{color:#dbe6dc;font-size:15px;margin-bottom:12px}
+.contact-box a{color:#fff;border-bottom-color:rgba(255,255,255,.4);font-weight:600}
+.contact-box .row{display:flex;gap:16px;flex-wrap:wrap;font-size:15px}
+
+footer{border-top:1px solid var(--line);padding:26px 0 40px;font-size:13.5px;color:var(--ink-soft)}
+.foot{display:flex;justify-content:space-between;gap:18px;flex-wrap:wrap;max-width:1080px;margin:0 auto;padding:0 20px}
+
+#scrollbar{position:fixed;top:0;left:0;height:3px;width:0;z-index:99;
+  background:linear-gradient(90deg,#3f5f4e,#7fa38c);transition:width .1s linear;pointer-events:none}
+@media (prefers-reduced-motion: reduce){#scrollbar{display:none}}
+</style>
+</head>
+<body>
+<div id="scrollbar" aria-hidden="true"></div>
+
+<header>
+  <div class="nav">
+    <a href="index.html" class="logo">Дмитрий<span>.</span></a>
+    <a href="index.html" class="nav-back">← На главную</a>
+  </div>
+</header>
+
+<div class="wrap">
+  <div class="hero-doc">
+    <div class="eyebrow">Документы сайта</div>
+    <h1>Политика обработки персональных данных</h1>
+    <div class="updated">Обновлено 28 декабря 2026 года</div>
+  </div>
+</div>
+
+<main>
+  <div class="wrap">
+
+    <p>Этот документ объясняет простыми словами, какие данные вы оставляете на этом сайте, зачем они мне нужны, где хранятся и как вы можете попросить их удалить. Он составлен по Федеральному закону № 152-ФЗ «О персональных данных».</p>
+
+    <h2>Кто обрабатывает данные</h2>
+    <p>Оператор персональных данных — <b>Калибернов Дмитрий</b>, самозанятый, город Санкт-Петербург. Связаться можно по любым контактам внизу страницы.</p>
+
+    <h2>Какие данные я собираю</h2>
+    <p>Только то, что вы сами напишете в форме заявки:</p>
+    <table>
+      <thead><tr><th>Данные</th><th>Откуда</th><th>Зачем</th></tr></thead>
+      <tbody>
+        <tr><td>Имя (или как к вам обращаться)</td><td>Поле «Как вас зовут»</td><td>Чтобы знать, к кому обращаться в переписке</td></tr>
+        <tr><td>Тип задачи, бюджет, пара слов о проекте</td><td>Остальные поля формы</td><td>Чтобы сразу понять, чем помочь и сколько это стоит</td></tr>
+        <tr><td>Ссылка на сайт-пример</td><td>Поле «Есть сайт, который нравится»</td><td>Чтобы понять, какой стиль вам ближе</td></tr>
+        <tr><td>Почта, телефон или ник в Telegram</td><td>Если вы их сами указали в сообщении</td><td>Чтобы ответить вам</td></tr>
+        <tr><td>Обезличенная статистика посещений</td><td>Яндекс Метрика</td><td>Чтобы видеть, сколько людей заходит и что смотрят — без имён и адресов</td></tr>
+      </tbody>
+    </table>
+    <div class="card">
+      <p><b>Чего я точно не собираю:</b> паспортные данные, номера банковских карт, сведения о здоровье, пароли от ваших аккаунтов. Если для работы понадобится доступ к вашему сайту или домену, пароль вы вводите сами, а после сдачи я прошу его сменить.</p>
+    </div>
+
+    <h2>Зачем мне эти данные</h2>
+    <ul>
+      <li>Ответить на вашу заявку и обсудить задачу.</li>
+      <li>Подготовить предложение: что входит в работу, срок и цена.</li>
+      <li>Связаться с вами по проекту, если мы начали работу.</li>
+      <li>Понимать, какие страницы сайта людям интересны (обезличенная статистика).</li>
+    </ul>
+    <p>Ни для чего другого данные не используются. Рекламных рассылок я не делаю и ваши данные в них не передаю.</p>
+
+    <h2>На каком основании</h2>
+    <p>Вы оставляете заявку сами и тем самым даёте согласие на обработку указанных данных для ответа на неё. Согласие добровольное: без него вы ничего не потеряете, но тогда я не смогу ответить на заявку — просто напишите мне напрямую в Telegram или на почту.</p>
+
+    <h2>Кому передаются данные</h2>
+    <ul>
+      <li><b>Web3Forms</b> — сервис, который принимает текст формы и пересылает его мне письмом.</li>
+      <li><b>Почтовый сервис</b>, куда приходит письмо с заявкой.</li>
+      <li><b>Яндекс Метрика</b> — обезличенная статистика посещений.</li>
+      <li><b>Telegram</b> — если заявка уходит через него или вы пишете мне туда сами.</li>
+    </ul>
+    <p>Никому больше данные не передаются: не продаются, не публикуются и не отдаются третьим лицам для рекламы.</p>
+
+    <h2>Где и сколько хранятся</h2>
+    <p>Заявки хранятся в моей почте и переписке — на серверах этих сервисов, в защищённом виде. Храню их столько, сколько нужно для работы по проекту и общения с вами, но не дольше <b>одного года</b> с последнего сообщения. После этого переписка удаляется.</p>
+
+    <h2>Как защищены</h2>
+    <p>Сайт открывается по защищённому соединению HTTPS. Доступ к почте и переписке есть только у меня и защищён паролем и двухфакторной проверкой. Данные не выводятся на сайт и не видны другим посетителям.</p>
+
+    <h2>Ваши права</h2>
+    <p>Вы в любой момент можете:</p>
+    <ul>
+      <li>узнать, какие ваши данные у меня есть;</li>
+      <li>попросить исправить неточное;</li>
+      <li>отозвать согласие и попросить удалить всё, что оставили;</li>
+      <li>получить копию своих данных.</li>
+    </ul>
+    <p>Для этого достаточно написать мне одним сообщением — контакты ниже. Отвечу и выполню просьбу в течение <b>10 рабочих дней</b>. Объяснять причину не нужно.</p>
+
+    <h2>Про cookie и статистику</h2>
+    <p>Сайт не требует входа и не сохраняет ваши личные данные в браузере. Яндекс Метрика ставит обычные счётчики посещений — они не идентифицируют вас как человека, а показывают общую картину: сколько людей зашло, с каких устройств, какие страницы смотрели. Отключить такие счётчики можно в настройках браузера (режим «не отслеживать») или блокировщиком рекламы.</p>
+
+    <h2>Изменения политики</h2>
+    <p>Если что-то в этом документе поменяется, я обновлю дату наверху. Существенные изменения буду отмечать отдельно — но принцип остаётся один: собираю минимум, использую только для ответа и работы, удаляю по вашей просьбе.</p>
+
+    <div class="contact-box">
+      <h2>Связаться по данным</h2>
+      <p>Напишите, если хотите посмотреть, исправить или удалить свои данные — или просто задать вопрос.</p>
+      <div class="row">
+        <a href="https://t.me/kalibernov_web" target="_blank" rel="noopener">Telegram @kalibernov_web</a>
+        <a href="mailto:kalibernovd@gmail.com">kalibernovd@gmail.com</a>
+        <a href="tel:+79992366473">+7 999 236-64-73</a>
+      </div>
+    </div>
+
+  </div>
+</main>
+
+<footer>
+  <div class="foot">
+    <div>© 2026 Дмитрий. Создание сайтов для бизнеса и авторских проектов.</div>
+    <div><a href="index.html">Главная</a> · Санкт-Петербург · работаю удалённо по России</div>
+  </div>
+</footer>
+
+<script>
+(function(){
+  var bar=document.getElementById('scrollbar');
+  function p(){
+    var h=document.documentElement, max=h.scrollHeight-h.clientHeight;
+    if(bar) bar.style.width=(max>0?(h.scrollTop/max)*100:0)+'%';
+  }
+  window.addEventListener('scroll',p,{passive:true}); p();
+})();
+</script>
+</body>
+</html>
