@@ -396,6 +396,34 @@ footer{border-top:1px solid var(--line);padding:26px 0 40px;font-size:13.5px;col
   .hero-actions{flex-direction:column}
   .hero-meta{gap:16px;font-size:13.5px}
 }
+/* ---------- что входит ---------- */
+.incl{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:14px}
+.incl-item{background:#fff;border:1px solid var(--line);border-radius:13px;padding:20px 22px}
+.incl-item b{display:block;font-size:15.5px;font-weight:660;margin-bottom:5px}
+.incl-item span{color:var(--ink-soft);font-size:14.2px;line-height:1.55}
+
+/* ---------- калькулятор ---------- */
+.calc{background:#fff;border:1px solid var(--line);border-radius:18px;padding:28px;max-width:760px}
+@media(max-width:560px){.calc{padding:20px 16px}}
+.calc-row{margin-bottom:18px}
+.calc-row>label{display:block;font-size:12px;letter-spacing:1.1px;text-transform:uppercase;color:var(--ink-soft);font-weight:700;margin-bottom:9px}
+.calc-opts{display:flex;flex-wrap:wrap;gap:8px}
+.calc-opt{border:1px solid var(--line);background:#fbfaf6;border-radius:10px;padding:10px 14px;font:inherit;font-size:14px;color:var(--ink);cursor:pointer;transition:border-color .15s,background .15s}
+.calc-opt:hover{border-color:#cfcabd}
+.calc-opt.on{background:var(--accent);border-color:var(--accent);color:#fff;font-weight:600}
+.calc-total{display:flex;align-items:baseline;gap:12px;flex-wrap:wrap;border-top:1px solid var(--line);padding-top:18px;margin-top:6px}
+.calc-total small{font-size:12.5px;color:var(--ink-soft);letter-spacing:.6px;text-transform:uppercase;font-weight:700;flex:1 1 100%}
+.calc-sum{font-size:32px;font-weight:750;letter-spacing:-1px;color:var(--accent)}
+.calc-note{font-size:13px;color:var(--ink-soft);line-height:1.5}
+.calc-cta{display:inline-block;margin-top:14px;background:var(--accent);color:#fff;padding:12px 22px;border-radius:10px;font-size:14.5px;font-weight:600}
+.calc-cta:hover{background:var(--accent-dark)}
+
+/* плавающая кнопка Telegram */
+.tg-float{position:fixed;right:18px;bottom:18px;z-index:60;display:flex;align-items:center;gap:9px;
+  background:var(--accent);color:#fff;border-radius:30px;padding:12px 18px;font-size:14px;font-weight:600;
+  box-shadow:0 10px 26px rgba(38,48,42,.28);transition:transform .18s,background .18s}
+.tg-float:hover{transform:translateY(-2px);background:var(--accent-dark)}
+@media(max-width:600px){.tg-float{right:12px;bottom:12px;padding:11px 15px;font-size:13px}}
 </style>
 <!-- Yandex.Metrika counter -->
 <script type="text/javascript">
@@ -533,6 +561,27 @@ footer{border-top:1px solid var(--line);padding:26px 0 40px;font-size:13.5px;col
           <div class="dot">✓</div>
           <div><b>Упростить связь с клиентами</b><span>Кнопки звонка, почты и Telegram — человеку не нужно искать ваши контакты.</span></div>
         </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 3b. ЧТО ВХОДИТ -->
+  <section id="whats-in">
+    <div class="wrap">
+      <div class="sec-head">
+        <div class="sec-label">Что входит в работу</div>
+        <h2>Что уже включено в цену</h2>
+        <p>Не за доплату и не «в следующем пакете» — эти вещи делаю для каждого сайта без исключения.</p>
+      </div>
+      <div class="incl">
+        <div class="incl-item"><b>🔒 HTTPS и защита</b><span>Сайт открывается по защищённому адресу, браузер не пишет «не защищено».</span></div>
+        <div class="incl-item"><b>📱 Адаптив под все экраны</b><span>Проверяю на телефоне, планшете и компьютере: текст читается, кнопки удобно нажимать.</span></div>
+        <div class="incl-item"><b>📊 Яндекс Метрика</b><span>Ставлю счётчик посещений и подключу карту кликов — чтобы видеть, откуда пришли люди и что смотрят.</span></div>
+        <div class="incl-item"><b>🔎 Поисковики</b><span>Прописываю заголовки, описания и карту сайта для Яндекса и Google, отправляю сайт на индексацию.</span></div>
+        <div class="incl-item"><b>📄 Карточка для соцсетей</b><span>Красивое превью, когда ссылку кидают в Telegram, ВК или WhatsApp.</span></div>
+        <div class="incl-item"><b>🛠 Поддержка после запуска</b><span>Две недели после сдачи — правки и вопросы бесплатно: что-то не так отображается или надо поправить текст.</span></div>
+        <div class="incl-item"><b>🤝 Помощь с доменом</b><span>Подскажу, где купить адрес, и подключу его к сайту. Сам домен — 200–400 ₽ в год.</span></div>
+        <div class="incl-item"><b>📦 Все доступы — вам</b><span>После сдачи передаю логины и файлы: сайт ваш, вы не привязаны к исполнителю.</span></div>
       </div>
     </div>
   </section>
@@ -757,6 +806,51 @@ footer{border-top:1px solid var(--line);padding:26px 0 40px;font-size:13.5px;col
     </div>
   </section>
 
+  <!-- 6b. КАЛЬКУЛЯТОР -->
+  <section id="calc">
+    <div class="wrap">
+      <div class="sec-head">
+        <div class="sec-label">Калькулятор</div>
+        <h2>Посчитайте стоимость сами</h2>
+        <p>Выберите, что нужно, — сумма сложится сразу. Это ориентир: в переписке назову точную цену под вашу задачу.</p>
+      </div>
+
+      <div class="calc" id="calcBox">
+        <div class="calc-row">
+          <label>Тип сайта</label>
+          <div class="calc-opts">
+            <button type="button" class="calc-opt" data-base="15000">Лендинг — одна страница</button>
+            <button type="button" class="calc-opt" data-base="25000">Сайт-визитка — 2–4 страницы</button>
+            <button type="button" class="calc-opt" data-base="35000">Сайт с заявками</button>
+          </div>
+        </div>
+        <div class="calc-row">
+          <label>Что ещё добавить</label>
+          <div class="calc-opts">
+            <button type="button" class="calc-opt" data-add="gal" data-price="3000">Галерея фото</button>
+            <button type="button" class="calc-opt" data-add="price" data-price="4000">Прайс или меню с ценами</button>
+            <button type="button" class="calc-opt" data-add="cat" data-price="6000">Каталог товаров</button>
+            <button type="button" class="calc-opt" data-add="promo" data-price="3000">Отдельная страница под акцию</button>
+            <button type="button" class="calc-opt" data-add="form" data-price="5000">Форма с отправкой на почту и в Telegram</button>
+          </div>
+        </div>
+        <div class="calc-row">
+          <label>Срочность</label>
+          <div class="calc-opts">
+            <button type="button" class="calc-opt on" data-urg="1">Обычные сроки</button>
+            <button type="button" class="calc-opt" data-urg="1.3">Нужно срочно — в 2 раза быстрее</button>
+          </div>
+        </div>
+        <div class="calc-total">
+          <small>Примерная стоимость</small>
+          <div class="calc-sum" id="calcSum">—</div>
+          <div class="calc-note" id="calcNote">Выберите тип сайта, чтобы увидеть цену.</div>
+          <a href="#contact" class="calc-cta" id="calcCta" style="display:none">Обсудить проект</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
   <!-- 7. ABOUT -->
   <section id="about">
     <div class="wrap about">
@@ -811,6 +905,18 @@ footer{border-top:1px solid var(--line);padding:26px 0 40px;font-size:13.5px;col
         <details>
           <summary>Как узнать стоимость?</summary>
           <p>Все цены есть выше, в блоке «Сколько стоит сайт»: лендинг — 15 000 ₽, сайт-визитка — 25 000 ₽, сайт с заявками — 35 000 ₽. Первым двум клиентам — половина цены. Если ваша задача не попадает ни в один формат, напишите — посчитаю отдельно.</p>
+        </details>
+        <details>
+          <summary>Что входит в стоимость?</summary>
+          <p>Кроме самого сайта — адаптив под телефон и компьютер, защищённое соединение HTTPS, счётчик Яндекс Метрики, заголовки и описание для поисковиков, карта сайта и превью для соцсетей. Два круга правок тоже в цене. Подробнее — в блоке «Что уже включено в цену».</p>
+        </details>
+        <details>
+          <summary>Что будет после того, как сайт готов?</summary>
+          <p>Передаю все доступы, помогаю подключить домен и показываю, как пользоваться. Две недели после сдачи правлю мелкие недочёты бесплатно. Если нужно что-то доработать позже — по договорённости.</p>
+        </details>
+        <details>
+          <summary>Можно посчитать стоимость заранее?</summary>
+          <p>Да. В блоке «Посчитайте стоимость сами» выберите тип сайта и нужные дополнения — сумма появится сразу. Это ориентир, точную цену назову после короткого обсуждения.</p>
         </details>
       </div>
     </div>
@@ -988,6 +1094,35 @@ leadForm.addEventListener('submit', e => {
 </script>
 
 
+
+<script>
+(function(){
+  var box=document.getElementById('calcBox'); if(!box) return;
+  var base=0, urg=1, adds=new Set();
+  var sum=document.getElementById('calcSum'), note=document.getElementById('calcNote'), cta=document.getElementById('calcCta');
+  function fmt(n){ return n.toLocaleString('ru-RU') + ' ₽'; }
+  function upd(){
+    box.querySelectorAll('[data-base]').forEach(function(b){ b.classList.toggle('on', Number(b.dataset.base)===base); });
+    box.querySelectorAll('[data-urg]').forEach(function(b){ b.classList.toggle('on', Number(b.dataset.urg)===urg); });
+    box.querySelectorAll('[data-add]').forEach(function(b){ b.classList.toggle('on', adds.has(b.dataset.add)); });
+    if(!base){ sum.textContent='—'; note.textContent='Выберите тип сайта, чтобы увидеть цену.'; cta.style.display='none'; return; }
+    var total=base; adds.forEach(function(k){ var el=box.querySelector('[data-add="'+k+'"]'); total+=Number(el.dataset.price); });
+    total=Math.round(total*urg/500)*500;
+    sum.textContent=fmt(total);
+    note.textContent = 'Срок примерно ' + (base===15000 ? '5–7' : base===25000 ? '7–10' : '10–14') + ' дней' + (urg>1 ? ' (срочный заказ — вдвое быстрее)' : '') + '. Первым двум клиентам — половина цены.';
+    cta.style.display='inline-block';
+  }
+  box.addEventListener('click', function(e){
+    var b=e.target.closest('button'); if(!b) return;
+    if(b.dataset.base){ base=Number(b.dataset.base); }
+    else if(b.dataset.urg){ urg=Number(b.dataset.urg); }
+    else if(b.dataset.add){ var k=b.dataset.add; adds.has(k)?adds.delete(k):adds.add(k); }
+    upd();
+  });
+  upd();
+})();
+</script>
+
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
@@ -1022,6 +1157,16 @@ leadForm.addEventListener('submit', e => {
       "@type": "Question",
       "name": "Что нужно от заказчика для начала работы?",
       "acceptedAnswer": {"@type": "Answer", "text": "Рассказать о задаче и при желании прислать примеры сайтов, которые нравятся. Тексты и фотографии можно предоставить свои — или возьму примерные и согласуем."}
+    },
+    {
+      "@type": "Question",
+      "name": "Что входит в стоимость?",
+      "acceptedAnswer": {"@type": "Answer", "text": "Кроме самого сайта — адаптив под телефон и компьютер, защищённое соединение HTTPS, счётчик Яндекс Метрики, заголовки и описание для поисковиков, карта сайта и превью для соцсетей. Два круга правок тоже в цене."}
+    },
+    {
+      "@type": "Question",
+      "name": "Что будет после того, как сайт готов?",
+      "acceptedAnswer": {"@type": "Answer", "text": "Передаю все доступы, помогаю подключить домен и показываю, как пользоваться. Две недели после сдачи правлю мелкие недочёты бесплатно."}
     }
   ]
 }
@@ -1177,5 +1322,7 @@ leadForm.addEventListener('submit', e => {
   }, 2500);
 })();
 </script>
+<a class="tg-float" href="https://t.me/kalibernov_web" target="_blank" rel="noopener" aria-label="Написать в Telegram">✈ Написать в Telegram</a>
+
 </body>
 </html>
