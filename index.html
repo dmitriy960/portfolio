@@ -379,6 +379,11 @@ h2{font-size:clamp(25px,3.4vw,36px);line-height:1.2;letter-spacing:-.8px;font-we
 .lf-field select{appearance:none;background-image:url("data:image/svg+xml;charset=UTF-8,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8'%3E%3Cpath d='M1 1l5 5 5-5' stroke='%239aa8a0' stroke-width='1.6' fill='none' stroke-linecap='round'/%3E%3C/svg%3E");background-repeat:no-repeat;background-position:right 14px center;padding-right:36px}
 .lf-field select option{background:#2b332e;color:#fff}
 .lf-field textarea{resize:vertical;min-height:60px}
+.lf-consent{display:flex;gap:10px;align-items:flex-start;margin-top:16px;font-size:12.8px;
+  line-height:1.45;color:#b9c5bb;cursor:pointer;max-width:52ch}
+.lf-consent input{flex:0 0 15px;width:15px;height:15px;margin:2px 0 0;accent-color:#a8c4a8;cursor:pointer}
+.lf-consent a{color:#dfe8df;text-decoration:underline;text-underline-offset:2px}
+.lf-consent a:hover{color:#fff}
 .lf-actions{display:flex;align-items:center;gap:14px;margin-top:18px;flex-wrap:wrap}
 .lf-actions .btn-primary{background:#fdfcf8;color:#26302a;box-shadow:none;border:none;cursor:pointer;padding:14px 28px}
 .lf-actions .btn-primary:hover{background:#f3eee3}
@@ -388,7 +393,7 @@ h2{font-size:clamp(25px,3.4vw,36px);line-height:1.2;letter-spacing:-.8px;font-we
 .lf-err{margin-top:14px;font-size:13.5px;color:#e8b4a8}
 
 /* ---------- footer ---------- */
-footer{border-top:1px solid var(--line);padding:26px 0 40px;font-size:13.5px;color:var(--ink-soft)}
+footer{border-top:1px solid var(--line);padding:26px 0 76px;font-size:13.5px;color:var(--ink-soft)}
 .foot{display:flex;justify-content:space-between;gap:18px;flex-wrap:wrap}
 
 @media(max-width:600px){
@@ -979,6 +984,10 @@ footer{border-top:1px solid var(--line);padding:26px 0 40px;font-size:13.5px;col
           <input id="lfAbout" name="about" placeholder="Кофейня на Петроградке">
         </div>
       </div>
+      <label class="lf-consent">
+        <input type="checkbox" id="lfConsent" name="consent" required>
+        <span>Согласен на обработку персональных данных по <a href="privacy.html" target="_blank" rel="noopener">политике конфиденциальности</a></span>
+      </label>
       <div class="lf-actions">
         <button type="submit" class="btn btn-primary">Отправить заявку</button>
         <span class="lf-hint">Отвечу в течение дня. Ничего рассылать не буду</span>
@@ -999,7 +1008,7 @@ footer{border-top:1px solid var(--line);padding:26px 0 40px;font-size:13.5px;col
 <footer>
   <div class="wrap foot">
     <div>© 2026 Дмитрий. Создание сайтов для бизнеса и авторских проектов.</div>
-    <div>Санкт-Петербург · работаю удалённо по России · <a href="blog.html">Статьи</a></div>
+    <div>Санкт-Петербург · работаю удалённо по России · <a href="blog.html">Статьи</a> · <a href="privacy.html">Политика конфиденциальности</a></div>
   </div>
 </footer>
 
@@ -1042,6 +1051,12 @@ leadForm.addEventListener('submit', e => {
   const ref    = document.getElementById('lfRef').value.trim();
   const budget = document.getElementById('lfBudget').value;
   const about  = document.getElementById('lfAbout').value.trim();
+
+  if (!document.getElementById('lfConsent').checked) {
+    lfErr.textContent = 'Поставьте галочку согласия с политикой — без неё не могу принять заявку';
+    lfErr.hidden = false;
+    return;
+  }
 
   if (!name) {
     lfErr.textContent = 'Напишите, как вас зовут — чтобы знать, к кому обращаться';
