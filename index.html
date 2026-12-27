@@ -472,6 +472,7 @@ footer{border-top:1px solid var(--line);padding:26px 0 40px;font-size:13.5px;col
 
   <!-- 1. HERO -->
   <section class="hero">
+    <div class="hero-spot" aria-hidden="true"></div>
     <div class="wrap">
       <span class="eyebrow">Санкт-Петербург · удалённо по России</span>
       <h1>Сайты для бизнеса и <em>авторских проектов</em></h1>
@@ -492,6 +493,11 @@ footer{border-top:1px solid var(--line);padding:26px 0 40px;font-size:13.5px;col
       </div>
     </div>
   </section>
+
+  <!-- 1b. БЕГУЩАЯ СТРОКА -->
+  <div class="marquee" aria-hidden="true">
+    <div class="marquee-track"><span>Лендинги</span><i>•</i><span>Сайты-визитки</span><i>•</i><span>Сайты с заявками</span><i>•</i><span>Портфолио</span><i>•</i><span>Витрины товаров</span><i>•</i><span>Страницы для заведений</span><i>•</i><span>Блогерам и стримерам</span><i>•</i><span>Сайты под ключ</span><i>•</i><span>Лендинги</span><i>•</i><span>Сайты-визитки</span><i>•</i><span>Сайты с заявками</span><i>•</i><span>Портфолио</span><i>•</i><span>Витрины товаров</span><i>•</i><span>Страницы для заведений</span><i>•</i><span>Блогерам и стримерам</span><i>•</i><span>Сайты под ключ</span><i>•</i></div>
+  </div>
 
   <!-- 2. SERVICES -->
   <section class="tint" id="services">
@@ -1275,8 +1281,8 @@ leadForm.addEventListener('submit', e => {
   /* авто-разметка: что появляется при прокрутке */
   var groups = [
     ['.sec-head h2, .sec-head p, .sec-head .sec-label'],
-    ['.card'], ['.step'], ['.work'], ['.price-box'],
-    ['.faq details'], ['.final .wrap > *']
+    ['.card'], ['.step'], ['.work'], ['.price-box'], ['.incl-item'],
+    ['.faq details'], ['.final .wrap > *'], ['.calc'], ['.calc-row']
   ];
   var targets = [];
   groups.forEach(function(g){
@@ -1322,6 +1328,121 @@ leadForm.addEventListener('submit', e => {
   }, 2500);
 })();
 </script>
+
+<!-- анимации 2: бегущая строка, счёт цен, наклон карточек, подсветка-фонарик -->
+<style>
+.hero .wrap{position:relative;z-index:1}
+.hero-spot{position:absolute;inset:0;pointer-events:none;
+  background:radial-gradient(420px circle at var(--mx,70%) var(--my,30%),rgba(63,95,78,.10),transparent 65%);
+  transition:background .2s linear}
+@media (prefers-reduced-motion: reduce){.hero-spot{display:none}}
+
+.marquee{overflow:hidden;border-top:1px solid var(--line);border-bottom:1px solid var(--line);background:#fff}
+.marquee-track{display:flex;align-items:center;gap:26px;width:max-content;padding:15px 0;
+  font-size:14px;letter-spacing:.4px;color:var(--ink-soft);text-transform:uppercase}
+.marquee-track span{white-space:nowrap}
+.marquee-track i{font-style:normal;color:var(--accent);opacity:.55}
+@media (prefers-reduced-motion: no-preference){
+  .marquee-track{animation:marq 34s linear infinite}
+  .marquee:hover .marquee-track{animation-play-state:paused}
+  @keyframes marq{to{transform:translateX(-50%)}}
+
+  /* наклон карточек работ за курсором */
+  .work{transform-style:preserve-3d;will-change:transform}
+  .work.tilt{transition:transform .08s linear}
+  .work.tilt .work-body{transform:translateZ(14px)}
+
+  /* появление цифр шагов */
+  .step-num{transition:transform .5s cubic-bezier(.34,1.56,.64,1),background .3s,color .3s}
+  .step-num.pop{background:var(--accent);color:#fff;border-color:var(--accent)}
+
+  /* пульс рамки выгодного тарифа */
+  .plan-hit{position:relative;animation:hitGlow 4.5s ease-in-out infinite}
+  @keyframes hitGlow{
+    0%,100%{box-shadow:0 10px 30px rgba(63,95,78,.06)}
+    50%{box-shadow:0 14px 40px rgba(63,95,78,.16)}
+  }
+
+  /* градиент в заголовке */
+  .hero h1 em{background:linear-gradient(90deg,#3f5f4e,#6f9a83,#3f5f4e);background-size:200% auto;
+    -webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;color:transparent;
+    animation:hueFlow 8s linear infinite}
+  @keyframes hueFlow{to{background-position:200% center}}
+
+  /* подсветка строки в списке «что входит» */
+  .incl-item{transition:transform .28s cubic-bezier(.22,.61,.36,1),box-shadow .28s,border-color .28s}
+  .incl-item:hover{transform:translateY(-3px);box-shadow:0 14px 30px rgba(38,48,42,.07);border-color:#d5d1c6}
+}
+</style>
+
+<script>
+(function(){
+  var reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  /* 1. фонарик в первом экране */
+  var hero = document.querySelector('.hero');
+  if (hero && !reduce) {
+    hero.addEventListener('pointermove', function(e){
+      var r = hero.getBoundingClientRect();
+      hero.style.setProperty('--mx', ((e.clientX - r.left) / r.width * 100).toFixed(1) + '%');
+      hero.style.setProperty('--my', ((e.clientY - r.top) / r.height * 100).toFixed(1) + '%');
+    });
+  }
+
+  if (reduce) return;
+  if (!('IntersectionObserver' in window)) return;
+
+  /* 2. счёт цен — числа набегают при появлении блока */
+  var prices = document.querySelectorAll('.plan-price');
+  function animatePrice(el){
+    var txt = el.textContent.replace(/\s|₽| /g,'').replace(/\u00a0/g,'');
+    var target = parseInt(txt, 10);
+    if (!target || target < 1000) return;
+    var start = null, dur = 900;
+    function step(ts){
+      if (!start) start = ts;
+      var k = Math.min((ts - start) / dur, 1);
+      var eased = 1 - Math.pow(1 - k, 3);
+      var val = Math.round(target * eased / 100) * 100;
+      el.innerHTML = val.toLocaleString('ru-RU') + ' <small>₽</small>';
+      if (k < 1) requestAnimationFrame(step);
+      else el.innerHTML = target.toLocaleString('ru-RU') + ' <small>₽</small>';
+    }
+    requestAnimationFrame(step);
+  }
+  var ioPrice = new IntersectionObserver(function(entries){
+    entries.forEach(function(e){
+      if (e.isIntersecting) { animatePrice(e.target); ioPrice.unobserve(e.target); }
+    });
+  }, {threshold:0.5});
+  prices.forEach(function(el){ ioPrice.observe(el); });
+
+  /* 3. цифры шагов загораются */
+  var ioStep = new IntersectionObserver(function(entries){
+    entries.forEach(function(e){
+      if (e.isIntersecting) { e.target.classList.add('pop'); ioStep.unobserve(e.target); }
+    });
+  }, {threshold:0.6});
+  document.querySelectorAll('.step-num').forEach(function(el){ ioStep.observe(el); });
+
+  /* 4. наклон карточек работ за курсором */
+  document.querySelectorAll('.work').forEach(function(card){
+    card.addEventListener('pointermove', function(e){
+      var r = card.getBoundingClientRect();
+      var px = (e.clientX - r.left) / r.width - .5;
+      var py = (e.clientY - r.top) / r.height - .5;
+      card.classList.add('tilt');
+      card.style.transform = 'perspective(900px) rotateY(' + (px * 6).toFixed(2) + 'deg) rotateX(' + (-py * 6).toFixed(2) + 'deg) translateY(-3px)';
+    });
+    card.addEventListener('pointerleave', function(){
+      card.classList.remove('tilt');
+      card.style.transform = '';
+      card.style.transition = '';
+    });
+  });
+})();
+</script>
+
 <a class="tg-float" href="https://t.me/kalibernov_web" target="_blank" rel="noopener" aria-label="Написать в Telegram">✈ Написать в Telegram</a>
 
 </body>
