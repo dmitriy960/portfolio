@@ -97,7 +97,7 @@ header{
 .btn-ghost:hover{border-color:var(--ink);transform:translateY(-1px)}
 
 /* ---------- hero ---------- */
-.hero{padding:88px 0 76px;position:relative}
+.hero{padding:88px 0 76px;position:relative;overflow:hidden}
 .hero:before{
   content:"";position:absolute;inset:0;z-index:-1;
   background:radial-gradient(900px 400px at 78% -8%,#f3eee3 0%,rgba(234,239,232,.55) 45%,transparent 70%);
@@ -485,6 +485,12 @@ footer{border-top:1px solid var(--line);padding:26px 0 40px;font-size:13.5px;col
       <div class="hero-actions">
         <a href="https://t.me/kalibernov_web" class="btn btn-primary" target="_blank" rel="noopener">Обсудить проект</a>
         <a href="#services" class="btn btn-ghost">Посмотреть услуги</a>
+      </div>
+      <div class="hero-stats">
+        <div><b data-to="5">5</b><span>готовых работ<br>можно открыть</span></div>
+        <div><b data-to="3">3</b><span>формата сайта<br>под разные задачи</span></div>
+        <div><b data-to="7">7</b><span>дней — и лендинг<br>уже в сети</span></div>
+        <div><b data-to="14">14</b><span>дней правок<br>после сдачи</span></div>
       </div>
       <div class="hero-meta">
         <div><b>Онлайн и очно</b> в Санкт-Петербурге</div>
@@ -1333,17 +1339,29 @@ leadForm.addEventListener('submit', e => {
 <style>
 .hero .wrap{position:relative;z-index:1}
 .hero-spot{position:absolute;inset:0;pointer-events:none;
-  background:radial-gradient(420px circle at var(--mx,70%) var(--my,30%),rgba(63,95,78,.10),transparent 65%);
-  transition:background .2s linear}
+  background:radial-gradient(560px circle at var(--mx,72%) var(--my,28%),rgba(63,95,78,.20),rgba(63,95,78,.06) 45%,transparent 70%);
+  transition:background .12s linear}
+
+/* цифры под первым экраном */
+.hero-stats{display:flex;gap:14px 40px;flex-wrap:wrap;margin-top:30px}
+.hero-stats>div{display:flex;align-items:baseline;gap:9px}
+.hero-stats b{font-family:"Playfair Display",Georgia,serif;font-size:32px;line-height:1;color:var(--accent);
+  font-weight:600;letter-spacing:-1px;font-variant-numeric:tabular-nums}
+.hero-stats span{font-size:12.5px;line-height:1.3;color:var(--ink-soft)}
+@media (max-width:620px){
+  .hero-stats{gap:12px 22px;margin-top:24px}
+  .hero-stats b{font-size:26px}
+  .hero-stats span{font-size:11.5px}
+}
 @media (prefers-reduced-motion: reduce){.hero-spot{display:none}}
 
 .marquee{overflow:hidden;border-top:1px solid var(--line);border-bottom:1px solid var(--line);background:#fff}
-.marquee-track{display:flex;align-items:center;gap:26px;width:max-content;padding:15px 0;
-  font-size:14px;letter-spacing:.4px;color:var(--ink-soft);text-transform:uppercase}
+.marquee-track{display:flex;align-items:center;gap:28px;width:max-content;padding:17px 0;
+  font-size:15px;letter-spacing:.6px;color:var(--ink);text-transform:uppercase;font-weight:600}
 .marquee-track span{white-space:nowrap}
-.marquee-track i{font-style:normal;color:var(--accent);opacity:.55}
+.marquee-track i{font-style:normal;color:var(--accent);opacity:.9}
 @media (prefers-reduced-motion: no-preference){
-  .marquee-track{animation:marq 34s linear infinite}
+  .marquee-track{animation:marq 26s linear infinite}
   .marquee:hover .marquee-track{animation-play-state:paused}
   @keyframes marq{to{transform:translateX(-50%)}}
 
@@ -1440,6 +1458,35 @@ leadForm.addEventListener('submit', e => {
       card.style.transition = '';
     });
   });
+
+  /* 5. цифры в шапке набегают сразу */
+  document.querySelectorAll('.hero-stats b[data-to]').forEach(function(el){
+    var target = parseInt(el.getAttribute('data-to'), 10), st = null, dur = 1100;
+    el.textContent = '0';
+    requestAnimationFrame(function step(ts){
+      if (!st) st = ts;
+      var k = Math.min((ts - st) / dur, 1);
+      el.textContent = Math.round(target * (1 - Math.pow(1 - k, 3)));
+      if (k < 1) requestAnimationFrame(step);
+    });
+  });
+
+  /* 6. параллакс картинок в работах */
+  var works = [].slice.call(document.querySelectorAll('.work-thumb img'));
+  var ticking = false;
+  function parallax(){
+    works.forEach(function(img){
+      var r = img.parentElement.getBoundingClientRect();
+      if (r.bottom < -200 || r.top > innerHeight + 200) return;
+      var k = (r.top + r.height / 2 - innerHeight / 2) / innerHeight;
+      img.style.transform = 'translateY(' + (k * 18).toFixed(1) + 'px) scale(1.08)';
+    });
+    ticking = false;
+  }
+  if (works.length && !reduce) {
+    addEventListener('scroll', function(){ if (!ticking) { ticking = true; requestAnimationFrame(parallax); } }, {passive:true});
+    parallax();
+  }
 })();
 </script>
 
