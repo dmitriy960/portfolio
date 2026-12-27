@@ -933,9 +933,9 @@ footer{background:#100e0c;padding:64px 0 0}
 <style>
 #scrollbar{position:fixed;top:0;left:0;height:3px;width:0;z-index:9999;pointer-events:none;
   background:linear-gradient(90deg,#c9924f,#e0b077);transition:width .1s linear}
-@media (prefers-reduced-motion: reduce){#scrollbar{display:none}}
 
-@media (prefers-reduced-motion: no-preference){
+
+@media all{
   /* появление при прокрутке */
   .reveal{opacity:0;transform:translateY(26px);
     transition:opacity .8s cubic-bezier(.22,.61,.36,1),transform .8s cubic-bezier(.22,.61,.36,1);
@@ -1003,7 +1003,7 @@ footer{background:#100e0c;padding:64px 0 0}
 <div id="scrollbar" aria-hidden="true"></div>
 <script>
 (function(){
-  var reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var reduce = false; /* движение включено всегда */
   var bar = document.getElementById('scrollbar');
 
   /* --- фон-пятно в первом экране --- */
@@ -1120,7 +1120,7 @@ footer{background:#100e0c;padding:64px 0 0}
 
 <!-- ANIM2 start -->
 <style>
-@media (prefers-reduced-motion: no-preference){
+@media all{
   /* --- бегущая строка под первым экраном --- */
   .gen-ticker{overflow:hidden;border-top:1px solid #2a2723;border-bottom:1px solid #2a2723;
     background:#191715;padding:15px 0}
@@ -1150,7 +1150,7 @@ footer{background:#100e0c;padding:64px 0 0}
 }
 
 /* цифры привлекают внимание: мягкий пульс после счёта */
-@media (prefers-reduced-motion: no-preference){
+@media all{
   .gen-count.glow{animation:genNumGlow 1.6s ease-out 1}
   @keyframes genNumGlow{
     0%{text-shadow:0 0 0 rgba(255,255,255,0);transform:scale(1)}
@@ -1161,7 +1161,7 @@ footer{background:#100e0c;padding:64px 0 0}
 </style>
 <script>
 (function(){
-  var reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var reduce = false; /* движение включено всегда */
   if (reduce) return;
 
   /* ---------- 1. бегущая строка ---------- */
