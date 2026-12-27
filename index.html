@@ -484,6 +484,7 @@ footer{border-top:1px solid var(--line);padding:26px 0 76px;font-size:13.5px;col
 
   <!-- 1. HERO -->
   <section class="hero">
+    <div class="hero-blob2" aria-hidden="true"></div>
     <div class="hero-spot" aria-hidden="true"></div>
     <div class="wrap">
       <span class="eyebrow">Санкт-Петербург · удалённо по России</span>
@@ -1280,6 +1281,50 @@ leadForm.addEventListener('submit', e => {
   @keyframes starPulse{
     0%,100%{transform:scale(1);box-shadow:0 0 0 0 rgba(168,196,168,.35)}
     50%{transform:scale(1.08);box-shadow:0 0 0 8px rgba(168,196,168,0)}
+  }
+}
+
+/* ---------- постоянная жизнь страницы: видно всё время ---------- */
+@media (prefers-reduced-motion: no-preference){
+  /* цифры дышат */
+  .hero-stats b{animation:numBreath 4.5s ease-in-out infinite;transform-origin:left center}
+  @keyframes numBreath{
+    0%,100%{transform:scale(1)}
+    50%{transform:scale(1.045)}
+  }
+
+  /* второе пятно в первом экране — медленно ходит кругами */
+  .hero .hero-blob2{position:absolute;z-index:-1;left:-120px;bottom:-160px;width:460px;height:460px;
+    border-radius:50%;pointer-events:none;
+    background:radial-gradient(circle at 50% 50%,rgba(168,196,168,.20),rgba(168,196,168,0) 68%);
+    animation:blob2 26s ease-in-out infinite}
+  @keyframes blob2{
+    0%,100%{transform:translate3d(0,0,0) scale(1)}
+    33%{transform:translate3d(70px,-38px,0) scale(1.12)}
+    66%{transform:translate3d(30px,50px,0) scale(.94)}
+  }
+
+  /* живая подсветка заголовков секций */
+  .sec-head h2{background:linear-gradient(90deg,var(--accent) 0%,var(--accent) 50%,var(--ink) 50%);
+    background-size:200% 100%;background-position:0 0;-webkit-background-clip:text;background-clip:text;
+    -webkit-text-fill-color:transparent;animation:hueFlow 9s ease-in-out infinite alternate}
+
+  /* шаги процесса: номер мягко светится по очереди */
+  .step-num{animation:stepGlow 7s ease-in-out infinite}
+  .step:nth-child(2) .step-num{animation-delay:1.4s}
+  .step:nth-child(3) .step-num{animation-delay:2.8s}
+  .step:nth-child(4) .step-num{animation-delay:4.2s}
+  .step:nth-child(5) .step-num{animation-delay:5.6s}
+  @keyframes stepGlow{
+    0%,72%,100%{background:var(--sage);color:var(--accent)}
+    82%{background:var(--accent);color:#fff}
+  }
+
+  /* кнопка «Обсудить проект» мягко пульсирует */
+  .nav-cta{animation:ctaPulse 4s ease-in-out infinite}
+  @keyframes ctaPulse{
+    0%,100%{box-shadow:0 0 0 0 rgba(63,95,78,.30)}
+    50%{box-shadow:0 0 0 7px rgba(63,95,78,0)}
   }
 }
 
