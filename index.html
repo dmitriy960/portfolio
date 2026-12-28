@@ -2,6 +2,7 @@
 <html lang="ru">
 <head>
 <meta charset="utf-8">
+<meta name="referrer" content="strict-origin-when-cross-origin">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Создание сайтов в Санкт-Петербурге — Дмитрий | Лендинг от 15 000 ₽</title>
 <meta name="description" content="Создаю сайты для малого бизнеса: лендинг за 5–7 дней от 15 000 ₽, сайты-визитки и сайты с заявками. Санкт-Петербург и удалённо по России.">
@@ -379,6 +380,7 @@ h2{font-size:clamp(25px,3.4vw,36px);line-height:1.2;letter-spacing:-.8px;font-we
 .lf-field select{appearance:none;background-image:url("data:image/svg+xml;charset=UTF-8,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8'%3E%3Cpath d='M1 1l5 5 5-5' stroke='%239aa8a0' stroke-width='1.6' fill='none' stroke-linecap='round'/%3E%3C/svg%3E");background-repeat:no-repeat;background-position:right 14px center;padding-right:36px}
 .lf-field select option{background:#2b332e;color:#fff}
 .lf-field textarea{resize:vertical;min-height:60px}
+.hp-field{position:absolute;left:-9999px;width:1px;height:1px;overflow:hidden}
 .lf-consent{display:flex;gap:10px;align-items:flex-start;margin-top:16px;font-size:12.8px;
   line-height:1.45;color:#b9c5bb;cursor:pointer;max-width:52ch}
 .lf-consent input{flex:0 0 15px;width:15px;height:15px;margin:2px 0 0;accent-color:#a8c4a8;cursor:pointer}
@@ -983,6 +985,10 @@ footer{border-top:1px solid var(--line);padding:26px 0 76px;font-size:13.5px;col
           <input id="lfAbout" name="about" placeholder="Кофейня на Петроградке">
         </div>
       </div>
+      <div class="hp-field" aria-hidden="true">
+        <label for="lfWebsite">Не заполняйте это поле</label>
+        <input id="lfWebsite" name="website" type="text" tabindex="-1" autocomplete="off">
+      </div>
       <label class="lf-consent">
         <input type="checkbox" id="lfConsent" name="consent" required>
         <span>Согласен на обработку персональных данных по <a href="privacy.html" target="_blank" rel="noopener">политике конфиденциальности</a></span>
@@ -1046,6 +1052,8 @@ leadForm.addEventListener('submit', e => {
   lfErr.hidden = true;
 
   const name   = document.getElementById('lfName').value.trim();
+  const trap   = document.getElementById('lfWebsite').value.trim();
+  if (trap) { return; }   // honeypot: заполнено только ботом, тихо выходим
   const what   = document.getElementById('lfWhat').value;
   const ref    = document.getElementById('lfRef').value.trim();
   const budget = document.getElementById('lfBudget').value;
