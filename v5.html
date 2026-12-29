@@ -1808,14 +1808,16 @@ header.scrolled{box-shadow:0 1px 0 var(--line),0 8px 24px -20px rgba(29,42,34,.5
 
 /* --- 8. появление блоков при прокрутке (мягко, один раз) --- */
 @media (prefers-reduced-motion:no-preference){
-  .card,.incl-item,.work,.plan,.step,.help-item,.faq details,.about-card{
+  html.js-anim .card,html.js-anim .incl-item,html.js-anim .work,html.js-anim .plan,
+  html.js-anim .step,html.js-anim .help-item,html.js-anim .faq details,html.js-anim .about-card{
     opacity:0;transform:translateY(14px);
     transition:opacity .55s var(--ease),transform .55s var(--ease),
                box-shadow .3s var(--ease),border-color .3s var(--ease)}
-  .card.in,.incl-item.in,.work.in,.plan.in,.step.in,.help-item.in,.faq details.in,.about-card.in{
-    opacity:1;transform:none}
-  .card.in:hover,.plan.in:hover,.incl-item.in:hover{transform:translateY(-3px)}
-  .work.in:hover{transform:translateY(-4px)}
+  html.js-anim .card.in,html.js-anim .incl-item.in,html.js-anim .work.in,html.js-anim .plan.in,
+  html.js-anim .step.in,html.js-anim .help-item.in,html.js-anim .faq details.in,
+  html.js-anim .about-card.in{opacity:1;transform:none}
+  html.js-anim .card.in:hover,html.js-anim .plan.in:hover,html.js-anim .incl-item.in:hover{transform:translateY(-3px)}
+  html.js-anim .work.in:hover{transform:translateY(-4px)}
 }
 
 /* --- 9. адаптив 320–1920 --- */
@@ -1883,6 +1885,9 @@ header.scrolled{box-shadow:0 1px 0 var(--line),0 8px 24px -20px rgba(29,42,34,.5
     transition-duration:.001ms!important;scroll-behavior:auto!important}
   .card,.incl-item,.work,.plan,.step,.help-item,.faq details,.about-card{
     opacity:1!important;transform:none!important}
+  html.js-anim .card,html.js-anim .incl-item,html.js-anim .work,html.js-anim .plan,
+  html.js-anim .step,html.js-anim .help-item,html.js-anim .faq details,
+  html.js-anim .about-card{opacity:1!important;transform:none!important}
   .marquee-track{animation:none!important}
   .hero h1 em{animation:none!important}
 }
@@ -1900,6 +1905,7 @@ header.scrolled{box-shadow:0 1px 0 var(--line),0 8px 24px -20px rgba(29,42,34,.5
   addEventListener('scroll',onScroll,{passive:true}); onScroll();
 
   if(matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  document.documentElement.classList.add('js-anim');
   var els=[].slice.call(document.querySelectorAll(
     '.card,.incl-item,.work,.plan,.step,.help-item,.faq details,.about-card'));
   if(!('IntersectionObserver' in window)){ els.forEach(function(e){e.classList.add('in')}); return; }
@@ -1921,6 +1927,8 @@ header.scrolled{box-shadow:0 1px 0 var(--line),0 8px 24px -20px rgba(29,42,34,.5
       if(r.top<innerHeight) e.classList.add('in');
     });
   },2200);
+  /* страховка: если что-то осталось невидимым через 6 с — показать */
+  setTimeout(function(){ els.forEach(function(e){ e.classList.add('in'); }); },6000);
 })();
 </script>
 
