@@ -18,7 +18,10 @@
 <meta name="twitter:image" content="https://dmitriy960.github.io/portfolio/img/og.jpg">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%233f5f4e'/%3E%3Ctext x='16' y='23' font-family='Georgia,serif' font-size='18' font-weight='bold' fill='%23fdfcf8' text-anchor='middle'%3EД%3C/text%3E%3C/svg%3E">
-<meta name="robots" content="index, follow">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,500;0,600;0,700;1,500;1,600&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<meta name="robots" content="noindex, follow">
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
@@ -1519,6 +1522,422 @@ leadForm.addEventListener('submit', e => {
 </script>
 
 <a class="tg-float" href="https://t.me/kalibernov_web" target="_blank" rel="noopener" aria-label="Написать в Telegram">✈ Написать в Telegram</a>
+
+<style>
+
+/* ================= v4 — типографика, палитра, композиция ================= */
+:root{
+  --bg:#faf7ef; --paper:#fffdf8; --ink:#1d2a22; --ink-soft:#5d6b61;
+  --line:#e5decd; --accent:#2f5240; --accent-dark:#233c2f;
+  --terra:#ac5138; --tint:#f3eee2; --sage:#eceee5; --beige:#f3eee3;
+  --radius:4px; --max:1100px;
+  --serif:"Playfair Display",Georgia,"Times New Roman",serif;
+  --sans:"Inter",-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Arial,sans-serif;
+}
+body{font-family:var(--sans);font-size:16.5px;line-height:1.68;color:var(--ink);
+  background:var(--bg);letter-spacing:-.002em}
+h1,h2,h3,.logo,.plan-price,.calc-sum,.first-deal b,.fd-new,.faq summary,.about-card h3{
+  font-family:var(--serif)}
+h1{font-weight:600;font-size:clamp(34px,5.2vw,58px);line-height:1.06;letter-spacing:-.022em;max-width:19ch}
+.hero h1 em{font-style:italic;-webkit-text-fill-color:currentColor;background:none;
+  color:var(--accent);animation:none}
+h2{font-weight:600;font-size:clamp(27px,3.5vw,41px);line-height:1.1;letter-spacing:-.018em;margin-bottom:16px}
+h3{font-weight:600;letter-spacing:-.005em}
+.hero p{font-size:clamp(16px,1.7vw,18px);max-width:52ch;line-height:1.65}
+.eyebrow{background:none;color:var(--terra);padding:0;font-size:12px;font-weight:600;
+  letter-spacing:.16em;text-transform:uppercase;margin-bottom:26px}
+
+/* --- нумерация секций: крупная цифра слева, асимметрия --- */
+main{counter-reset:sec}
+main > section{counter-increment:sec}
+main > section.hero{counter-increment:none}
+.sec-head{position:relative;max-width:62ch;margin-bottom:52px}
+.sec-head{position:relative;max-width:62ch;margin-bottom:52px;
+  display:grid;grid-template-columns:92px 1fr;column-gap:26px}
+.sec-head > *{grid-column:2}
+.sec-head::before{content:counter(sec,decimal-leading-zero);grid-column:1;grid-row:1/4;
+  font-family:var(--serif);font-size:58px;line-height:.86;letter-spacing:-.05em;
+  color:var(--terra);opacity:.28;pointer-events:none;align-self:start;padding-top:2px}
+@media(max-width:760px){
+  .sec-head{grid-template-columns:1fr;row-gap:0}
+  .sec-head > *{grid-column:1}
+  .sec-head::before{grid-column:1;grid-row:auto;font-size:34px;opacity:.35;margin-bottom:6px}
+}
+.sec-label{font-family:var(--sans);font-size:11.5px;font-weight:600;letter-spacing:.2em;
+  text-transform:uppercase;color:var(--terra);margin-bottom:16px}
+.sec-head p{color:var(--ink-soft);font-size:16.5px;max-width:58ch;line-height:1.65}
+
+/* --- кнопки: острые углы вместо «скруглённых карточек» --- */
+.btn{border-radius:2px;font-family:var(--sans);font-weight:600;letter-spacing:.01em;padding:15px 28px}
+.nav-cta{border-radius:2px;font-weight:600}
+.tg-float{border-radius:2px}
+
+/* --- поверхности --- */
+.card,.plan,.work,.about-card,.calc,.incl-item,.price-box,.final,.lead-form,
+.first-deal,.portfolio-note,.calc-opt{border-radius:4px}
+.card,.plan,.work,.about-card,.incl-item{background:var(--paper)}
+.card:hover,.plan:hover,.work:hover{transform:none;box-shadow:none;border-color:var(--accent)}
+section.tint{background:var(--tint)}
+header{background:rgba(250,247,239,.92)}
+.logo{font-size:19px;font-weight:600;letter-spacing:-.02em}
+
+/* --- услуги: не сетка карточек, а список с крупными номерами --- */#services .grid{grid-template-columns:1fr;gap:0;border-top:1px solid var(--line)}
+#services .card{display:grid;grid-template-columns:104px 1fr;gap:0 26px;
+  background:transparent;border:0;border-bottom:1px solid var(--line);border-radius:0;
+  padding:28px 0;transition:padding .28s ease,background .28s ease}
+#services .card:hover{background:var(--paper);border-color:var(--line);
+  padding-left:20px;padding-right:20px}
+#services .card-icon{grid-row:1/3;width:auto;height:auto;margin:0;border-radius:0;background:none;
+  font-family:var(--serif);font-size:44px;font-weight:500;line-height:.9;color:var(--terra);
+  opacity:.5;align-items:flex-start;justify-content:flex-start;transition:opacity .28s}
+#services .card:hover .card-icon{opacity:1}
+#services .card h3{font-size:22px;margin-bottom:7px}
+#services .card p{font-size:15.6px;color:var(--ink-soft);max-width:64ch;line-height:1.62}
+@media(max-width:640px){
+  #services .card{grid-template-columns:54px 1fr;gap:0 16px;padding:22px 0}
+  #services .card-icon{font-size:27px}
+  #services .card h3{font-size:19px}
+}
+
+/* --- портфолио: первая работа на всю ширину, остальные в две колонки --- */
+#works .works{grid-template-columns:repeat(2,1fr);gap:22px}
+#works .work:first-child{grid-column:1/-1;display:grid;grid-template-columns:1.08fr .92fr}
+#works .work:first-child .work-thumb{aspect-ratio:auto;height:100%;min-height:100%;
+  border-bottom:0;border-right:1px solid var(--line)}
+#works .work:first-child .work-body{padding:36px 36px 32px;display:flex;flex-direction:column;justify-content:center}
+#works .work:first-child h3{font-size:27px;line-height:1.15}
+#works .work:first-child p{font-size:15.6px}
+#works .work-thumb img{transition:transform .6s ease}
+#works .work:hover .work-thumb img{transform:scale(1.03)}
+@media(max-width:860px){
+  #works .works{grid-template-columns:1fr}
+  #works .work:first-child{display:block}
+  #works .work:first-child .work-thumb{aspect-ratio:16/10;border-right:0;border-bottom:1px solid var(--line)}
+  #works .work:first-child .work-body{padding:22px 20px 24px}
+  #works .work:first-child h3{font-size:21px}
+}
+
+/* --- цены: выгодный пакет тёмный, остальные бумажные --- */
+#price .plans{align-items:stretch}
+#price .plan-hit{background:var(--accent);border-color:var(--accent);color:#f7f2e6}
+#price .plan-hit h3,#price .plan-hit .plan-price{color:#fffdf8}
+#price .plan-hit .plan-what,#price .plan-hit .plan-time,#price .plan-hit li{color:rgba(253,251,244,.8)}
+#price .plan-hit li:before{color:#e6c1ad}
+#price .plan-hit a{background:#f7f2e6;color:var(--accent);border-color:#f7f2e6}
+#price .plan-hit a:hover{background:#fff;color:var(--accent-dark)}
+#price .plan-tag{background:var(--terra);color:#fff;border-radius:2px;letter-spacing:.14em}
+#price .plan-hit{animation:none}
+.plan-price{font-size:34px;letter-spacing:-.03em}
+.plan a{border-radius:2px}
+.calc-opt{border-radius:2px}
+.calc-cta{border-radius:2px}
+
+/* --- блок «первым клиентам» и финал: тот же зелёный, но глубже --- */
+.first-deal{background:var(--accent-dark)}
+.final{background:var(--accent-dark);border-radius:4px}
+.fd-save{border-radius:2px;background:#e6c1ad;color:#2a1b14}
+
+/* --- бегущая строка: антиква курсивом, точки терракотой --- */
+.marquee-track{font-family:var(--serif);font-style:italic;text-transform:none;
+  font-size:18px;letter-spacing:.01em;font-weight:500}
+.marquee-track i{color:var(--terra)}
+
+/* --- этапы: номера кружками → цифры антиквой --- */
+.step-num{flex:0 0 46px;height:auto;border:0;border-radius:0;font-family:var(--serif);
+  font-size:24px;font-weight:500;color:var(--terra);opacity:.75;align-items:flex-start;
+  padding-top:2px;background:none!important}
+.step h3{font-size:18px}
+.step{border-bottom:1px solid var(--line)}
+
+/* --- FAQ --- */
+.faq{max-width:860px}
+.faq summary{font-family:var(--serif);font-size:19.5px;font-weight:600;letter-spacing:-.01em}
+.faq summary:after{font-family:var(--sans);color:var(--terra);font-size:24px}
+.faq details p{font-size:15.6px;max-width:64ch;line-height:1.65}
+
+/* --- обо мне --- */
+.about h2{max-width:24ch}
+.about p{font-size:16px;line-height:1.68}
+.about-card h3{letter-spacing:.16em;color:var(--terra);font-size:11.5px}
+
+/* --- заголовки карточек «что входит» --- */
+.incl-item b{font-size:15.8px}
+.help-item b{font-size:16px}
+.help-item .dot{border-radius:2px;background:var(--terra)}
+
+</style>
+
+<style>
+
+/* ================= v5 — аудит: шкала, отступы, цвета, состояния, адаптив ================= */
+:root{
+  --fs-xs:12.5px; --fs-sm:14px; --fs-base:16.5px; --fs-md:18px; --fs-lg:22px;
+  --lh-tight:1.12; --lh-body:1.65;
+  --space-1:8px; --space-2:16px; --space-3:24px; --space-4:32px; --space-5:48px; --space-6:72px;
+  --shadow-1:0 1px 2px rgba(29,42,34,.05),0 8px 24px -16px rgba(29,42,34,.35);
+  --shadow-2:0 2px 4px rgba(29,42,34,.06),0 18px 40px -22px rgba(29,42,34,.45);
+  --ease:cubic-bezier(.22,.61,.36,1);
+}
+
+/* --- 1. единая типографическая шкала: убираем 14.8 / 15.6 / 13.8 и прочий зоопарк --- */
+body,.card p,.incl-item .incl-txt span,.plan li,.case div,.step p,.help-item span,
+.about p,.faq details p,.portfolio-note,.price-note,.work-body p,.hero-meta,
+.calc-note,.lf-hint,footer,.first-deal p,.term p{font-size:var(--fs-base);line-height:var(--lh-body)}
+.card p,.incl-item .incl-txt span,.step p,.help-item span,.case div,.plan li,
+.faq details p,.work-body p,.term p,.portfolio-note,.calc-note{font-size:var(--fs-sm);line-height:1.6}
+.plan-what,.plan-time,.hero-meta,.first-deal p,.fd-label,.about-card li,
+.lf-consent,.lf-hint,footer,.calc-row>label,.calc-opt{font-size:var(--fs-sm)}
+.sec-label,.eyebrow,.card-icon,.about-card h3,.lf-field label,.plan-tag,.badge,
+.work-live,.calc-total small,.fd-save{font-size:var(--fs-xs)}
+.work-body h3,.card h3,.plan h3,.about-card h3,.incl-item b,.help-item b{font-size:var(--fs-md);line-height:1.35}
+#services .card h3{font-size:var(--fs-lg);line-height:1.25}
+.faq summary{font-size:20px;line-height:1.35}
+h2{line-height:var(--lh-tight)}
+.hero p{line-height:1.62}
+
+/* --- 2. цвета: только токены, без случайных оттенков из старой версии --- */
+:root{
+  --ink:#1d2a22; --ink-soft:#5d6b61; --ink-mute:#7d897f;
+  --line:#e5decd; --line-strong:#d6cdb8;
+  --bg:#faf7ef; --paper:#fffdf8; --tint:#f3eee2;
+  --accent:#2f5240; --accent-dark:#233c2f; --terra:#ac5138; --terra-soft:#e6c1ad;
+  --on-dark:#f7f2e6; --on-dark-soft:rgba(247,242,230,.78);
+}
+.card p,.plan-what,.plan-time,.step p,.work-body p,.case div,.help-item span,
+.about p,.faq details p,.incl-item .incl-txt span,.term p,.portfolio-note,
+.hero-meta,.calc-note,.calc-row>label,.plan li{color:var(--ink-soft)}
+.plan li{color:var(--ink-soft)}
+.fd-label{color:var(--terra-soft)}
+.final p,.final-contacts{color:var(--on-dark-soft)}
+.fd-old{color:rgba(247,242,230,.5)}
+.fd-new,.final h2{color:var(--on-dark)}
+#price .plan-hit .plan-what,#price .plan-hit .plan-time,#price .plan-hit li{color:var(--on-dark-soft)}
+.plan-hit a,#price .plan-hit a{background:var(--on-dark);color:var(--accent-dark)}
+.work-live,.badge{color:var(--paper)}
+.card-icon,.step-num,.sec-head::before{color:var(--terra)}
+.help-item .dot{background:var(--terra);color:#fff}
+.calc-opt{background:var(--paper);border-color:var(--line-strong)}
+.calc-opt:hover{border-color:var(--accent);color:var(--accent-dark)}
+.calc-opt.on{background:var(--accent);border-color:var(--accent);color:var(--on-dark)}
+.plan a,.calc-cta{border-color:var(--accent)}
+footer{color:var(--ink-mute)}
+footer a:hover{color:var(--accent)}
+
+/* --- 3. кнопки: одно состояние на все, крупная зона нажатия, фокус с клавиатуры --- */
+.btn,.nav-cta,.calc-cta,.calc-opt,.plan a,.work-link,.tg-float,.faq summary{
+  transition:background .22s var(--ease),color .22s var(--ease),border-color .22s var(--ease),
+             transform .22s var(--ease),box-shadow .28s var(--ease),padding .28s var(--ease)}
+.btn{min-height:52px;padding:15px 30px;font-size:15.5px;border-radius:2px}
+.btn-primary{box-shadow:var(--shadow-1)}
+.btn-primary:hover{transform:translateY(-2px);box-shadow:var(--shadow-2);background:var(--accent-dark)}
+.btn-primary:active{transform:translateY(0) scale(.988);box-shadow:var(--shadow-1)}
+.btn-ghost:hover{background:var(--paper);border-color:var(--accent);color:var(--accent-dark);transform:translateY(-2px)}
+.btn-ghost:active{transform:translateY(0) scale(.988)}
+.nav-cta{min-height:42px;display:inline-flex;align-items:center;padding:10px 20px}
+.nav-cta:hover{background:var(--accent-dark);transform:translateY(-1px)}
+.nav-cta:active{transform:none}
+.calc-cta{min-height:46px;display:inline-flex;align-items:center;padding:12px 24px}
+.calc-cta:hover{background:var(--accent-dark);transform:translateY(-1px)}
+.plan a{min-height:46px;display:flex;align-items:center;justify-content:center;padding:12px}
+.plan a:hover{background:var(--accent);color:var(--on-dark);border-color:var(--accent)}
+#price .plan-hit a:hover{background:#fff;color:var(--accent-dark)}
+a:focus-visible,button:focus-visible,summary:focus-visible,input:focus-visible,
+select:focus-visible,textarea:focus-visible,.calc-opt:focus-visible{
+  outline:2px solid var(--terra);outline-offset:3px;border-radius:2px}
+.tg-float:focus-visible{outline-color:var(--paper)}
+
+/* --- 4. зоны нажатия не меньше 44 px на телефоне --- */
+#works .work{min-width:0}
+#works .work:first-child .work-thumb{width:100%;overflow:hidden}
+#works .work:first-child .work-thumb img{width:100%;height:100%;object-fit:cover}
+.logo{min-height:44px;display:inline-flex;align-items:center}
+.nav-links a,.mob-menu a{display:inline-flex;align-items:center;min-height:44px}
+.mob-menu a{display:flex}
+.work-link{min-height:44px;display:inline-flex;align-items:center;gap:8px;font-weight:600;
+  border-bottom:1px solid transparent}
+.work-link:hover{color:var(--accent-dark);gap:12px;border-bottom-color:var(--terra)}
+.faq summary{min-height:56px;padding:4px 0}
+.final-contacts a{min-height:44px;display:inline-flex;align-items:center}
+footer .foot a{min-height:40px;display:inline-flex;align-items:center}
+.foot .foot-links{display:flex;gap:20px;flex-wrap:wrap}
+.foot .foot-links a{min-height:44px}
+.foot a[href="privacy.html"]{min-height:44px}
+.lf-field input,.lf-field select,.lf-field textarea{min-height:48px}
+.lf-consent{min-height:44px;align-items:center}
+.lf-consent input{width:20px;height:20px;flex:0 0 20px}
+.calc-opt{min-height:44px;padding:11px 16px}
+
+/* --- 5. поля формы: заметный фокус, одинаковое состояние ошибки --- */
+.lf-field input,.lf-field select,.lf-field textarea{
+  transition:border-color .22s var(--ease),background .22s var(--ease),box-shadow .22s var(--ease)}
+.lf-field input:focus,.lf-field select:focus,.lf-field textarea:focus{
+  border-color:var(--terra-soft);box-shadow:0 0 0 3px rgba(230,193,173,.16)}
+.lf-field input:user-invalid{border-color:#d98b73}
+
+/* --- 6. карточки и интерактив: естественные переходы, только transform/opacity --- */
+.card,.plan,.work,.incl-item,.help-item,.about-card,.calc,.first-deal{
+  transition:transform .3s var(--ease),box-shadow .3s var(--ease),border-color .3s var(--ease),
+             background .3s var(--ease)}
+#services .card:hover .card-icon{transform:translateX(4px)}
+#services .card:hover h3{color:var(--accent-dark)}
+.card:hover,.plan:hover{transform:translateY(-3px);box-shadow:var(--shadow-1);border-color:var(--accent)}
+.incl-item:hover{transform:translateY(-3px);box-shadow:var(--shadow-1);border-color:var(--accent)}
+.incl-item:hover .incl-ic{transform:rotate(-6deg) scale(1.06);background:var(--accent);color:var(--on-dark)}
+.incl-ic{transition:transform .35s var(--ease),background .3s var(--ease),color .3s var(--ease)}
+.term:hover .term-ic{transform:rotate(-6deg) scale(1.07);background:var(--accent);color:var(--on-dark)}
+.term-ic{transition:transform .35s var(--ease),background .3s var(--ease),color .3s var(--ease)}
+.work:hover{transform:translateY(-4px);box-shadow:var(--shadow-2);border-color:var(--accent)}
+.work-thumb img{transition:transform .7s var(--ease)}
+.work:hover .work-thumb img{transform:scale(1.04)}
+.work-live,.badge{transition:background .25s var(--ease),color .25s var(--ease)}
+.work:hover .work-live{background:var(--terra)}
+.faq summary:hover{color:var(--accent-dark)}
+.faq summary:after{transition:transform .28s var(--ease),color .22s var(--ease)}
+.faq details[open] summary{color:var(--accent-dark)}
+.faq details[open] summary:after{color:var(--terra)}
+.faq details p{animation:faqIn .32s var(--ease) both}
+@keyframes faqIn{from{opacity:0;transform:translateY(-4px)}to{opacity:1;transform:none}}
+.about-card li{transition:color .2s var(--ease)}
+.about-card li:hover b{color:var(--accent-dark)}
+.first-deal:hover{transform:translateY(-2px);box-shadow:0 22px 44px -24px rgba(35,60,47,.7)}
+
+/* --- 7. шапка: тень появляется при прокрутке --- */
+header{transition:box-shadow .3s var(--ease),background .3s var(--ease)}
+header.scrolled{box-shadow:0 1px 0 var(--line),0 8px 24px -20px rgba(29,42,34,.55);
+  background:rgba(250,247,239,.97)}
+
+/* --- 8. появление блоков при прокрутке (мягко, один раз) --- */
+@media (prefers-reduced-motion:no-preference){
+  html.js-anim .card,html.js-anim .incl-item,html.js-anim .work,html.js-anim .plan,
+  html.js-anim .step,html.js-anim .help-item,html.js-anim .faq details,html.js-anim .about-card{
+    opacity:0;transform:translateY(14px);
+    transition:opacity .55s var(--ease),transform .55s var(--ease),
+               box-shadow .3s var(--ease),border-color .3s var(--ease)}
+  html.js-anim .card.in,html.js-anim .incl-item.in,html.js-anim .work.in,html.js-anim .plan.in,
+  html.js-anim .step.in,html.js-anim .help-item.in,html.js-anim .faq details.in,
+  html.js-anim .about-card.in{opacity:1;transform:none}
+  html.js-anim .card.in:hover,html.js-anim .plan.in:hover,html.js-anim .incl-item.in:hover{transform:translateY(-3px)}
+  html.js-anim .work.in:hover{transform:translateY(-4px)}
+}
+
+/* --- 9. адаптив 320–1920 --- */
+@media (min-width:1560px){
+  :root{--max:1200px}
+  section{padding:96px 0}
+  .hero{padding:104px 0 92px}
+}
+@media (max-width:1024px){
+  .hero{padding:76px 0 66px}
+  #works .work:first-child{grid-template-columns:1fr}
+  #works .work:first-child .work-thumb{aspect-ratio:16/10;border-right:0;border-bottom:1px solid var(--line)}
+  #works .work:first-child .work-body{padding:26px 24px}
+}
+@media (max-width:860px){
+  .about{grid-template-columns:1fr;gap:var(--space-4)}
+  .about-card{order:2}
+}
+@media (max-width:760px){
+  .sec-head{grid-template-columns:1fr}
+  .sec-head::before{grid-column:1;grid-row:auto;margin-bottom:6px}
+  .final{margin:0 12px 56px;padding:44px 20px}
+  .first-deal{flex-direction:column;align-items:flex-start;gap:var(--space-3);padding:24px 20px}
+  .fd-spots{align-self:flex-start}
+  .plans{grid-template-columns:1fr}
+  .deal-terms{grid-template-columns:1fr}
+  .calc{max-width:none}
+}
+@media (max-width:520px){
+  body{font-size:16px}
+  .hero{padding:52px 0 48px}
+  .hero-stats{gap:12px 20px}
+  .hero-stats>div{flex:1 1 44%}
+  .hero-meta{gap:10px 18px}
+  .wrap{padding:0 16px}
+  .hero-promo{width:100%;align-items:flex-start}
+  .hp-text b{font-size:14px}
+  .sec-head{margin-bottom:var(--space-4)}
+  .btn{width:100%}
+  .nav-cta{padding:9px 14px;font-size:13px}
+  .plan-price{font-size:30px}
+  .calc-sum{font-size:28px}
+  .final-contacts{flex-direction:column;gap:6px;align-items:center}
+  .first-deal b{font-size:18px}
+  .fd-new{font-size:24px}
+  .work-body h3{font-size:18px}
+  #services .card h3{font-size:18px}
+  .faq summary{font-size:17.5px}
+  .tg-float{right:12px;bottom:12px;padding:11px 15px;font-size:13px}
+}
+@media (max-width:360px){
+  .wrap{padding:0 12px}
+  .hero-stats>div{flex:1 1 100%}
+  h1{font-size:30px}
+  h2{font-size:24px}
+  .logo{font-size:17px}
+  .nav{gap:6px}
+  .nav-cta{padding:8px 11px;font-size:12px}
+}
+
+
+/* --- 11. плавающая кнопка не перекрывает контент --- */
+@media (max-width:760px){
+  footer{padding-bottom:104px}
+  .final .lead-form{padding-bottom:34px}
+}
+
+/* --- 10. уважаем уменьшенное движение: всё выключается, ничего не «прыгает» --- */
+@media (prefers-reduced-motion:reduce){
+  *,*::before,*::after{
+    animation-duration:.001ms!important;animation-iteration-count:1!important;
+    transition-duration:.001ms!important;scroll-behavior:auto!important}
+  .card,.incl-item,.work,.plan,.step,.help-item,.faq details,.about-card{
+    opacity:1!important;transform:none!important}
+  html.js-anim .card,html.js-anim .incl-item,html.js-anim .work,html.js-anim .plan,
+  html.js-anim .step,html.js-anim .help-item,html.js-anim .faq details,
+  html.js-anim .about-card{opacity:1!important;transform:none!important}
+  .marquee-track{animation:none!important}
+  .hero h1 em{animation:none!important}
+}
+
+</style>
+
+<script>
+/* v5: тень шапки при прокрутке + мягкое появление блоков */
+(function(){
+  var head=document.querySelector('header');
+  function onScroll(){
+    if(!head) return;
+    if(scrollY>8) head.classList.add('scrolled'); else head.classList.remove('scrolled');
+  }
+  addEventListener('scroll',onScroll,{passive:true}); onScroll();
+
+  if(matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  document.documentElement.classList.add('js-anim');
+  var els=[].slice.call(document.querySelectorAll(
+    '.card,.incl-item,.work,.plan,.step,.help-item,.faq details,.about-card'));
+  if(!('IntersectionObserver' in window)){ els.forEach(function(e){e.classList.add('in')}); return; }
+  var io=new IntersectionObserver(function(list){
+    list.forEach(function(e){
+      if(e.isIntersecting){
+        var el=e.target;
+        var sibs=[].slice.call(el.parentElement.children).indexOf(el);
+        el.style.transitionDelay=(Math.min(sibs,5)*55)+'ms';
+        el.classList.add('in');
+        io.unobserve(el);
+      }
+    });
+  },{rootMargin:'0px 0px -6% 0px',threshold:.06});
+  els.forEach(function(e){ io.observe(e); });
+  setTimeout(function(){
+    els.forEach(function(e){
+      var r=e.getBoundingClientRect();
+      if(r.top<innerHeight) e.classList.add('in');
+    });
+  },2200);
+  /* страховка: если что-то осталось невидимым через 6 с — показать */
+  setTimeout(function(){ els.forEach(function(e){ e.classList.add('in'); }); },6000);
+})();
+</script>
 
 </body>
 </html>
