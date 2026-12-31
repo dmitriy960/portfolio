@@ -713,6 +713,10 @@ footer{background:#100e0c;padding:64px 0 0}
             <textarea id="bComment" name="comment" placeholder="Например: удобно после 18:00, или «хочу к мастеру, который стриг в прошлый раз»"></textarea>
           </div>
         </div>
+              <label class="bf-consent" style="display:flex;gap:10px;align-items:flex-start;margin:14px 0 2px;font-size:13px;line-height:1.45">
+        <input type="checkbox" id="bConsent" required style="flex:0 0 16px;width:16px;height:16px;margin-top:3px;accent-color:#c9924f">
+        <span>Согласен на обработку персональных данных по <a href="privacy.html" target="_blank" rel="noopener">политике конфиденциальности</a></span>
+      </label>
         <div class="bf-actions">
           <button type="submit" class="btn btn-primary">Отправить заявку</button>
           <div class="bf-hint">Демонстрационная форма: заявка никуда не отправляется, поля проверяются по-настоящему</div>
@@ -776,7 +780,7 @@ footer{background:#100e0c;padding:64px 0 0}
     </div>
     <div class="foot-bottom">
       <span>© 2026 КЛИНОК. Барбершоп</span>
-      <span>Демонстрационный проект в портфолио</span>
+      <span>Демонстрационный проект в портфолио · <a href="privacy.html">Политика конфиденциальности</a></span>
     </div>
   </div>
 </footer>
@@ -842,6 +846,8 @@ footer{background:#100e0c;padding:64px 0 0}
   bookForm.addEventListener('submit', function(e){
     e.preventDefault();
     bfErr.hidden = true;
+
+    if(!document.getElementById('bConsent').checked){ bfErr.textContent = 'Поставьте галочку согласия на обработку данных'; bfErr.hidden = false; return; }
 
     var name = document.getElementById('bName').value.trim();
     var phone = document.getElementById('bPhone').value.trim();

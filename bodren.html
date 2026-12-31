@@ -612,7 +612,7 @@ h2{font-size:clamp(30px,4.4vw,46px);line-height:1.08;letter-spacing:-1.2px;color
       <div class="order-form" id="orderForm">
         <h3 class="of-title">Оставить заявку</h3>
         <p class="of-sub">Напишите, что и когда забрать, — ответим и подтвердим.</p>
-        <form id="ordForm">
+        <form id="ordForm" novalidate>
           <div class="ord-grid">
             <div class="field">
               <label for="ordName">Как вас зовут</label>
@@ -642,6 +642,10 @@ h2{font-size:clamp(30px,4.4vw,46px);line-height:1.08;letter-spacing:-1.2px;color
               <textarea id="ordNote" name="note" rows="2" placeholder="Без сахара, на растительном молоке"></textarea>
             </div>
           </div>
+                    <label class="ord-consent" style="display:flex;gap:10px;align-items:flex-start;margin:4px 0 6px;font-size:13px;line-height:1.4">
+            <input type="checkbox" id="ordConsent" required style="flex:0 0 16px;width:16px;height:16px;margin-top:2px;accent-color:#c9924f">
+            <span>Согласен на обработку персональных данных по <a href="privacy.html" target="_blank" rel="noopener">политике конфиденциальности</a></span>
+          </label>
           <div class="ord-actions">
             <button type="submit" class="btn btn-caramel">Отправить в Telegram</button>
             <span class="ord-hint">Откроется Telegram с готовым сообщением — останется нажать «Отправить»</span>
@@ -655,7 +659,7 @@ h2{font-size:clamp(30px,4.4vw,46px);line-height:1.08;letter-spacing:-1.2px;color
       </div>
       <div class="footer-bar">
         <div>© 2026 BODREN. Учебный концепт.</div>
-        <div><a href="#top">Наверх</a> · <a href="index.html">← Вернуться в портфолио</a> · <a href="https://t.me/kalibernov_web" target="_blank" rel="noopener">Связаться с автором</a></div>
+        <div><a href="#top">Наверх</a> · <a href="index.html">← Вернуться в портфолио</a> · <a href="https://t.me/kalibernov_web" target="_blank" rel="noopener">Связаться с автором</a> · <a href="privacy.html">Политика конфиденциальности</a></div>
       </div>
     </div>
   </section>
@@ -703,6 +707,7 @@ ordForm.addEventListener('submit', e => {
   const time  = document.getElementById('ordTime').value.trim();
   const note  = document.getElementById('ordNote').value.trim();
   const ordErr = document.getElementById('ordErr');
+  if(!document.getElementById('ordConsent').checked){ ordErr.textContent = 'Поставьте галочку согласия на обработку данных'; ordErr.hidden = false; return; }
 
   // проверка полей — без неё в Telegram уходили пустые заявки
   const problems = [];
